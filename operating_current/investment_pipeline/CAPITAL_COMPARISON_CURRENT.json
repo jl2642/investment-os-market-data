@@ -7,50 +7,22 @@
     "trade_authority": "NONE"
   },
   "coverage": {
-    "d2_subject_count": 64,
+    "d2_subject_count": 63,
     "decision_grade_underwriting_count": 63,
     "portfolio_comparison_boundary": "Current D2 subjects are ranked explicitly; holdings without D2 underwriting remain outside expected-return comparison rather than receiving invented returns.",
     "real_position_state_bound": true,
     "simulation_position_state_bound": true
   },
-  "generated_at_utc": "2026-11-27T19:24:07+00:00",
+  "generated_at_utc": "2026-11-30T06:11:47+00:00",
   "price_freshness_policy": {
     "active_semantic_refresh_fails_closed": true,
-    "latest_mark_date": "2026-11-26",
+    "latest_mark_date": "2026-11-27",
     "new_capital_full_market_watermark": "2026-11-26",
     "new_capital_price_freshness_fail_closed": true,
     "portfolio_decisions_rebased_to_latest_marks": true,
     "underwriting_snapshot_preserved": true
   },
   "rows": [
-    {
-      "ai_existing_position": false,
-      "capital_hurdle": 0.1,
-      "cash_hurdle": 0.04,
-      "comparison_status": "RESEARCH_REFRESH_PENDING",
-      "comparison_vector": {
-        "bear_downside": null,
-        "capital_hurdle": 0.1,
-        "cash_hurdle": 0.04,
-        "confidence": null,
-        "existing_position": false,
-        "expected_return": null
-      },
-      "d2_status": "PRIMARY_EVIDENCE_DISCOVERED_SEMANTIC_RESEARCH_PENDING",
-      "existing_position": false,
-      "holding_unit_costs": [],
-      "metrics": null,
-      "missing_requirements": [
-        "UNDERWRITING_OBJECT_ABSENT"
-      ],
-      "peer_expected_return_median": 0.008150721539283756,
-      "position_accounts": [],
-      "rank_among_current_d2": null,
-      "research_freshness": "RESEARCH_REFRESH_PENDING",
-      "security_id": "002293.SZ",
-      "security_name": "罗莱生活",
-      "trade_authority": "NONE"
-    },
     {
       "ai_existing_position": false,
       "capital_hurdle": 0.1,
@@ -132,12 +104,12 @@
       "cash_hurdle": 0.04,
       "comparison_status": "HOLDING_REUNDERWRITE_REQUIRED",
       "comparison_vector": {
-        "bear_downside": 0.05058365758754868,
+        "bear_downside": -0.010082493125572745,
         "capital_hurdle": 0.1,
         "cash_hurdle": 0.04,
         "confidence": "MEDIUM",
         "existing_position": true,
-        "expected_return": 0.31712062256809337
+        "expected_return": 0.24106324472960594
       },
       "d2_status": "D2_RESEARCH_COMPLETE",
       "existing_position": true,
@@ -146,7 +118,7 @@
       ],
       "metrics": {
         "base_value": 1.38,
-        "bear_downside": 0.05058365758754868,
+        "bear_downside": -0.010082493125572745,
         "bear_value": 1.08,
         "bull_value": 1.55,
         "catalysts": [
@@ -154,11 +126,11 @@
           "市场风险溢价回落"
         ],
         "confidence": "MEDIUM",
-        "current_market_price": 1.028,
-        "current_market_price_as_of": "2026-11-26",
-        "current_price": 1.028,
+        "current_market_price": 1.091,
+        "current_market_price_as_of": "2026-11-27",
+        "current_price": 1.091,
         "entry_price": 1.2,
-        "expected_return": 0.31712062256809337,
+        "expected_return": 0.24106324472960594,
         "formal_buy_entry_price": 1.230909090909091,
         "formal_buy_hurdle": 0.1,
         "kill_thesis": [
@@ -191,10 +163,85 @@
       "position_accounts": [
         "REAL"
       ],
-      "rank_among_current_d2": 7,
+      "rank_among_current_d2": 8,
       "research_freshness": "HOLDING_REUNDERWRITE_REQUIRED",
       "security_id": "159352.SZ",
       "security_name": "A500ETF南方",
+      "trade_authority": "NONE"
+    },
+    {
+      "ai_existing_position": false,
+      "capital_hurdle": 0.1,
+      "cash_hurdle": 0.04,
+      "comparison_status": "RESEARCH_REFRESH_PENDING",
+      "comparison_vector": {
+        "bear_downside": 0.12650871703173894,
+        "capital_hurdle": 0.1,
+        "cash_hurdle": 0.04,
+        "confidence": "MEDIUM_HIGH",
+        "existing_position": true,
+        "expected_return": 0.6310907465355384
+      },
+      "d2_status": "D2_RESEARCH_COMPLETE",
+      "existing_position": true,
+      "holding_unit_costs": [
+        73.0025
+      ],
+      "metrics": {
+        "base_value": 72.45,
+        "bear_downside": 0.12650871703173894,
+        "bear_value": 50.4,
+        "bull_value": 96.6,
+        "catalysts": [
+          "Cloud-service-provider AI server revenue and GPU/ASIC rack shipments remain on a high-growth trajectory through H2.",
+          "Higher-value AI server and high-speed networking mix sustains profit growth above revenue growth.",
+          "Operating cash conversion and free cash flow improve relative to net profit without disproportionate working-capital absorption."
+        ],
+        "confidence": "MEDIUM_HIGH",
+        "current_market_price": 44.74,
+        "current_market_price_as_of": "2026-11-27",
+        "current_price": 44.74,
+        "entry_price": 63.4565217391,
+        "expected_return": 0.6310907465355384,
+        "formal_buy_entry_price": 66.34090909090908,
+        "formal_buy_hurdle": 0.1,
+        "kill_thesis": [
+          "AI server or rack shipment growth decelerates sharply because customer capex weakens, technology transitions disrupt delivery, or market share is lost.",
+          "Gross or net margin reverses despite continued revenue growth, showing the mix upgrade is not durable.",
+          "Working capital and capex persistently absorb cash such that free-cash-flow growth materially lags earnings.",
+          "Customer concentration, export controls or geopolitical supply-chain disruption materially impair delivery or economics."
+        ],
+        "normalized_earnings_basis": {
+          "eps": 3.15,
+          "metric": "2026E_NORMALIZED_EPS",
+          "rationale": "Retained from the 2026-09-11 fresh D2 after checking current post-H1 disclosure state."
+        },
+        "original_bear_downside": -0.17377049180327875,
+        "original_expected_return": 0.19631147540983607,
+        "portfolio_role": null,
+        "preferred_entry_hurdle": 0.15,
+        "preferred_entry_price": 63.4565217391,
+        "price_as_of": "2026-09-24",
+        "price_basis": "PORTFOLIO_MARKS_CURRENT",
+        "probability_weighted_value": 72.975,
+        "scenario_probabilities": {
+          "BASE": 0.5,
+          "BEAR": 0.25,
+          "BULL": 0.25
+        },
+        "underwriting_action": "ADD",
+        "underwriting_price": 61.0,
+        "underwriting_price_as_of": "2026-09-24"
+      },
+      "missing_requirements": [],
+      "peer_expected_return_median": 0.008150721539283756,
+      "position_accounts": [
+        "SIMULATION"
+      ],
+      "rank_among_current_d2": 2,
+      "research_freshness": "RESEARCH_REFRESH_PENDING",
+      "security_id": "601138.SH",
+      "security_name": "工业富联",
       "trade_authority": "NONE"
     },
     {
@@ -265,7 +312,7 @@
       "missing_requirements": [],
       "peer_expected_return_median": 0.008150721539283756,
       "position_accounts": [],
-      "rank_among_current_d2": 44,
+      "rank_among_current_d2": 45,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
       "security_id": "000089.SZ",
       "security_name": "深圳机场",
@@ -277,12 +324,12 @@
       "cash_hurdle": 0.04,
       "comparison_status": "PRICE_BLOCKED",
       "comparison_vector": {
-        "bear_downside": -0.21701407258491168,
+        "bear_downside": -0.20421550704376812,
         "capital_hurdle": 0.1,
         "cash_hurdle": 0.04,
         "confidence": "MEDIUM_HIGH",
         "existing_position": true,
-        "expected_return": 0.026875462913977355
+        "expected_return": 0.0436606086675988
       },
       "d2_status": "D2_RESEARCH_COMPLETE",
       "existing_position": true,
@@ -291,7 +338,7 @@
       ],
       "metrics": {
         "base_value": 98.6,
-        "bear_downside": -0.21701407258491168,
+        "bear_downside": -0.20421550704376812,
         "bear_value": 74.0,
         "bull_value": 117.0,
         "catalysts": [
@@ -300,11 +347,11 @@
           "资本回报持续"
         ],
         "confidence": "MEDIUM_HIGH",
-        "current_market_price": 94.51,
-        "current_market_price_as_of": "2026-11-26",
-        "current_price": 94.51,
+        "current_market_price": 92.99,
+        "current_market_price_as_of": "2026-11-27",
+        "current_price": 92.99,
         "entry_price": 82.0,
-        "expected_return": 0.026875462913977355,
+        "expected_return": 0.0436606086675988,
         "formal_buy_entry_price": 88.22727272727272,
         "formal_buy_hurdle": 0.1,
         "kill_thesis": [
@@ -338,7 +385,7 @@
       "position_accounts": [
         "SIMULATION"
       ],
-      "rank_among_current_d2": 29,
+      "rank_among_current_d2": 25,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
       "security_id": "000333.SZ",
       "security_name": "美的集团",
@@ -495,7 +542,7 @@
       "missing_requirements": [],
       "peer_expected_return_median": 0.008150721539283756,
       "position_accounts": [],
-      "rank_among_current_d2": 28,
+      "rank_among_current_d2": 29,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
       "security_id": "000589.SZ",
       "security_name": "贵州轮胎",
@@ -639,7 +686,7 @@
       "missing_requirements": [],
       "peer_expected_return_median": 0.008150721539283756,
       "position_accounts": [],
-      "rank_among_current_d2": 27,
+      "rank_among_current_d2": 28,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
       "security_id": "000900.SZ",
       "security_name": "现代投资",
@@ -863,7 +910,7 @@
       "missing_requirements": [],
       "peer_expected_return_median": 0.008150721539283756,
       "position_accounts": [],
-      "rank_among_current_d2": 34,
+      "rank_among_current_d2": 35,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
       "security_id": "001228.SZ",
       "security_name": "永泰运",
@@ -956,12 +1003,12 @@
       "cash_hurdle": 0.04,
       "comparison_status": "PASS_NEW_CAPITAL",
       "comparison_vector": {
-        "bear_downside": -0.19489559164733172,
+        "bear_downside": -0.18352941176470583,
         "capital_hurdle": 0.1,
         "cash_hurdle": 0.04,
         "confidence": "MEDIUM",
         "existing_position": true,
-        "expected_return": 0.18549883990719285
+        "expected_return": 0.2022352941176473
       },
       "d2_status": "D2_RESEARCH_COMPLETE",
       "existing_position": true,
@@ -971,7 +1018,7 @@
       ],
       "metrics": {
         "base_value": 5.16,
-        "bear_downside": -0.19489559164733172,
+        "bear_downside": -0.18352941176470583,
         "bear_value": 3.47,
         "bull_value": 6.31,
         "catalysts": [
@@ -981,11 +1028,11 @@
           "Provision coverage remains high while earnings growth continues without relying on outsized bond-realization gains."
         ],
         "confidence": "MEDIUM",
-        "current_market_price": 4.31,
-        "current_market_price_as_of": "2026-11-26",
-        "current_price": 4.31,
+        "current_market_price": 4.25,
+        "current_market_price_as_of": "2026-11-27",
+        "current_price": 4.25,
         "entry_price": 4.25,
-        "expected_return": 0.18549883990719285,
+        "expected_return": 0.2022352941176473,
         "formal_buy_entry_price": 4.6450000000000005,
         "formal_buy_hurdle": 0.1,
         "kill_thesis": [
@@ -1248,7 +1295,7 @@
       "missing_requirements": [],
       "peer_expected_return_median": 0.008150721539283756,
       "position_accounts": [],
-      "rank_among_current_d2": 33,
+      "rank_among_current_d2": 34,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
       "security_id": "002936.SZ",
       "security_name": "郑州银行",
@@ -1412,12 +1459,12 @@
       "cash_hurdle": 0.04,
       "comparison_status": "PRICE_BLOCKED",
       "comparison_vector": {
-        "bear_downside": -0.01318158899373334,
+        "bear_downside": -0.013962861666906523,
         "capital_hurdle": 0.1,
         "cash_hurdle": 0.04,
         "confidence": "MEDIUM",
         "existing_position": true,
-        "expected_return": 0.04012101130879486
+        "expected_return": 0.03929753850582984
       },
       "d2_status": "D2_RESEARCH_COMPLETE",
       "existing_position": true,
@@ -1426,7 +1473,7 @@
       ],
       "metrics": {
         "base_value": 1.45,
-        "bear_downside": -0.01318158899373334,
+        "bear_downside": -0.013962861666906523,
         "bear_value": 1.37,
         "bull_value": 1.5,
         "catalysts": [
@@ -1434,11 +1481,11 @@
           "基金持续获得稳定正收益"
         ],
         "confidence": "MEDIUM",
-        "current_market_price": 1.3883,
-        "current_market_price_as_of": "2026-11-26",
-        "current_price": 1.3883,
+        "current_market_price": 1.3894,
+        "current_market_price_as_of": "2026-11-27",
+        "current_price": 1.3894,
         "entry_price": 1.38,
-        "expected_return": 0.04012101130879486,
+        "expected_return": 0.03929753850582984,
         "formal_buy_entry_price": 1.3127272727272725,
         "formal_buy_hurdle": 0.1,
         "kill_thesis": [
@@ -1471,7 +1518,7 @@
       "position_accounts": [
         "REAL"
       ],
-      "rank_among_current_d2": 25,
+      "rank_among_current_d2": 27,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
       "security_id": "017534.OF",
       "security_name": "富国天利增长债券C",
@@ -1481,14 +1528,14 @@
       "ai_existing_position": false,
       "capital_hurdle": 0.1,
       "cash_hurdle": 0.04,
-      "comparison_status": "PASS_NEW_CAPITAL",
+      "comparison_status": "PRICE_BLOCKED",
       "comparison_vector": {
-        "bear_downside": -0.1255144032921811,
+        "bear_downside": -0.14400805639476333,
         "capital_hurdle": 0.1,
         "cash_hurdle": 0.04,
         "confidence": "MEDIUM",
         "existing_position": true,
-        "expected_return": 0.12139917695473246
+        "expected_return": 0.09768378650553866
       },
       "d2_status": "D2_RESEARCH_COMPLETE",
       "existing_position": true,
@@ -1497,18 +1544,18 @@
       ],
       "metrics": {
         "base_value": 2.25,
-        "bear_downside": -0.1255144032921811,
+        "bear_downside": -0.14400805639476333,
         "bear_value": 1.7,
         "bull_value": 2.45,
         "catalysts": [
           "统一为单一低成本、高流动性S&P500载体"
         ],
         "confidence": "MEDIUM",
-        "current_market_price": 1.944,
-        "current_market_price_as_of": "2026-11-26",
-        "current_price": 1.944,
+        "current_market_price": 1.986,
+        "current_market_price_as_of": "2026-11-27",
+        "current_price": 1.986,
         "entry_price": 2.0,
-        "expected_return": 0.12139917695473246,
+        "expected_return": 0.09768378650553866,
         "formal_buy_entry_price": 1.9818181818181815,
         "formal_buy_hurdle": 0.1,
         "kill_thesis": [
@@ -1540,7 +1587,7 @@
       "position_accounts": [
         "REAL"
       ],
-      "rank_among_current_d2": 19,
+      "rank_among_current_d2": 18,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
       "security_id": "159612.SZ",
       "security_name": "标普500ETF国泰",
@@ -1552,12 +1599,12 @@
       "cash_hurdle": 0.04,
       "comparison_status": "PASS_NEW_CAPITAL",
       "comparison_vector": {
-        "bear_downside": -0.11372130272290448,
+        "bear_downside": -0.13811007268951192,
         "capital_hurdle": 0.1,
         "cash_hurdle": 0.04,
         "confidence": "MEDIUM",
         "existing_position": true,
-        "expected_return": 0.13828083288841442
+        "expected_return": 0.10695742471443426
       },
       "d2_status": "D2_RESEARCH_COMPLETE",
       "existing_position": true,
@@ -1566,7 +1613,7 @@
       ],
       "metrics": {
         "base_value": 2.2,
-        "bear_downside": -0.11372130272290448,
+        "bear_downside": -0.13811007268951192,
         "bear_value": 1.66,
         "bull_value": 2.4,
         "catalysts": [
@@ -1574,11 +1621,11 @@
           "人民币资产与美元资产分散化价值"
         ],
         "confidence": "MEDIUM",
-        "current_market_price": 1.873,
-        "current_market_price_as_of": "2026-11-26",
-        "current_price": 1.873,
+        "current_market_price": 1.926,
+        "current_market_price_as_of": "2026-11-27",
+        "current_price": 1.926,
         "entry_price": 1.95,
-        "expected_return": 0.13828083288841442,
+        "expected_return": 0.10695742471443426,
         "formal_buy_entry_price": 1.9381818181818182,
         "formal_buy_hurdle": 0.1,
         "kill_thesis": [
@@ -1623,12 +1670,12 @@
       "cash_hurdle": 0.04,
       "comparison_status": "PRICE_BLOCKED",
       "comparison_vector": {
-        "bear_downside": 0.009651076466221431,
+        "bear_downside": -0.0024205970806131516,
         "capital_hurdle": 0.1,
         "cash_hurdle": 0.04,
         "confidence": "MEDIUM",
         "existing_position": true,
-        "expected_return": 0.06458797327394206
+        "expected_return": 0.051859458666471125
       },
       "d2_status": "D2_RESEARCH_COMPLETE",
       "existing_position": true,
@@ -1637,18 +1684,18 @@
       ],
       "metrics": {
         "base_value": 1.44,
-        "bear_downside": 0.009651076466221431,
+        "bear_downside": -0.0024205970806131516,
         "bear_value": 1.36,
         "bull_value": 1.49,
         "catalysts": [
           "债券市场利率环境改善"
         ],
         "confidence": "MEDIUM",
-        "current_market_price": 1.347,
-        "current_market_price_as_of": "2026-11-26",
-        "current_price": 1.347,
+        "current_market_price": 1.3633,
+        "current_market_price_as_of": "2026-11-27",
+        "current_price": 1.3633,
         "entry_price": 1.37,
-        "expected_return": 0.06458797327394206,
+        "expected_return": 0.051859458666471125,
         "formal_buy_entry_price": 1.3036363636363635,
         "formal_buy_hurdle": 0.1,
         "kill_thesis": [
@@ -1681,7 +1728,7 @@
       "position_accounts": [
         "REAL"
       ],
-      "rank_among_current_d2": 22,
+      "rank_among_current_d2": 24,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
       "security_id": "217003.OF",
       "security_name": "招商安泰债券A",
@@ -1691,14 +1738,14 @@
       "ai_existing_position": false,
       "capital_hurdle": 0.1,
       "cash_hurdle": 0.04,
-      "comparison_status": "PASS_NEW_CAPITAL",
+      "comparison_status": "PRICE_BLOCKED",
       "comparison_vector": {
-        "bear_downside": -0.17214191852825234,
+        "bear_downside": -0.20654911838790935,
         "capital_hurdle": 0.1,
         "cash_hurdle": 0.04,
         "confidence": "MEDIUM_HIGH",
         "existing_position": true,
-        "expected_return": 0.12680683311432306
+        "expected_return": 0.07997481108312332
       },
       "d2_status": "D2_RESEARCH_COMPLETE",
       "existing_position": true,
@@ -1707,7 +1754,7 @@
       ],
       "metrics": {
         "base_value": 17.5,
-        "bear_downside": -0.17214191852825234,
+        "bear_downside": -0.20654911838790935,
         "bear_value": 12.6,
         "bull_value": 21.0,
         "catalysts": [
@@ -1715,11 +1762,11 @@
           "现金转换持续改善"
         ],
         "confidence": "MEDIUM_HIGH",
-        "current_market_price": 15.22,
-        "current_market_price_as_of": "2026-11-26",
-        "current_price": 15.22,
+        "current_market_price": 15.88,
+        "current_market_price_as_of": "2026-11-27",
+        "current_price": 15.88,
         "entry_price": 14.5,
-        "expected_return": 0.12680683311432306,
+        "expected_return": 0.07997481108312332,
         "formal_buy_entry_price": 15.590909090909088,
         "formal_buy_hurdle": 0.1,
         "kill_thesis": [
@@ -1752,7 +1799,7 @@
       "position_accounts": [
         "SIMULATION"
       ],
-      "rank_among_current_d2": 18,
+      "rank_among_current_d2": 20,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
       "security_id": "300012.SZ",
       "security_name": "华测检测",
@@ -1836,12 +1883,12 @@
       "cash_hurdle": 0.04,
       "comparison_status": "PASS_NEW_CAPITAL",
       "comparison_vector": {
-        "bear_downside": -0.03474903474903468,
+        "bear_downside": -0.09420289855072472,
         "capital_hurdle": 0.1,
         "cash_hurdle": 0.04,
         "confidence": "MEDIUM_HIGH",
         "existing_position": true,
-        "expected_return": 0.3629343629343631
+        "expected_return": 0.27898550724637694
       },
       "d2_status": "D2_RESEARCH_COMPLETE",
       "existing_position": true,
@@ -1850,7 +1897,7 @@
       ],
       "metrics": {
         "base_value": 70.4,
-        "bear_downside": -0.03474903474903468,
+        "bear_downside": -0.09420289855072472,
         "bear_value": 50.0,
         "bull_value": 96.9,
         "catalysts": [
@@ -1860,11 +1907,11 @@
           "Q2 earnings recovery continues through H2 with better operating leverage."
         ],
         "confidence": "MEDIUM_HIGH",
-        "current_market_price": 51.8,
-        "current_market_price_as_of": "2026-11-26",
-        "current_price": 51.8,
+        "current_market_price": 55.2,
+        "current_market_price_as_of": "2026-11-27",
+        "current_price": 55.2,
         "entry_price": 61.39,
-        "expected_return": 0.3629343629343631,
+        "expected_return": 0.27898550724637694,
         "formal_buy_entry_price": 64.18181818181819,
         "formal_buy_hurdle": 0.1,
         "kill_thesis": [
@@ -1901,7 +1948,7 @@
       "position_accounts": [
         "SIMULATION"
       ],
-      "rank_among_current_d2": 6,
+      "rank_among_current_d2": 7,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
       "security_id": "300124.SZ",
       "security_name": "汇川技术",
@@ -2132,12 +2179,12 @@
       "cash_hurdle": 0.04,
       "comparison_status": "HOLDING_REUNDERWRITE_REQUIRED",
       "comparison_vector": {
-        "bear_downside": 0.3808637743609833,
+        "bear_downside": 0.3062207605725138,
         "capital_hurdle": 0.1,
         "cash_hurdle": 0.04,
         "confidence": "HIGH",
         "existing_position": true,
-        "expected_return": 1.1411468024679268
+        "expected_return": 1.0254064569919872
       },
       "d2_status": "D2_RESEARCH_COMPLETE",
       "existing_position": true,
@@ -2146,7 +2193,7 @@
       ],
       "metrics": {
         "base_value": 436.8,
-        "bear_downside": 0.3808637743609833,
+        "bear_downside": 0.3062207605725138,
         "bear_value": 282.0,
         "bull_value": 562.5,
         "catalysts": [
@@ -2156,11 +2203,11 @@
           "大额回购或资本回报改善强化每股价值"
         ],
         "confidence": "HIGH",
-        "current_market_price": 204.22,
-        "current_market_price_as_of": "2026-11-26",
-        "current_price": 204.22,
+        "current_market_price": 215.89,
+        "current_market_price_as_of": "2026-11-27",
+        "current_price": 215.89,
         "entry_price": 365.0,
-        "expected_return": 1.1411468024679268,
+        "expected_return": 1.0254064569919872,
         "formal_buy_entry_price": 397.51363636363635,
         "formal_buy_hurdle": 0.1,
         "kill_thesis": [
@@ -2344,7 +2391,7 @@
       "missing_requirements": [],
       "peer_expected_return_median": 0.008150721539283756,
       "position_accounts": [],
-      "rank_among_current_d2": 37,
+      "rank_among_current_d2": 36,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
       "security_id": "301109.SZ",
       "security_name": "军信股份",
@@ -2580,12 +2627,12 @@
       "cash_hurdle": 0.04,
       "comparison_status": "HOLDING_REUNDERWRITE_REQUIRED",
       "comparison_vector": {
-        "bear_downside": 0.10394021739130443,
+        "bear_downside": 0.014990630855715281,
         "capital_hurdle": 0.1,
         "cash_hurdle": 0.04,
         "confidence": "MEDIUM",
         "existing_position": true,
-        "expected_return": 0.43342391304347827
+        "expected_return": 0.31792629606495937
       },
       "d2_status": "D2_RESEARCH_COMPLETE",
       "existing_position": true,
@@ -2595,7 +2642,7 @@
       ],
       "metrics": {
         "base_value": 8.7,
-        "bear_downside": 0.10394021739130443,
+        "bear_downside": 0.014990630855715281,
         "bear_value": 6.5,
         "bull_value": 9.6,
         "catalysts": [
@@ -2603,11 +2650,11 @@
           "小中盘风险溢价修复"
         ],
         "confidence": "MEDIUM",
-        "current_market_price": 5.888,
-        "current_market_price_as_of": "2026-11-26",
-        "current_price": 5.888,
+        "current_market_price": 6.404,
+        "current_market_price_as_of": "2026-11-27",
+        "current_price": 6.404,
         "entry_price": 7.4,
-        "expected_return": 0.43342391304347827,
+        "expected_return": 0.31792629606495937,
         "formal_buy_entry_price": 7.672727272727272,
         "formal_buy_hurdle": 0.1,
         "kill_thesis": [
@@ -2653,12 +2700,12 @@
       "cash_hurdle": 0.04,
       "comparison_status": "PRICE_BLOCKED",
       "comparison_vector": {
-        "bear_downside": -0.21622867680958968,
+        "bear_downside": -0.2015030530765617,
         "capital_hurdle": 0.1,
         "cash_hurdle": 0.04,
         "confidence": "MEDIUM_HIGH",
         "existing_position": true,
-        "expected_return": 0.03734439834024883
+        "expected_return": 0.056834194457491716
       },
       "d2_status": "D2_RESEARCH_COMPLETE",
       "existing_position": true,
@@ -2667,7 +2714,7 @@
       ],
       "metrics": {
         "base_value": 46.0,
-        "bear_downside": -0.21622867680958968,
+        "bear_downside": -0.2015030530765617,
         "bear_value": 34.0,
         "bull_value": 54.0,
         "catalysts": [
@@ -2675,11 +2722,11 @@
           "财富管理与非息收入改善"
         ],
         "confidence": "MEDIUM_HIGH",
-        "current_market_price": 43.38,
-        "current_market_price_as_of": "2026-11-26",
-        "current_price": 43.38,
+        "current_market_price": 42.58,
+        "current_market_price_as_of": "2026-11-27",
+        "current_price": 42.58,
         "entry_price": 38.0,
-        "expected_return": 0.03734439834024883,
+        "expected_return": 0.056834194457491716,
         "formal_buy_entry_price": 40.90909090909091,
         "formal_buy_hurdle": 0.1,
         "kill_thesis": [
@@ -2712,7 +2759,7 @@
       "position_accounts": [
         "SIMULATION"
       ],
-      "rank_among_current_d2": 26,
+      "rank_among_current_d2": 23,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
       "security_id": "600036.SH",
       "security_name": "招商银行",
@@ -2724,12 +2771,12 @@
       "cash_hurdle": 0.04,
       "comparison_status": "PRICE_BLOCKED",
       "comparison_vector": {
-        "bear_downside": -0.19746568109820484,
+        "bear_downside": -0.22242684673623891,
         "capital_hurdle": 0.1,
         "cash_hurdle": 0.04,
         "confidence": "MEDIUM",
         "existing_position": true,
-        "expected_return": 0.09820485744456176
+        "expected_return": 0.06404747288725199
       },
       "d2_status": "D2_RESEARCH_COMPLETE",
       "existing_position": true,
@@ -2738,7 +2785,7 @@
       ],
       "metrics": {
         "base_value": 52.0,
-        "bear_downside": -0.19746568109820484,
+        "bear_downside": -0.22242684673623891,
         "bear_value": 38.0,
         "bull_value": 66.0,
         "catalysts": [
@@ -2746,11 +2793,11 @@
           "海外授权与商业化兑现"
         ],
         "confidence": "MEDIUM",
-        "current_market_price": 47.35,
-        "current_market_price_as_of": "2026-11-26",
-        "current_price": 47.35,
+        "current_market_price": 48.87,
+        "current_market_price_as_of": "2026-11-27",
+        "current_price": 48.87,
         "entry_price": 43.0,
-        "expected_return": 0.09820485744456176,
+        "expected_return": 0.06404747288725199,
         "formal_buy_entry_price": 47.272727272727266,
         "formal_buy_hurdle": 0.1,
         "kill_thesis": [
@@ -2783,7 +2830,7 @@
       "position_accounts": [
         "SIMULATION"
       ],
-      "rank_among_current_d2": 20,
+      "rank_among_current_d2": 22,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
       "security_id": "600276.SH",
       "security_name": "恒瑞医药",
@@ -2795,12 +2842,12 @@
       "cash_hurdle": 0.04,
       "comparison_status": "PASS_NEW_CAPITAL",
       "comparison_vector": {
-        "bear_downside": -0.29587795217837765,
+        "bear_downside": -0.3078586878154289,
         "capital_hurdle": 0.1,
         "cash_hurdle": 0.04,
         "confidence": "MEDIUM_HIGH",
         "existing_position": true,
-        "expected_return": 0.2263458999559922
+        "expected_return": 0.20547945205479445
       },
       "d2_status": "D2_RESEARCH_COMPLETE",
       "existing_position": true,
@@ -2809,7 +2856,7 @@
       ],
       "metrics": {
         "base_value": 83.2,
-        "bear_downside": -0.29587795217837765,
+        "bear_downside": -0.3078586878154289,
         "bear_value": 48.0,
         "bull_value": 120.0,
         "catalysts": [
@@ -2819,11 +2866,11 @@
           "Capex transitions toward cash returns and deleveraging while the interim payout remains sustainable."
         ],
         "confidence": "MEDIUM_HIGH",
-        "current_market_price": 68.17,
-        "current_market_price_as_of": "2026-11-26",
-        "current_price": 68.17,
+        "current_market_price": 69.35,
+        "current_market_price_as_of": "2026-11-27",
+        "current_price": 69.35,
         "entry_price": 72.7,
-        "expected_return": 0.2263458999559922,
+        "expected_return": 0.20547945205479445,
         "formal_buy_entry_price": 73.84615384615384,
         "formal_buy_hurdle": 0.1,
         "kill_thesis": [
@@ -2872,12 +2919,12 @@
       "cash_hurdle": 0.04,
       "comparison_status": "AVOID_NEGATIVE_EXPECTED_RETURN",
       "comparison_vector": {
-        "bear_downside": -0.24359495729971525,
+        "bear_downside": -0.2503022974607012,
         "capital_hurdle": 0.1,
         "cash_hurdle": 0.04,
         "confidence": "MEDIUM",
         "existing_position": true,
-        "expected_return": -0.019926799511996718
+        "expected_return": -0.028617492946392487
       },
       "d2_status": "D2_RESEARCH_COMPLETE",
       "existing_position": true,
@@ -2886,7 +2933,7 @@
       ],
       "metrics": {
         "base_value": 24.4,
-        "bear_downside": -0.24359495729971525,
+        "bear_downside": -0.2503022974607012,
         "bear_value": 18.6,
         "bull_value": 29.0,
         "catalysts": [
@@ -2894,11 +2941,11 @@
           "海外和新业务盈利改善"
         ],
         "confidence": "MEDIUM",
-        "current_market_price": 24.59,
-        "current_market_price_as_of": "2026-11-26",
-        "current_price": 24.59,
+        "current_market_price": 24.81,
+        "current_market_price_as_of": "2026-11-27",
+        "current_price": 24.81,
         "entry_price": 21.0,
-        "expected_return": -0.019926799511996718,
+        "expected_return": -0.028617492946392487,
         "formal_buy_entry_price": 21.90909090909091,
         "formal_buy_hurdle": 0.1,
         "kill_thesis": [
@@ -2931,7 +2978,7 @@
       "position_accounts": [
         "SIMULATION"
       ],
-      "rank_among_current_d2": 35,
+      "rank_among_current_d2": 38,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
       "security_id": "600406.SH",
       "security_name": "国电南瑞",
@@ -3007,7 +3054,7 @@
       "missing_requirements": [],
       "peer_expected_return_median": 0.008150721539283756,
       "position_accounts": [],
-      "rank_among_current_d2": 21,
+      "rank_among_current_d2": 19,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
       "security_id": "600428.SH",
       "security_name": "中远海特",
@@ -3019,12 +3066,12 @@
       "cash_hurdle": 0.04,
       "comparison_status": "PASS_NEW_CAPITAL",
       "comparison_vector": {
-        "bear_downside": -0.2057267919022433,
+        "bear_downside": -0.21004897514964638,
         "capital_hurdle": 0.1,
         "cash_hurdle": 0.04,
         "confidence": "MEDIUM_HIGH",
         "existing_position": true,
-        "expected_return": 0.15379354368046694
+        "expected_return": 0.14751496462905855
       },
       "d2_status": "D2_RESEARCH_COMPLETE",
       "existing_position": true,
@@ -3033,7 +3080,7 @@
       ],
       "metrics": {
         "base_value": 63.75,
-        "bear_downside": -0.2057267919022433,
+        "bear_downside": -0.21004897514964638,
         "bear_value": 43.55,
         "bull_value": 82.0,
         "catalysts": [
@@ -3043,11 +3090,11 @@
           "The RMB1.00 per-share interim cash dividend is implemented while balance-sheet liquidity remains comfortable."
         ],
         "confidence": "MEDIUM_HIGH",
-        "current_market_price": 54.83,
-        "current_market_price_as_of": "2026-11-26",
-        "current_price": 54.83,
+        "current_market_price": 55.13,
+        "current_market_price_as_of": "2026-11-27",
+        "current_price": 55.13,
         "entry_price": 55.01,
-        "expected_return": 0.15379354368046694,
+        "expected_return": 0.14751496462905855,
         "formal_buy_entry_price": 57.51136363636363,
         "formal_buy_hurdle": 0.1,
         "kill_thesis": [
@@ -3088,7 +3135,7 @@
       "position_accounts": [
         "SIMULATION"
       ],
-      "rank_among_current_d2": 14,
+      "rank_among_current_d2": 15,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
       "security_id": "600660.SH",
       "security_name": "福耀玻璃",
@@ -3100,12 +3147,12 @@
       "cash_hurdle": 0.04,
       "comparison_status": "PRICE_BLOCKED",
       "comparison_vector": {
-        "bear_downside": -0.24611973392461195,
+        "bear_downside": -0.2290249433106576,
         "capital_hurdle": 0.1,
         "cash_hurdle": 0.04,
         "confidence": "MEDIUM",
         "existing_position": true,
-        "expected_return": 0.042128603104212736
+        "expected_return": 0.06575963718820854
       },
       "d2_status": "D2_RESEARCH_COMPLETE",
       "existing_position": true,
@@ -3114,7 +3161,7 @@
       ],
       "metrics": {
         "base_value": 24.0,
-        "bear_downside": -0.24611973392461195,
+        "bear_downside": -0.2290249433106576,
         "bear_value": 17.0,
         "bull_value": 29.0,
         "catalysts": [
@@ -3122,11 +3169,11 @@
           "AI/高端产品提升效率与结构"
         ],
         "confidence": "MEDIUM",
-        "current_market_price": 22.55,
-        "current_market_price_as_of": "2026-11-26",
-        "current_price": 22.55,
+        "current_market_price": 22.05,
+        "current_market_price_as_of": "2026-11-27",
+        "current_price": 22.05,
         "entry_price": 20.0,
-        "expected_return": 0.042128603104212736,
+        "expected_return": 0.06575963718820854,
         "formal_buy_entry_price": 21.363636363636363,
         "formal_buy_hurdle": 0.1,
         "kill_thesis": [
@@ -3159,7 +3206,7 @@
       "position_accounts": [
         "SIMULATION"
       ],
-      "rank_among_current_d2": 24,
+      "rank_among_current_d2": 21,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
       "security_id": "600690.SH",
       "security_name": "海尔智家",
@@ -3232,7 +3279,7 @@
       "missing_requirements": [],
       "peer_expected_return_median": 0.008150721539283756,
       "position_accounts": [],
-      "rank_among_current_d2": 23,
+      "rank_among_current_d2": 26,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
       "security_id": "600737.SH",
       "security_name": "中粮糖业",
@@ -3244,12 +3291,12 @@
       "cash_hurdle": 0.04,
       "comparison_status": "AVOID_NEGATIVE_EXPECTED_RETURN",
       "comparison_vector": {
-        "bear_downside": -0.2632075471698113,
+        "bear_downside": -0.2495195387572069,
         "capital_hurdle": 0.1,
         "cash_hurdle": 0.04,
         "confidence": "MEDIUM_HIGH",
         "existing_position": true,
-        "expected_return": -0.023773584905660505
+        "expected_return": -0.0056374119154388724
       },
       "d2_status": "D2_RESEARCH_COMPLETE",
       "existing_position": true,
@@ -3258,7 +3305,7 @@
       ],
       "metrics": {
         "base_value": 31.16,
-        "bear_downside": -0.2632075471698113,
+        "bear_downside": -0.2495195387572069,
         "bear_value": 23.43,
         "bull_value": 38.31,
         "catalysts": [
@@ -3268,11 +3315,11 @@
           "分红可见性维持"
         ],
         "confidence": "MEDIUM_HIGH",
-        "current_market_price": 31.8,
-        "current_market_price_as_of": "2026-11-26",
-        "current_price": 31.8,
+        "current_market_price": 31.22,
+        "current_market_price_as_of": "2026-11-27",
+        "current_price": 31.22,
         "entry_price": 27.26,
-        "expected_return": -0.023773584905660505,
+        "expected_return": -0.0056374119154388724,
         "formal_buy_entry_price": 28.221818181818175,
         "formal_buy_hurdle": 0.1,
         "kill_thesis": [
@@ -3313,7 +3360,7 @@
       "position_accounts": [
         "SIMULATION"
       ],
-      "rank_among_current_d2": 36,
+      "rank_among_current_d2": 33,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
       "security_id": "600900.SH",
       "security_name": "长江电力",
@@ -3385,7 +3432,7 @@
       "missing_requirements": [],
       "peer_expected_return_median": 0.008150721539283756,
       "position_accounts": [],
-      "rank_among_current_d2": 38,
+      "rank_among_current_d2": 37,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
       "security_id": "600919.SH",
       "security_name": "江苏银行",
@@ -3397,12 +3444,12 @@
       "cash_hurdle": 0.04,
       "comparison_status": "PASS_NEW_CAPITAL",
       "comparison_vector": {
-        "bear_downside": -0.12536443148688048,
+        "bear_downside": -0.1281885695834678,
         "capital_hurdle": 0.1,
         "cash_hurdle": 0.04,
         "confidence": "MEDIUM_HIGH",
         "existing_position": true,
-        "expected_return": 0.16618075801749277
+        "expected_return": 0.16241524055537626
       },
       "d2_status": "D2_RESEARCH_COMPLETE",
       "existing_position": true,
@@ -3411,7 +3458,7 @@
       ],
       "metrics": {
         "base_value": 36.0,
-        "bear_downside": -0.12536443148688048,
+        "bear_downside": -0.1281885695834678,
         "bear_value": 27.0,
         "bull_value": 45.0,
         "catalysts": [
@@ -3420,11 +3467,11 @@
           "资本回报维持"
         ],
         "confidence": "MEDIUM_HIGH",
-        "current_market_price": 30.87,
-        "current_market_price_as_of": "2026-11-26",
-        "current_price": 30.87,
+        "current_market_price": 30.97,
+        "current_market_price_as_of": "2026-11-27",
+        "current_price": 30.97,
         "entry_price": 31.0,
-        "expected_return": 0.16618075801749277,
+        "expected_return": 0.16241524055537626,
         "formal_buy_entry_price": 32.72727272727273,
         "formal_buy_hurdle": 0.1,
         "kill_thesis": [
@@ -3469,12 +3516,12 @@
       "cash_hurdle": 0.04,
       "comparison_status": "AVOID_NEGATIVE_EXPECTED_RETURN",
       "comparison_vector": {
-        "bear_downside": -0.3066192560175055,
+        "bear_downside": -0.27907858564792876,
         "capital_hurdle": 0.1,
         "cash_hurdle": 0.04,
         "confidence": "MEDIUM_HIGH",
         "existing_position": true,
-        "expected_return": -0.1264815827862874
+        "expected_return": -0.09178595127500233
       },
       "d2_status": "D2_RESEARCH_COMPLETE",
       "existing_position": true,
@@ -3483,7 +3530,7 @@
       ],
       "metrics": {
         "base_value": 96.1,
-        "bear_downside": -0.3066192560175055,
+        "bear_downside": -0.27907858564792876,
         "bear_value": 76.05,
         "bull_value": 119.7,
         "catalysts": [
@@ -3493,11 +3540,11 @@
           "Dividend growth remains intact while payout sustainability and balance-sheet strength are preserved."
         ],
         "confidence": "MEDIUM_HIGH",
-        "current_market_price": 109.68,
-        "current_market_price_as_of": "2026-11-26",
-        "current_price": 109.68,
+        "current_market_price": 105.49,
+        "current_market_price_as_of": "2026-11-27",
+        "current_price": 105.49,
         "entry_price": 92.09,
-        "expected_return": -0.1264815827862874,
+        "expected_return": -0.09178595127500233,
         "formal_buy_entry_price": 87.09772727272727,
         "formal_buy_hurdle": 0.1,
         "kill_thesis": [
@@ -3535,7 +3582,7 @@
       "position_accounts": [
         "SIMULATION"
       ],
-      "rank_among_current_d2": 45,
+      "rank_among_current_d2": 43,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
       "security_id": "600941.SH",
       "security_name": "中国移动",
@@ -3617,81 +3664,6 @@
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
       "security_id": "601088.SH",
       "security_name": "中国神华",
-      "trade_authority": "NONE"
-    },
-    {
-      "ai_existing_position": false,
-      "capital_hurdle": 0.1,
-      "cash_hurdle": 0.04,
-      "comparison_status": "HOLDING_REUNDERWRITE_REQUIRED",
-      "comparison_vector": {
-        "bear_downside": 0.2292682926829268,
-        "capital_hurdle": 0.1,
-        "cash_hurdle": 0.04,
-        "confidence": "MEDIUM_HIGH",
-        "existing_position": true,
-        "expected_return": 0.7798780487804877
-      },
-      "d2_status": "D2_RESEARCH_COMPLETE",
-      "existing_position": true,
-      "holding_unit_costs": [
-        73.0025
-      ],
-      "metrics": {
-        "base_value": 72.45,
-        "bear_downside": 0.2292682926829268,
-        "bear_value": 50.4,
-        "bull_value": 96.6,
-        "catalysts": [
-          "Cloud-service-provider AI server revenue and GPU/ASIC rack shipments remain on a high-growth trajectory through H2.",
-          "Higher-value AI server and high-speed networking mix sustains profit growth above revenue growth.",
-          "Operating cash conversion and free cash flow improve relative to net profit without disproportionate working-capital absorption."
-        ],
-        "confidence": "MEDIUM_HIGH",
-        "current_market_price": 41.0,
-        "current_market_price_as_of": "2026-11-26",
-        "current_price": 41.0,
-        "entry_price": 63.4565217391,
-        "expected_return": 0.7798780487804877,
-        "formal_buy_entry_price": 66.34090909090908,
-        "formal_buy_hurdle": 0.1,
-        "kill_thesis": [
-          "AI server or rack shipment growth decelerates sharply because customer capex weakens, technology transitions disrupt delivery, or market share is lost.",
-          "Gross or net margin reverses despite continued revenue growth, showing the mix upgrade is not durable.",
-          "Working capital and capex persistently absorb cash such that free-cash-flow growth materially lags earnings.",
-          "Customer concentration, export controls or geopolitical supply-chain disruption materially impair delivery or economics."
-        ],
-        "normalized_earnings_basis": {
-          "eps": 3.15,
-          "metric": "2026E_NORMALIZED_EPS",
-          "rationale": "Retained from the 2026-09-11 fresh D2 after checking current post-H1 disclosure state."
-        },
-        "original_bear_downside": -0.17377049180327875,
-        "original_expected_return": 0.19631147540983607,
-        "portfolio_role": null,
-        "preferred_entry_hurdle": 0.15,
-        "preferred_entry_price": 63.4565217391,
-        "price_as_of": "2026-09-24",
-        "price_basis": "PORTFOLIO_MARKS_CURRENT",
-        "probability_weighted_value": 72.975,
-        "scenario_probabilities": {
-          "BASE": 0.5,
-          "BEAR": 0.25,
-          "BULL": 0.25
-        },
-        "underwriting_action": "ADD",
-        "underwriting_price": 61.0,
-        "underwriting_price_as_of": "2026-09-24"
-      },
-      "missing_requirements": [],
-      "peer_expected_return_median": 0.008150721539283756,
-      "position_accounts": [
-        "SIMULATION"
-      ],
-      "rank_among_current_d2": 2,
-      "research_freshness": "HOLDING_REUNDERWRITE_REQUIRED",
-      "security_id": "601138.SH",
-      "security_name": "工业富联",
       "trade_authority": "NONE"
     },
     {
@@ -3926,7 +3898,7 @@
       "missing_requirements": [],
       "peer_expected_return_median": 0.008150721539283756,
       "position_accounts": [],
-      "rank_among_current_d2": 15,
+      "rank_among_current_d2": 14,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
       "security_id": "601886.SH",
       "security_name": "江河集团",
@@ -3938,12 +3910,12 @@
       "cash_hurdle": 0.04,
       "comparison_status": "HOLDING_REUNDERWRITE_REQUIRED",
       "comparison_vector": {
-        "bear_downside": 0.040000000000000036,
+        "bear_downside": -0.006036217303822977,
         "capital_hurdle": 0.1,
         "cash_hurdle": 0.04,
         "confidence": "MEDIUM_HIGH",
         "existing_position": true,
-        "expected_return": 0.5594736842105263
+        "expected_return": 0.49044265593561365
       },
       "d2_status": "D2_RESEARCH_COMPLETE",
       "existing_position": true,
@@ -3952,7 +3924,7 @@
       ],
       "metrics": {
         "base_value": 36.975,
-        "bear_downside": 0.040000000000000036,
+        "bear_downside": -0.006036217303822977,
         "bear_value": 24.7,
         "bull_value": 49.5,
         "catalysts": [
@@ -3962,11 +3934,11 @@
           "Operating cash flow remains strong and balance-sheet leverage stays around or below the current sub-50% level."
         ],
         "confidence": "MEDIUM_HIGH",
-        "current_market_price": 23.75,
-        "current_market_price_as_of": "2026-11-26",
-        "current_price": 23.75,
+        "current_market_price": 24.85,
+        "current_market_price_as_of": "2026-11-27",
+        "current_price": 24.85,
         "entry_price": 32.21,
-        "expected_return": 0.5594736842105263,
+        "expected_return": 0.49044265593561365,
         "formal_buy_entry_price": 33.67045454545455,
         "formal_buy_hurdle": 0.1,
         "kill_thesis": [
@@ -4161,7 +4133,7 @@
       "missing_requirements": [],
       "peer_expected_return_median": 0.008150721539283756,
       "position_accounts": [],
-      "rank_among_current_d2": 43,
+      "rank_among_current_d2": 44,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
       "security_id": "601988.SH",
       "security_name": "中国银行",
@@ -4467,12 +4439,12 @@
       "cash_hurdle": 0.04,
       "comparison_status": "HOLDING_REUNDERWRITE_REQUIRED",
       "comparison_vector": {
-        "bear_downside": 0.0852713178294573,
+        "bear_downside": 0.04477611940298498,
         "capital_hurdle": 0.1,
         "cash_hurdle": 0.04,
         "confidence": "MEDIUM_HIGH",
         "existing_position": true,
-        "expected_return": 0.4534883720930232
+        "expected_return": 0.39925373134328357
       },
       "d2_status": "D2_RESEARCH_COMPLETE",
       "existing_position": true,
@@ -4481,7 +4453,7 @@
       ],
       "metrics": {
         "base_value": 38.0,
-        "bear_downside": 0.0852713178294573,
+        "bear_downside": 0.04477611940298498,
         "bear_value": 28.0,
         "bull_value": 46.0,
         "catalysts": [
@@ -4490,11 +4462,11 @@
           "特燃特气持续放量"
         ],
         "confidence": "MEDIUM_HIGH",
-        "current_market_price": 25.8,
-        "current_market_price_as_of": "2026-11-26",
-        "current_price": 25.8,
+        "current_market_price": 26.8,
+        "current_market_price_as_of": "2026-11-27",
+        "current_price": 26.8,
         "entry_price": 31.0,
-        "expected_return": 0.4534883720930232,
+        "expected_return": 0.39925373134328357,
         "formal_buy_entry_price": 34.090909090909086,
         "formal_buy_hurdle": 0.1,
         "kill_thesis": [
@@ -4763,7 +4735,7 @@
       "missing_requirements": [],
       "peer_expected_return_median": 0.008150721539283756,
       "position_accounts": [],
-      "rank_among_current_d2": 8,
+      "rank_among_current_d2": 6,
       "research_freshness": "FRESH_D2_REQUIRED_ON_PRICE_CROSS",
       "security_id": "920663.BJ",
       "security_name": "明阳科技",
@@ -4771,7 +4743,7 @@
     }
   ],
   "schema_version": "2.0.0",
-  "source_d2_state_id": "RESEARCH_QUEUE_D2_CURRENT_0c31eed8b9114a64_SEMANTIC_749221288508",
-  "state_id": "CAPITAL_COMPARISON_CURRENT_MARK_REBASED_96d1c3e22fa23f43",
+  "source_d2_state_id": "RESEARCH_QUEUE_D2_CURRENT_0039c005e74d6338_SEMANTIC_87b4c10c34d8",
+  "state_id": "CAPITAL_COMPARISON_CURRENT_MARK_REBASED_1f05b462a18bb672",
   "status": "PASS_LIVE_CAPITAL_COMPARISON"
 }
