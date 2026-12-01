@@ -92,7 +92,28 @@ jobs:
           git show origin/operating-current:operating_current/domains/A_SHARE_FULL_MARKET.json | python -c "import json,sys; row=json.load(sys.stdin); assert row.get('status')=='PASS'; assert row.get('trade_authority')=='NONE'; pairs=[('source_branch','SOURCE_BRANCH'),('source_commit_sha','SOURCE_COMMIT'),('data_watermark','SOURCE_WATERMARK')]; vals=[(name,str(row.get(key) or '')) for key,name in pairs]; assert all(v for _,v in vals); print('\\n'.join(name+'='+value for name,value in vals))" > /tmp/OCC_R2A_SOURCE.env
           cat /tmp/OCC_R2A_SOURCE.env >> "$GITHUB_ENV"
           cat /tmp/OCC_R2A_SOURCE.env
+      - name: Preserve exact valuation authority
+        id: exact_route
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          if git show origin/operating-current:operating_current/domains/FINANCIAL_VALUATION_CONTEXT.json > /tmp/occ-r2a-exact-current.json 2>/dev/null; then
+            python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          v=json.load(open('/tmp/occ-r2a-exact-current.json',encoding='utf-8'))
+          exact=v.get('status')=='PASS' and v.get('qc_status')=='PASS_EXACT_VALUATION_REBUILT'
+          if exact:
+              assert v.get('trade_authority')=='NONE'
+          print('legacy_required='+('false' if exact else 'true'))
+          PY
+          else
+            echo "legacy_required=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Record exact route handoff
+        if: steps.exact_route.outputs.legacy_required == 'false'
+        run: echo "DELEGATED_TO_EXISTING_R2B2_MARKET_CALLBACK; no legacy denominator candidate built." >> "$GITHUB_STEP_SUMMARY"
       - name: Restore accepted latest completed-session market input
+        if: steps.exact_route.outputs.legacy_required == 'true'
         shell: bash
         run: |
           set -Eeuo pipefail
@@ -101,12 +122,16 @@ jobs:
           git checkout "$SOURCE_COMMIT" -- outputs/current/CURRENT_RELEASE.json outputs/current/DAILY_MARKET_SNAPSHOT.csv
           python -c "import json,os; row=json.load(open('outputs/current/CURRENT_RELEASE.json',encoding='utf-8')); assert row['as_of_date']==os.environ['SOURCE_WATERMARK']; assert row['status'] in {'PUBLISHED','PUBLISHED_WITH_WARNINGS'}; print({'market_as_of':row['as_of_date'],'trade_authority':'NONE'})"
       - name: Build independent market-driven valuation candidate
+        if: steps.exact_route.outputs.legacy_required == 'true'
         run: python -m scripts.run_occ_r2a_valuation_refresh
       - name: Independently validate valuation candidate
+        if: steps.exact_route.outputs.legacy_required == 'true'
         run: python -m scripts.validate_occ_r2a_valuation
       - name: Materialize governed local Current
+        if: steps.exact_route.outputs.legacy_required == 'true'
         run: python -m scripts.publish_occ_r2a_valuation
       - name: Publish governed result branch and Operating Current
+        if: steps.exact_route.outputs.legacy_required == 'true'
         shell: bash
         env:
           RESULT_BRANCH: automation/occ-r2a-valuation-${{ github.run_id }}-a${{ github.run_attempt }}
@@ -142,7 +167,7 @@ jobs:
           cleanup
           trap - EXIT
       - name: Record R2A boundary
-        if: always()
+        if: always() && steps.exact_route.outputs.legacy_required == 'true'
         run: |
           echo "OCC_R2A_MARKET_VALUATION_ONLY=true" >> "$GITHUB_STEP_SUMMARY"
           echo "FINANCIAL_EVENT_PROPAGATION=PENDING_OCC_R2B" >> "$GITHUB_STEP_SUMMARY"

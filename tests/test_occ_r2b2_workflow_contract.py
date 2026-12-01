@@ -175,3 +175,48 @@ def test_r2b2_rejects_financial_snapshot_later_than_market_session():
     )
     assert summary["status"] == "FAIL"
     assert "MARKET_FINANCIAL_PIT_SEQUENCE" in summary["hard_failures"]
+
+
+def test_exact_market_callback_deduplicates_only_same_session_and_financial_identity():
+    from scripts.occ_r2_exact_handoff import already_accepted
+    market = {"status": "PASS", "trade_authority": "NONE", "data_watermark": "2026-11-30"}
+    financial = {"status": "PASS", "trade_authority": "NONE",
+                 "qc_status": "PASS_FINANCIAL_BASELINE_REBUILT",
+                 "data_watermark": "2026-11-10", "source_commit_sha": "financial-a"}
+    exact = {"status": "PASS", "trade_authority": "NONE",
+             "qc_status": "PASS_EXACT_VALUATION_REBUILT", "hard_failures": [],
+             "financial_event_propagation": "COMPLETE",
+             "market_as_of_date": "2026-11-30",
+             "financial_baseline_as_of_date": "2026-11-10",
+             "source_lineage": {"financial_source_commit": "financial-a"}}
+    assert already_accepted(market, financial, exact)
+    assert not already_accepted({**market, "data_watermark": "2026-12-01"}, financial, exact)
+    assert not already_accepted(market, {**financial, "source_commit_sha": "financial-b"}, exact)
+    import pytest
+    with pytest.raises(ValueError, match="WATERMARK_REGRESSION"):
+        already_accepted({**market, "data_watermark": "2026-11-27"}, financial, exact)
+    with pytest.raises(ValueError, match="INVALID_PRIOR_RELEASE"):
+        already_accepted(market, financial, {**exact, "financial_event_propagation": "INCOMPLETE"})
+
+
+def test_exact_market_callback_is_governed_and_legacy_does_not_rebuild():
+    exact = (ROOT / ".github/workflows/occ-r2b2-capitalization-valuation-rebuild.yml").read_text(encoding="utf-8")
+    legacy = (ROOT / ".github/workflows/occ-r2a-financial-valuation-live.yml").read_text(encoding="utf-8")
+    assert '"FMDL Daily A-share Governed Production"' in exact
+    assert "PASS_CHAIN_COHERENT" in exact
+    assert "github.event.workflow_run.head_branch == 'main'" in exact
+    assert "github.event.workflow_run.event != 'pull_request'" in exact
+    assert exact.count("needs.preflight.outputs.rebuild_required == 'true'") == 2
+    assert "scripts.occ_r2_exact_handoff" in exact
+    assert "NO_OP: exact valuation already accepted" in exact
+    assert "DELEGATED_TO_EXISTING_R2B2_MARKET_CALLBACK" in legacy
+    for step in (
+        "Restore accepted latest completed-session market input",
+        "Build independent market-driven valuation candidate",
+        "Independently validate valuation candidate",
+        "Materialize governed local Current",
+        "Publish governed result branch and Operating Current",
+    ):
+        assert f"      - name: {step}\n        if: steps.exact_route.outputs.legacy_required == 'true'" in legacy
+    assert "      - name: Record R2A boundary\n        if: always() && steps.exact_route.outputs.legacy_required == 'true'" in legacy
+    assert "EXACT_FINANCIAL_DENOMINATOR_DOWNGRADE" in (ROOT / "automation/operating_current/publish_operating_current.py").read_text(encoding="utf-8")

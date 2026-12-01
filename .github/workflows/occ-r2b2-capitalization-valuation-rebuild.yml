@@ -7,6 +7,7 @@ on:
     paths:
       - ".github/workflows/occ-r2b2-capitalization-valuation-rebuild.yml"
       - "scripts/summarize_occ_r2b2_valuation_context.py"
+      - "scripts/occ_r2_exact_handoff.py"
       - "scripts/fmdl3db_core.py"
       - "scripts/aggregate_fmdl3db.py"
       - "scripts/validate_fmdl3db_candidate.py"
@@ -22,6 +23,7 @@ on:
   workflow_run:
     workflows:
       - "OCC-R2B1 Financial Baseline Rebuild"
+      - "FMDL Daily A-share Governed Production"
     types: [completed]
     branches: [main]
 
@@ -39,7 +41,11 @@ concurrency:
 
 jobs:
   preflight:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    if: >-
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.head_branch == 'main' &&
+       github.event.workflow_run.event != 'pull_request')
     runs-on: ubuntu-latest
     timeout-minutes: 25
     outputs:
@@ -49,6 +55,7 @@ jobs:
       financial_branch: ${{ steps.sources.outputs.financial_branch }}
       financial_commit: ${{ steps.sources.outputs.financial_commit }}
       financial_watermark: ${{ steps.sources.outputs.financial_watermark }}
+      rebuild_required: ${{ steps.exact_gate.outputs.rebuild_required }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -92,6 +99,56 @@ jobs:
           print('financial_commit='+str(financial['source_commit_sha']))
           print('financial_watermark='+str(financial['data_watermark']))
           PY
+      - name: Resolve exact valuation refresh requirement
+        id: exact_gate
+        if: github.event_name != 'pull_request'
+        shell: bash
+        env:
+          TRIGGER_EVENT: ${{ github.event_name }}
+          TRIGGER_PATH: ${{ github.event.workflow_run.path }}
+        run: |
+          set -Eeuo pipefail
+          # Manual dispatch and explicitly governed push recovery remain available.
+          if [ "$TRIGGER_EVENT" != "workflow_run" ]; then
+            echo "rebuild_required=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # A recovery-only market pointer is not a completed market/factor/screening chain.
+          if [[ "$TRIGGER_PATH" == *fmdl-daily-production.yml* ]]; then
+            python - <<'PY'
+          import json
+          m=json.load(open('/tmp/occ-r2b2-market-current.json',encoding='utf-8'))
+          assert m.get('qc_status') == 'PASS_CHAIN_COHERENT', m
+          PY
+          fi
+          # Deduplicate accepted exact sessions, including repeated market callbacks.
+          # A same-session market correction may be explicitly replayed via workflow_dispatch.
+          if git show origin/operating-current:operating_current/domains/FINANCIAL_VALUATION_CONTEXT.json > /tmp/occ-r2b2-exact-current.json 2>/dev/null; then
+            read -r exact_branch exact_commit < <(python - <<'PY'
+          import json
+          v=json.load(open('/tmp/occ-r2b2-exact-current.json',encoding='utf-8'))
+          if v.get('status')=='PASS' and v.get('qc_status')=='PASS_EXACT_VALUATION_REBUILT':
+              assert v.get('trade_authority')=='NONE'
+              print(v['source_branch'],v['source_commit_sha'])
+          else:
+              print('NONE NONE')
+          PY
+            )
+            if [ "$exact_branch" != "NONE" ]; then
+              git fetch origin "refs/heads/$exact_branch:refs/remotes/origin/occ-r2b2-prior-exact" --force --no-tags
+              test "$(git rev-parse refs/remotes/origin/occ-r2b2-prior-exact)" = "$exact_commit"
+              git show "$exact_commit:outputs/occ_r2/valuation/current/FINANCIAL_VALUATION_CONTEXT_RELEASE.json" > /tmp/occ-r2b2-exact-release.json
+              if python -m scripts.occ_r2_exact_handoff --market /tmp/occ-r2b2-market-current.json --financial /tmp/occ-r2b2-financial-current.json --exact /tmp/occ-r2b2-exact-release.json; then
+                echo "rebuild_required=false" >> "$GITHUB_OUTPUT"
+                echo "NO_OP: exact valuation already accepted for this market session and financial source." >> "$GITHUB_STEP_SUMMARY"
+                exit 0
+              else
+                rc=$?
+                test "$rc" = 1
+              fi
+            fi
+          fi
+          echo "rebuild_required=true" >> "$GITHUB_OUTPUT"
       - name: Verify immutable R2B1 financial source
         if: github.event_name != 'pull_request'
         shell: bash
@@ -118,7 +175,7 @@ jobs:
     needs: preflight
     # The one-shot post-failure recovery reuses the 16 already certified shards.
     # Ordinary workflow_dispatch/workflow_run/full-refresh paths rebuild normally.
-    if: ${{ github.event_name != 'pull_request' && !(github.event_name == 'push' && contains(github.event.head_commit.message, '[CAP-ELIGIBILITY-RECOVERY-20261111]')) }}
+    if: ${{ github.event_name != 'pull_request' && needs.preflight.outputs.rebuild_required == 'true' && !(github.event_name == 'push' && contains(github.event.head_commit.message, '[CAP-ELIGIBILITY-RECOVERY-20261111]')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     strategy:
@@ -162,7 +219,7 @@ jobs:
 
   valuation-chain:
     needs: [preflight, capitalization-shards]
-    if: ${{ always() && github.event_name != 'pull_request' && needs.preflight.result == 'success' && (needs.capitalization-shards.result == 'success' || (needs.capitalization-shards.result == 'skipped' && github.event_name == 'push' && contains(github.event.head_commit.message, '[CAP-ELIGIBILITY-RECOVERY-20261111]'))) }}
+    if: ${{ always() && github.event_name != 'pull_request' && needs.preflight.result == 'success' && needs.preflight.outputs.rebuild_required == 'true' && (needs.capitalization-shards.result == 'success' || (needs.capitalization-shards.result == 'skipped' && github.event_name == 'push' && contains(github.event.head_commit.message, '[CAP-ELIGIBILITY-RECOVERY-20261111]'))) }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
