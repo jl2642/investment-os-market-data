@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0.0",
+  "book_id": "AI_AUTONOMOUS_1M",
+  "as_of_date": "2026-11-27",
+  "prepared_date": "2026-12-01",
+  "status": "RECONSTRUCTED_MARK_ONLY_EVIDENCE",
+  "observation_kind": "RETROSPECTIVE_FIXED_POSITIONS_VALUATION_NOT_LIVE_STRATEGY_OBSERVATION",
+  "source_bindings": {
+    "positions_and_cash": {
+      "commit": "4397e86f65db88a9dd4e68011ed37673d04d3529",
+      "path": "operating_current/ai_autonomous/AI_AUTONOMOUS_1M_CURRENT.json",
+      "as_of_date": "2026-11-26"
+    },
+    "price_source": {
+      "commit": "fd027c92c9a65c5997caea3b801723e9ea7b9cac",
+      "blob_sha": "a47c53857518019b7c5ba36d576c69296e6f934b",
+      "path": "outputs/current/DAILY_MARKET_SNAPSHOT.csv",
+      "source_session": "2026-11-30",
+      "field": "prev_close",
+      "target_previous_session": "2026-11-27",
+      "record_quality": "VALID",
+      "source_primary": "akshare.stock_zh_a_spot"
+    },
+    "settled_book": {
+      "commit": "de428c8ccc0db59fa2ac372b1dacfc6936e60d59",
+      "blob_sha": "e1087f486433246ef9d7419828a6270e3a485eca",
+      "path": "operating_current/ai_autonomous/AI_AUTONOMOUS_1M_CURRENT.json",
+      "as_of_date": "2026-11-30",
+      "transactions": 98,
+      "nav_observations": 55
+    }
+  },
+  "positions": [
+    {
+      "security_id": "001227.SZ",
+      "security_name": "兰州银行",
+      "quantity": 47800,
+      "prev_close": 2.13,
+      "row_hash": "fb40e162c24fb3613bef7a96d20a70bafc3e683f8c057d8683e605b272e98dcc",
+      "market_value": 101814
+    },
+    {
+      "security_id": "002807.SZ",
+      "security_name": "江阴银行",
+      "quantity": 23500,
+      "prev_close": 4.25,
+      "row_hash": "ed161df6b5a4d21149aeb2a2153dd620655ac67cc70d42b59cc5318bbe5c12d6",
+      "market_value": 99875
+    },
+    {
+      "security_id": "920663.BJ",
+      "security_name": "明阳科技",
+      "quantity": 9200,
+      "prev_close": 11.98,
+      "row_hash": "b02dc5e29077fc8de34a4e386d340ea7eddefbc8c43c5b55fb6e1e65c3438985",
+      "market_value": 110216
+    }
+  ],
+  "cash": 709494.8889999995,
+  "position_market_value": 311905,
+  "nav": 1021399.8889999995,
+  "prior_settled_nav": 1013407.8889999995,
+  "mark_only_return": 0.007886261876139722,
+  "mark_only_return_since_initial_capital": 0.02139988899999956,
+  "limitations": [
+    "Uses accepted next-session previous-close fields; no independent same-day raw close or corporate-action verification was performed for this reconstruction.",
+    "Assumes November 26 settled position quantities and cash unchanged during the missing session; no hypothetical transactions or cash flows inferred.",
+    "Not a contemporaneously produced decision, transaction, or NAV observation; not eligible for trading-day count, simulated transaction replay, or performance/alpha claims as if live."
+  ],
+  "controls": {
+    "new_transactions": 0,
+    "settled_ledger_mutations": 0,
+    "nav_history_mutations": 0,
+    "experiment_clock_mutations": 0,
+    "protected_account_mutations": 0,
+    "orders": 0,
+    "trade_authority": "NONE"
+  }
+}
