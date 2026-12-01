@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-11-30T22:58:42+00:00",
+  "as_of": "2026-12-01T16:33:11+00:00",
   "batch_size": 10,
   "controls": {
     "candidate_membership_mutations": 0,
@@ -10,25 +10,66 @@
     "trade_authority": "NONE"
   },
   "priority_order": [
-    "001872.SZ",
-    "601158.SH",
-    "002242.SZ",
-    "600410.SH",
-    "002832.SZ",
-    "002148.SZ",
-    "000538.SZ",
-    "000530.SZ",
-    "001227.SZ",
+    "002708.SZ",
+    "300234.SZ",
+    "301313.SZ",
+    "002293.SZ",
+    "688425.SH",
+    "300829.SZ",
+    "600408.SH",
+    "301273.SZ",
+    "601128.SH",
     "159352.SZ"
   ],
   "research_objects": [
     {
       "ai_book_auto_reunderwrite": false,
       "ai_book_reunderwrite_reason": null,
+      "archetype": "LIQUID_BREAKOUT",
+      "candidate_membership_required": false,
+      "d1_disposition": "WATCH_FOR_FUNDAMENTAL_CONFIRMATION",
+      "d1_rank": 1,
+      "d2_questions": [
+        "Determine whether the price breakout is supported by a fundamental earnings or cash-flow inflection.",
+        "Measure how much growth or margin improvement the current valuation already discounts.",
+        "Normalize earnings and cash flow using the latest primary financial disclosures.",
+        "Build an explicit valuation range and identify what expectations are embedded in the current price.",
+        "Define the first-rejection test and the evidence that would invalidate the thesis."
+      ],
+      "existing_decision_grade_d2": false,
+      "first_rejection": "Reject D2 promotion if the price move lacks a primary-source fundamental inflection or valuation already discounts the plausible upside.",
+      "fresh_d2_required": false,
+      "fundamental_context": {
+        "financial_confidence": "HIGH",
+        "financial_score": 41.391248386979896,
+        "financial_status": null
+      },
+      "market_signal": {
+        "aggregate_score": 0.98293091,
+        "avg_turnover_cny_20d": 1881114193.4,
+        "confidence_grade": "A",
+        "factor_record_quality": "VALID",
+        "max_drawdown_120d": -0.39920948616600793,
+        "return_120d": 0.8991172761664565,
+        "return_20d": 0.5953389830508475,
+        "return_60d": 1.3697875688434302,
+        "volatility_60d": 0.9395948836227048
+      },
+      "research_priority": "A_IMMEDIATE_RESEARCH",
+      "security_id": "002708.SZ",
+      "security_name": "光洋股份",
+      "semantic_refresh_required": false,
+      "source_opportunity_rank": 3,
+      "trade_authority": "NONE",
+      "variant_wedge": "D1 fast triage only: test whether the observed market signal is supported by normalized fundamentals and an attractive valuation."
+    },
+    {
+      "ai_book_auto_reunderwrite": false,
+      "ai_book_reunderwrite_reason": null,
       "archetype": "TREND_PERSISTENCE",
       "candidate_membership_required": false,
-      "d1_disposition": "ADVANCE_TO_D2_FAST_TRIAGE",
-      "d1_rank": 1,
+      "d1_disposition": "WATCH_EXISTING_D2_NO_REFRESH",
+      "d1_rank": 2,
       "d2_questions": [
         "Determine whether trend persistence is supported by durable fundamental change rather than expectations alone.",
         "Test whether the expected return remains attractive after normalizing current momentum.",
@@ -36,71 +77,30 @@
         "Build an explicit valuation range and identify what expectations are embedded in the current price.",
         "Define the first-rejection test and the evidence that would invalidate the thesis."
       ],
-      "existing_decision_grade_d2": false,
+      "existing_decision_grade_d2": true,
       "first_rejection": "Reject D2 promotion if normalized fundamentals do not support the market signal or valuation eliminates the expected-return advantage.",
       "fresh_d2_required": false,
       "fundamental_context": {
-        "financial_confidence": "HIGH",
-        "financial_score": 64.48856233116834,
+        "financial_confidence": "MEDIUM",
+        "financial_score": 36.07133312031955,
         "financial_status": null
       },
       "market_signal": {
-        "aggregate_score": 0.99331452,
-        "avg_turnover_cny_20d": 107312243.05,
+        "aggregate_score": 0.95771858,
+        "avg_turnover_cny_20d": 136270883.5,
         "confidence_grade": "A",
         "factor_record_quality": "VALID",
-        "max_drawdown_120d": -0.11020603737422141,
-        "return_120d": 0.31225868725868744,
-        "return_20d": 0.0721608832807572,
-        "return_60d": 0.20737122557726484,
-        "volatility_60d": 0.30527332138070484
+        "max_drawdown_120d": -0.44075021312872986,
+        "return_120d": 0.29445073612684025,
+        "return_20d": 0.018716577540106805,
+        "return_60d": 0.1162109375,
+        "volatility_60d": 0.6631327499093342
       },
       "research_priority": "A_IMMEDIATE_RESEARCH",
-      "security_id": "001872.SZ",
-      "security_name": "招商港口",
+      "security_id": "300234.SZ",
+      "security_name": "开尔新材",
       "semantic_refresh_required": false,
-      "source_opportunity_rank": 1,
-      "trade_authority": "NONE",
-      "variant_wedge": "D1 fast triage only: test whether the observed market signal is supported by normalized fundamentals and an attractive valuation."
-    },
-    {
-      "ai_book_auto_reunderwrite": false,
-      "ai_book_reunderwrite_reason": null,
-      "archetype": "DEFENSIVE_STABILITY",
-      "candidate_membership_required": false,
-      "d1_disposition": "ADVANCE_TO_D2_FAST_TRIAGE",
-      "d1_rank": 2,
-      "d2_questions": [
-        "Test balance-sheet resilience, cash conversion and sustainable shareholder return.",
-        "Compare the opportunity with lower-risk defensive and cash alternatives.",
-        "Normalize earnings and cash flow using the latest primary financial disclosures.",
-        "Build an explicit valuation range and identify what expectations are embedded in the current price.",
-        "Define the first-rejection test and the evidence that would invalidate the thesis."
-      ],
-      "existing_decision_grade_d2": false,
-      "first_rejection": "Reject D2 promotion if balance-sheet, cash-conversion or normalized-return evidence does not support the defensive label.",
-      "fresh_d2_required": false,
-      "fundamental_context": {
-        "financial_confidence": "HIGH",
-        "financial_score": 56.26197477693119,
-        "financial_status": null
-      },
-      "market_signal": {
-        "aggregate_score": 0.98476118,
-        "avg_turnover_cny_20d": 31872072.1,
-        "confidence_grade": "A",
-        "factor_record_quality": "VALID",
-        "max_drawdown_120d": -0.07025761124121765,
-        "return_120d": -0.016908212560386326,
-        "return_20d": -0.014527845036319542,
-        "return_60d": -0.021634615384615308,
-        "volatility_60d": 0.12343572665937223
-      },
-      "research_priority": "A_IMMEDIATE_RESEARCH",
-      "security_id": "601158.SH",
-      "security_name": "重庆水务",
-      "semantic_refresh_required": false,
-      "source_opportunity_rank": 2,
+      "source_opportunity_rank": 9,
       "trade_authority": "NONE",
       "variant_wedge": "D1 fast triage only: test whether the observed market signal is supported by normalized fundamentals and an attractive valuation."
     },
@@ -122,26 +122,149 @@
       "first_rejection": "Reject D2 promotion if the price move lacks a primary-source fundamental inflection or valuation already discounts the plausible upside.",
       "fresh_d2_required": false,
       "fundamental_context": {
-        "financial_confidence": "HIGH",
-        "financial_score": 46.94099165678803,
+        "financial_confidence": "MEDIUM",
+        "financial_score": 31.866490820477495,
         "financial_status": null
       },
       "market_signal": {
-        "aggregate_score": 0.98466826,
-        "avg_turnover_cny_20d": 3226771588.95,
+        "aggregate_score": 0.94719271,
+        "avg_turnover_cny_20d": 2068921229.3,
         "confidence_grade": "A",
         "factor_record_quality": "VALID",
-        "max_drawdown_120d": -0.11625403659849287,
-        "return_120d": 4.3606936416184965,
-        "return_20d": 0.9875696528075439,
-        "return_60d": 4.500593119810201,
-        "volatility_60d": 0.8138450520300576
+        "max_drawdown_120d": -0.5953100273341966,
+        "return_120d": 0.7970307097823877,
+        "return_20d": 0.47266666666666657,
+        "return_60d": 1.5500721500721504,
+        "volatility_60d": 1.3232035336817476
       },
       "research_priority": "A_IMMEDIATE_RESEARCH",
-      "security_id": "002242.SZ",
-      "security_name": "九阳股份",
+      "security_id": "301313.SZ",
+      "security_name": "凡拓数创",
       "semantic_refresh_required": false,
-      "source_opportunity_rank": 3,
+      "source_opportunity_rank": 11,
+      "trade_authority": "NONE",
+      "variant_wedge": "D1 fast triage only: test whether the observed market signal is supported by normalized fundamentals and an attractive valuation."
+    },
+    {
+      "ai_book_auto_reunderwrite": false,
+      "ai_book_reunderwrite_reason": null,
+      "archetype": "TREND_PERSISTENCE",
+      "candidate_membership_required": false,
+      "d1_disposition": "ADVANCE_TO_D2_FAST_TRIAGE",
+      "d1_rank": 4,
+      "d2_questions": [
+        "Determine whether trend persistence is supported by durable fundamental change rather than expectations alone.",
+        "Test whether the expected return remains attractive after normalizing current momentum.",
+        "Normalize earnings and cash flow using the latest primary financial disclosures.",
+        "Build an explicit valuation range and identify what expectations are embedded in the current price.",
+        "Define the first-rejection test and the evidence that would invalidate the thesis."
+      ],
+      "existing_decision_grade_d2": false,
+      "first_rejection": "Reject D2 promotion if normalized fundamentals do not support the market signal or valuation eliminates the expected-return advantage.",
+      "fresh_d2_required": false,
+      "fundamental_context": {
+        "financial_confidence": "HIGH",
+        "financial_score": 69.59004280316756,
+        "financial_status": null
+      },
+      "market_signal": {
+        "aggregate_score": 0.9391974,
+        "avg_turnover_cny_20d": 142048597.35,
+        "confidence_grade": "A",
+        "factor_record_quality": "VALID",
+        "max_drawdown_120d": -0.08391003460207613,
+        "return_120d": 0.3390010626992561,
+        "return_20d": 0.017770597738287375,
+        "return_60d": 0.12701252236135963,
+        "volatility_60d": 0.24223864711800225
+      },
+      "research_priority": "A_IMMEDIATE_RESEARCH",
+      "security_id": "002293.SZ",
+      "security_name": "罗莱生活",
+      "semantic_refresh_required": false,
+      "source_opportunity_rank": 12,
+      "trade_authority": "NONE",
+      "variant_wedge": "D1 fast triage only: test whether the observed market signal is supported by normalized fundamentals and an attractive valuation."
+    },
+    {
+      "ai_book_auto_reunderwrite": false,
+      "ai_book_reunderwrite_reason": null,
+      "archetype": "DEFENSIVE_STABILITY",
+      "candidate_membership_required": false,
+      "d1_disposition": "WATCH_EXISTING_D2_NO_REFRESH",
+      "d1_rank": 5,
+      "d2_questions": [
+        "Test balance-sheet resilience, cash conversion and sustainable shareholder return.",
+        "Compare the opportunity with lower-risk defensive and cash alternatives.",
+        "Normalize earnings and cash flow using the latest primary financial disclosures.",
+        "Build an explicit valuation range and identify what expectations are embedded in the current price.",
+        "Define the first-rejection test and the evidence that would invalidate the thesis."
+      ],
+      "existing_decision_grade_d2": true,
+      "first_rejection": "Reject D2 promotion if balance-sheet, cash-conversion or normalized-return evidence does not support the defensive label.",
+      "fresh_d2_required": false,
+      "fundamental_context": {
+        "financial_confidence": "HIGH",
+        "financial_score": 46.228492060224184,
+        "financial_status": null
+      },
+      "market_signal": {
+        "aggregate_score": 0.92988334,
+        "avg_turnover_cny_20d": 74850717.5,
+        "confidence_grade": "A",
+        "factor_record_quality": "VALID",
+        "max_drawdown_120d": -0.13551401869158874,
+        "return_120d": -0.07999999999999996,
+        "return_20d": -0.05555555555555547,
+        "return_60d": -0.03217821782178221,
+        "volatility_60d": 0.1667006480878098
+      },
+      "research_priority": "A_IMMEDIATE_RESEARCH",
+      "security_id": "688425.SH",
+      "security_name": "铁建重工",
+      "semantic_refresh_required": false,
+      "source_opportunity_rank": 13,
+      "trade_authority": "NONE",
+      "variant_wedge": "D1 fast triage only: test whether the observed market signal is supported by normalized fundamentals and an attractive valuation."
+    },
+    {
+      "ai_book_auto_reunderwrite": false,
+      "ai_book_reunderwrite_reason": null,
+      "archetype": "LIQUID_BREAKOUT",
+      "candidate_membership_required": false,
+      "d1_disposition": "WATCH_FOR_FUNDAMENTAL_CONFIRMATION",
+      "d1_rank": 6,
+      "d2_questions": [
+        "Determine whether the price breakout is supported by a fundamental earnings or cash-flow inflection.",
+        "Measure how much growth or margin improvement the current valuation already discounts.",
+        "Normalize earnings and cash flow using the latest primary financial disclosures.",
+        "Build an explicit valuation range and identify what expectations are embedded in the current price.",
+        "Define the first-rejection test and the evidence that would invalidate the thesis."
+      ],
+      "existing_decision_grade_d2": false,
+      "first_rejection": "Reject D2 promotion if the price move lacks a primary-source fundamental inflection or valuation already discounts the plausible upside.",
+      "fresh_d2_required": false,
+      "fundamental_context": {
+        "financial_confidence": "HIGH",
+        "financial_score": 49.62558471795947,
+        "financial_status": null
+      },
+      "market_signal": {
+        "aggregate_score": 0.92934951,
+        "avg_turnover_cny_20d": 1008651972.75,
+        "confidence_grade": "A",
+        "factor_record_quality": "VALID",
+        "max_drawdown_120d": -0.29982668977469673,
+        "return_120d": 1.2173155142359091,
+        "return_20d": 0.6663755458515284,
+        "return_60d": 1.5188118811881184,
+        "volatility_60d": 1.2317089089720379
+      },
+      "research_priority": "A_IMMEDIATE_RESEARCH",
+      "security_id": "300829.SZ",
+      "security_name": "金丹科技",
+      "semantic_refresh_required": false,
+      "source_opportunity_rank": 14,
       "trade_authority": "NONE",
       "variant_wedge": "D1 fast triage only: test whether the observed market signal is supported by normalized fundamentals and an attractive valuation."
     },
@@ -150,8 +273,8 @@
       "ai_book_reunderwrite_reason": null,
       "archetype": "RECOVERY_WATCH",
       "candidate_membership_required": false,
-      "d1_disposition": "WATCH_FOR_FUNDAMENTAL_CONFIRMATION",
-      "d1_rank": 4,
+      "d1_disposition": "ADVANCE_TO_D2_FAST_TRIAGE",
+      "d1_rank": 7,
       "d2_questions": [
         "Separate cyclical/base-effect recovery from durable operating improvement.",
         "Identify the operational catalyst that would make the recovery investable rather than merely observable.",
@@ -164,25 +287,25 @@
       "fresh_d2_required": false,
       "fundamental_context": {
         "financial_confidence": "MEDIUM",
-        "financial_score": 41.140283536386555,
+        "financial_score": 38.81228436252536,
         "financial_status": null
       },
       "market_signal": {
-        "aggregate_score": 0.9763261,
-        "avg_turnover_cny_20d": 2980791000.1,
+        "aggregate_score": 0.92252832,
+        "avg_turnover_cny_20d": 641534140.85,
         "confidence_grade": "A",
         "factor_record_quality": "VALID",
-        "max_drawdown_120d": -0.4339035769828926,
-        "return_120d": 0.27368421052631575,
-        "return_20d": 1.0471950133570789,
-        "return_60d": 0.6991869918699187,
-        "volatility_60d": 0.7111459852065624
+        "max_drawdown_120d": -0.3079178885630499,
+        "return_120d": 0.1281337047353761,
+        "return_20d": 0.2577639751552794,
+        "return_60d": 0.30645161290322576,
+        "volatility_60d": 0.7491168611676243
       },
       "research_priority": "A_IMMEDIATE_RESEARCH",
-      "security_id": "600410.SH",
-      "security_name": "华胜天成",
+      "security_id": "600408.SH",
+      "security_name": "安泰集团",
       "semantic_refresh_required": false,
-      "source_opportunity_rank": 4,
+      "source_opportunity_rank": 15,
       "trade_authority": "NONE",
       "variant_wedge": "D1 fast triage only: test whether the observed market signal is supported by normalized fundamentals and an attractive valuation."
     },
@@ -192,7 +315,7 @@
       "archetype": "TREND_PERSISTENCE",
       "candidate_membership_required": false,
       "d1_disposition": "WATCH_EXISTING_D2_NO_REFRESH",
-      "d1_rank": 5,
+      "d1_rank": 8,
       "d2_questions": [
         "Determine whether trend persistence is supported by durable fundamental change rather than expectations alone.",
         "Test whether the expected return remains attractive after normalizing current momentum.",
@@ -204,67 +327,26 @@
       "first_rejection": "Reject D2 promotion if normalized fundamentals do not support the market signal or valuation eliminates the expected-return advantage.",
       "fresh_d2_required": false,
       "fundamental_context": {
-        "financial_confidence": "HIGH",
-        "financial_score": 73.52403788043122,
-        "financial_status": null
-      },
-      "market_signal": {
-        "aggregate_score": 0.97544284,
-        "avg_turnover_cny_20d": 192113948.95,
-        "confidence_grade": "A",
-        "factor_record_quality": "VALID",
-        "max_drawdown_120d": -0.0904617713853142,
-        "return_120d": 0.5289699570815449,
-        "return_20d": 0.020408163265306145,
-        "return_60d": 0.16469145892930115,
-        "volatility_60d": 0.2723389288205979
-      },
-      "research_priority": "A_IMMEDIATE_RESEARCH",
-      "security_id": "002832.SZ",
-      "security_name": "比音勒芬",
-      "semantic_refresh_required": false,
-      "source_opportunity_rank": 5,
-      "trade_authority": "NONE",
-      "variant_wedge": "D1 fast triage only: test whether the observed market signal is supported by normalized fundamentals and an attractive valuation."
-    },
-    {
-      "ai_book_auto_reunderwrite": false,
-      "ai_book_reunderwrite_reason": null,
-      "archetype": "RECOVERY_WATCH",
-      "candidate_membership_required": false,
-      "d1_disposition": "WATCH_FOR_FUNDAMENTAL_CONFIRMATION",
-      "d1_rank": 6,
-      "d2_questions": [
-        "Separate cyclical/base-effect recovery from durable operating improvement.",
-        "Identify the operational catalyst that would make the recovery investable rather than merely observable.",
-        "Normalize earnings and cash flow using the latest primary financial disclosures.",
-        "Build an explicit valuation range and identify what expectations are embedded in the current price.",
-        "Define the first-rejection test and the evidence that would invalidate the thesis."
-      ],
-      "existing_decision_grade_d2": false,
-      "first_rejection": "Reject D2 promotion if the apparent recovery is mainly base effect, transient cycle support, or weak cash conversion.",
-      "fresh_d2_required": false,
-      "fundamental_context": {
         "financial_confidence": "MEDIUM",
-        "financial_score": 39.175443183367086,
+        "financial_score": 27.272593002568243,
         "financial_status": null
       },
       "market_signal": {
-        "aggregate_score": 0.97052019,
-        "avg_turnover_cny_20d": 1164688864.3,
+        "aggregate_score": 0.92077143,
+        "avg_turnover_cny_20d": 126108311.75,
         "confidence_grade": "A",
         "factor_record_quality": "VALID",
-        "max_drawdown_120d": -0.20886981402002858,
-        "return_120d": 0.7138413685847589,
-        "return_20d": 0.9032815198618307,
-        "return_60d": 0.746434231378764,
-        "volatility_60d": 0.7111205614087601
+        "max_drawdown_120d": -0.2142271422714228,
+        "return_120d": 0.25994152046783636,
+        "return_20d": 0.1241847117140622,
+        "return_60d": 0.11113976276431159,
+        "volatility_60d": 0.6198182608924219
       },
       "research_priority": "A_IMMEDIATE_RESEARCH",
-      "security_id": "002148.SZ",
-      "security_name": "北纬科技",
+      "security_id": "301273.SZ",
+      "security_name": "瑞晨环保",
       "semantic_refresh_required": false,
-      "source_opportunity_rank": 6,
+      "source_opportunity_rank": 16,
       "trade_authority": "NONE",
       "variant_wedge": "D1 fast triage only: test whether the observed market signal is supported by normalized fundamentals and an attractive valuation."
     },
@@ -274,88 +356,6 @@
       "archetype": "DEFENSIVE_STABILITY",
       "candidate_membership_required": false,
       "d1_disposition": "WATCH_FOR_FUNDAMENTAL_CONFIRMATION",
-      "d1_rank": 7,
-      "d2_questions": [
-        "Test balance-sheet resilience, cash conversion and sustainable shareholder return.",
-        "Compare the opportunity with lower-risk defensive and cash alternatives.",
-        "Normalize earnings and cash flow using the latest primary financial disclosures.",
-        "Build an explicit valuation range and identify what expectations are embedded in the current price.",
-        "Define the first-rejection test and the evidence that would invalidate the thesis."
-      ],
-      "existing_decision_grade_d2": false,
-      "first_rejection": "Reject D2 promotion if balance-sheet, cash-conversion or normalized-return evidence does not support the defensive label.",
-      "fresh_d2_required": false,
-      "fundamental_context": {
-        "financial_confidence": "HIGH",
-        "financial_score": 66.35098183286011,
-        "financial_status": null
-      },
-      "market_signal": {
-        "aggregate_score": 0.96763768,
-        "avg_turnover_cny_20d": 624846965.25,
-        "confidence_grade": "A",
-        "factor_record_quality": "VALID",
-        "max_drawdown_120d": -0.07119806373537718,
-        "return_120d": 0.133977320453591,
-        "return_20d": -0.002585888437384609,
-        "return_60d": 0.10226576852418856,
-        "volatility_60d": 0.1422095718469455
-      },
-      "research_priority": "A_IMMEDIATE_RESEARCH",
-      "security_id": "000538.SZ",
-      "security_name": "云南白药",
-      "semantic_refresh_required": false,
-      "source_opportunity_rank": 7,
-      "trade_authority": "NONE",
-      "variant_wedge": "D1 fast triage only: test whether the observed market signal is supported by normalized fundamentals and an attractive valuation."
-    },
-    {
-      "ai_book_auto_reunderwrite": false,
-      "ai_book_reunderwrite_reason": null,
-      "archetype": "LIQUID_BREAKOUT",
-      "candidate_membership_required": false,
-      "d1_disposition": "WATCH_EXISTING_D2_NO_REFRESH",
-      "d1_rank": 8,
-      "d2_questions": [
-        "Determine whether the price breakout is supported by a fundamental earnings or cash-flow inflection.",
-        "Measure how much growth or margin improvement the current valuation already discounts.",
-        "Normalize earnings and cash flow using the latest primary financial disclosures.",
-        "Build an explicit valuation range and identify what expectations are embedded in the current price.",
-        "Define the first-rejection test and the evidence that would invalidate the thesis."
-      ],
-      "existing_decision_grade_d2": true,
-      "first_rejection": "Reject D2 promotion if the price move lacks a primary-source fundamental inflection or valuation already discounts the plausible upside.",
-      "fresh_d2_required": false,
-      "fundamental_context": {
-        "financial_confidence": "HIGH",
-        "financial_score": 41.62936063851035,
-        "financial_status": null
-      },
-      "market_signal": {
-        "aggregate_score": 0.96650961,
-        "avg_turnover_cny_20d": 2639807586.05,
-        "confidence_grade": "A",
-        "factor_record_quality": "VALID",
-        "max_drawdown_120d": -0.3328402366863905,
-        "return_120d": 1.5857605177993528,
-        "return_20d": 0.8346727898966704,
-        "return_60d": 2.0968992248062017,
-        "volatility_60d": 0.8935604251111374
-      },
-      "research_priority": "A_IMMEDIATE_RESEARCH",
-      "security_id": "000530.SZ",
-      "security_name": "冰山冷热",
-      "semantic_refresh_required": false,
-      "source_opportunity_rank": 8,
-      "trade_authority": "NONE",
-      "variant_wedge": "D1 fast triage only: test whether the observed market signal is supported by normalized fundamentals and an attractive valuation."
-    },
-    {
-      "ai_book_auto_reunderwrite": false,
-      "ai_book_reunderwrite_reason": null,
-      "archetype": "DEFENSIVE_STABILITY",
-      "candidate_membership_required": false,
-      "d1_disposition": "WATCH_EXISTING_D2_NO_REFRESH",
       "d1_rank": 9,
       "d2_questions": [
         "Test balance-sheet resilience, cash conversion and sustainable shareholder return.",
@@ -364,7 +364,7 @@
         "Build an explicit valuation range and identify what expectations are embedded in the current price.",
         "Define the first-rejection test and the evidence that would invalidate the thesis."
       ],
-      "existing_decision_grade_d2": true,
+      "existing_decision_grade_d2": false,
       "first_rejection": "Reject D2 promotion if balance-sheet, cash-conversion or normalized-return evidence does not support the defensive label.",
       "fresh_d2_required": false,
       "fundamental_context": {
@@ -373,21 +373,21 @@
         "financial_status": null
       },
       "market_signal": {
-        "aggregate_score": 0.96610248,
-        "avg_turnover_cny_20d": 175686567.9,
+        "aggregate_score": 0.91105352,
+        "avg_turnover_cny_20d": 457670483.7,
         "confidence_grade": "A",
         "factor_record_quality": "VALID",
-        "max_drawdown_120d": -0.09251101321585897,
-        "return_120d": 0.01941747572815533,
-        "return_20d": -0.032258064516129004,
-        "return_60d": -0.023255813953488302,
-        "volatility_60d": 0.15894450216581282
+        "max_drawdown_120d": -0.10236220472440938,
+        "return_120d": 0.017799352750809128,
+        "return_20d": 0.02442996742671011,
+        "return_60d": 0.037953795379538136,
+        "volatility_60d": 0.14906856596754345
       },
       "research_priority": "A_IMMEDIATE_RESEARCH",
-      "security_id": "001227.SZ",
-      "security_name": "兰州银行",
+      "security_id": "601128.SH",
+      "security_name": "常熟银行",
       "semantic_refresh_required": false,
-      "source_opportunity_rank": 9,
+      "source_opportunity_rank": 18,
       "trade_authority": "NONE",
       "variant_wedge": "D1 fast triage only: test whether the observed market signal is supported by normalized fundamentals and an attractive valuation."
     },
@@ -434,8 +434,8 @@
     "research_slot_policy": "ONE_VALUE_OR_RECOVERY_ONE_MOMENTUM_ONE_BEST_REMAINING_EXCLUDING_COMPLETED_D2_UNLESS_REFRESH_REQUIRED",
     "route_security_ids": [
       "159352.SZ",
-      "601158.SH",
-      "001872.SZ"
+      "600408.SH",
+      "002293.SZ"
     ],
     "watch_count": 7
   },
@@ -450,9 +450,18 @@
     "000538.SZ",
     "000530.SZ",
     "001227.SZ",
-    "159352.SZ"
+    "159352.SZ",
+    "002708.SZ",
+    "300234.SZ",
+    "301313.SZ",
+    "002293.SZ",
+    "688425.SH",
+    "300829.SZ",
+    "600408.SH",
+    "301273.SZ",
+    "601128.SH"
   ],
-  "source_opportunity_state_id": "OPPORTUNITY_CURRENT_139c12e09dbbf4e5",
-  "state_id": "RESEARCH_QUEUE_D1_CURRENT_7b8cd4a15f319a8f",
+  "source_opportunity_state_id": "OPPORTUNITY_CURRENT_d1eaa8c2cbc49115",
+  "state_id": "RESEARCH_QUEUE_D1_CURRENT_66bd91e155a8ae6d",
   "status": "D1_FAST_TRIAGE_COMPLETE"
 }
