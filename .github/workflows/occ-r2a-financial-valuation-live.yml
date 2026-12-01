@@ -167,7 +167,7 @@ jobs:
           cleanup
           trap - EXIT
       - name: Record R2A boundary
-        if: always()
+        if: always() && steps.exact_route.outputs.legacy_required == 'true'
         run: |
           echo "OCC_R2A_MARKET_VALUATION_ONLY=true" >> "$GITHUB_STEP_SUMMARY"
           echo "FINANCIAL_EVENT_PROPAGATION=PENDING_OCC_R2B" >> "$GITHUB_STEP_SUMMARY"
