@@ -210,5 +210,13 @@ def test_exact_market_callback_is_governed_and_legacy_does_not_rebuild():
     assert "scripts.occ_r2_exact_handoff" in exact
     assert "NO_OP: exact valuation already accepted" in exact
     assert "DELEGATED_TO_EXISTING_R2B2_MARKET_CALLBACK" in legacy
-    assert legacy.count("steps.exact_route.outputs.legacy_required == 'true'") == 5
+    for step in (
+        "Restore accepted latest completed-session market input",
+        "Build independent market-driven valuation candidate",
+        "Independently validate valuation candidate",
+        "Materialize governed local Current",
+        "Publish governed result branch and Operating Current",
+    ):
+        assert f"      - name: {step}\n        if: steps.exact_route.outputs.legacy_required == 'true'" in legacy
+    assert "      - name: Record R2A boundary\n        if: always() && steps.exact_route.outputs.legacy_required == 'true'" in legacy
     assert "EXACT_FINANCIAL_DENOMINATOR_DOWNGRADE" in (ROOT / "automation/operating_current/publish_operating_current.py").read_text(encoding="utf-8")
