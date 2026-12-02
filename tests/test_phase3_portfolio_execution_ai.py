@@ -329,12 +329,11 @@ def test_ai_add_increases_existing_position_with_legal_lot() -> None:
     second_qty = next(
         x["quantity"] for x in second_state["positions"] if x["security_id"] == "000001.SZ"
     )
-    assert second_qty > first_qty
+    # The risk group is already full: no sale of unrelated HOLD positions
+    # merely to finance an ADD. An explicit ADD with spare room is tested below.
+    assert second_qty == first_qty
     assert second_qty % 100 == 0
-    assert any(
-        x["security_id"] == "000001.SZ" and x["side"] == "BUY"
-        for x in report["new_transactions"]
-    )
+    assert not any(x["side"] == "SELL" for x in report["new_transactions"])
 
 
 def test_ai_cash_floor_and_risk_group_cap_hold() -> None:
@@ -557,7 +556,7 @@ def test_strategy_small_ordinary_buy_is_skipped_but_explicit_add_is_not():
         lifecycle=lifecycle(life_row(sid, 9.8)), prior_state=initial, as_of_date="2026-09-02")
     assert state["positions"][0]["quantity"] == initial["positions"][0]["quantity"]
     assert report["new_transaction_count"] == 0
-    assert any(d["status"].startswith("SKIP_SMALL_ORDINARY_REBALANCE") for d in report["diagnostics"])
+    assert any(d["status"] == "HOLD_CURRENT_QUANTITY" for d in report["diagnostics"])
     _, add_report = apply_ai_virtual_rebalance(recommendation=recommendation(rec(sid, "ADD", price=9.8)),
         lifecycle=lifecycle(life_row(sid, 9.8)), prior_state=initial, as_of_date="2026-09-02")
     assert any(t["side"] == "BUY" for t in add_report["new_transactions"])
@@ -665,3 +664,47 @@ def test_strategy_historical_engine_replay_recent_verified_sessions(capsys):
             "baseline_trades": len(old["transactions"]) - initial_count,
             "candidate_trades": len(new["transactions"]) - initial_count,
             "baseline_nav": old["current_nav"], "candidate_nav": new["current_nav"]}, sort_keys=True))
+
+
+@pytest.mark.parametrize("action", ["HOLD", "BUY", "BUY_BELOW", "WATCH", "WATCH_FOR_EVIDENCE", "AVOID", None])
+def test_v1_existing_position_not_rebalanced_without_explicit_direction(action):
+    sid = "000001.SZ"
+    initial, _ = apply_ai_virtual_rebalance(
+        recommendation=recommendation(rec(sid, "BUY", price=10)),
+        lifecycle=lifecycle(life_row(sid, 10)), prior_state=None, as_of_date="2026-09-01")
+    rows = [] if action is None else [rec(sid, action, price=8)]
+    state, report = apply_ai_virtual_rebalance(
+        recommendation=recommendation(*rows), lifecycle=lifecycle(life_row(sid, 8)),
+        prior_state=initial, as_of_date="2026-09-02")
+    assert state["positions"][0]["quantity"] == initial["positions"][0]["quantity"]
+    assert report["new_transaction_count"] == 0
+    assert state["holding_policy_version"] == "V1_INDEPENDENT_HOLD_20261202"
+    assert state["orders"] == 0 and state["trade_authority"] == "NONE"
+
+
+def test_v1_held_buy_below_retains_capacity_before_new_buy():
+    held, new = "000001.SZ", "000002.SZ"
+    initial, _ = apply_ai_virtual_rebalance(
+        recommendation=recommendation(rec(held, "BUY", price=10)),
+        lifecycle=lifecycle(life_row(held, 10)), prior_state=None, as_of_date="2026-09-01")
+    state, report = apply_ai_virtual_rebalance(
+        recommendation=recommendation(rec(held, "BUY_BELOW", price=9),
+                                      rec(new, "BUY", price=10)),
+        lifecycle=lifecycle(life_row(held, 9), life_row(new, 10)),
+        prior_state=initial, as_of_date="2026-09-02")
+    assert {p["security_id"]: p["quantity"] for p in state["positions"]}[held] == initial["positions"][0]["quantity"]
+    assert all(t["side"] != "SELL" for t in report["new_transactions"])
+    assert any(t["security_id"] == new and t["side"] == "BUY" for t in report["new_transactions"])
+
+
+def test_v1_add_fails_existing_return_or_downside_gate():
+    sid = "000001.SZ"
+    initial, _ = apply_ai_virtual_rebalance(
+        recommendation=recommendation(rec(sid, "BUY", price=10)),
+        lifecycle=lifecycle(life_row(sid, 10)), prior_state=None, as_of_date="2026-09-01")
+    for expected, bear in [(0.09, -0.20), (0.20, -0.36)]:
+        state, report = apply_ai_virtual_rebalance(
+            recommendation=recommendation(rec(sid, "ADD", price=8, expected=expected, bear=bear)),
+            lifecycle=lifecycle(life_row(sid, 8)), prior_state=initial, as_of_date="2026-09-02")
+        assert state["positions"][0]["quantity"] == initial["positions"][0]["quantity"]
+        assert report["new_transaction_count"] == 0
