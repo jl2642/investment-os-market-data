@@ -1,8 +1,8 @@
 {
   "as_of_date": "2026-12-01",
-  "generated_at_utc": "2026-12-02T02:36:11+00:00",
+  "generated_at_utc": "2026-12-02T05:54:10+00:00",
   "orders": 0,
-  "queue_id": "TRIGGER_REVIEW_QUEUE_8483759c9996ce16",
+  "queue_id": "TRIGGER_REVIEW_QUEUE_09d47852164cc0bf",
   "records": [
     {
       "accounts": [
@@ -64,26 +64,6 @@
     },
     {
       "accounts": [
-        "SIMULATION"
-      ],
-      "current_action": "HOLD",
-      "entry_price": 365.0,
-      "latest_price": 220.0,
-      "next_step": "FRESH_D2_BEFORE_HOLD_ADD_TRIM_OR_EXIT",
-      "orders": 0,
-      "price_as_of": "2026-12-01",
-      "price_source": "A_SHARE_FULL_MARKET",
-      "priority": "HIGH",
-      "reason": "Old underwriting and material price/cost deterioration require fresh issuer evidence; loss alone is not an exit.",
-      "review_type": "REUNDERWRITE_REQUIRED",
-      "security_id": "300750.SZ",
-      "security_name": "宁德时代",
-      "trade_authority": "NONE",
-      "transition": "PERSISTING",
-      "trigger_key": "HOLDING_RESEARCH_AGE_AND_LOSS_REUNDERWRITE"
-    },
-    {
-      "accounts": [
         "REAL",
         "SIMULATION"
       ],
@@ -127,21 +107,21 @@
       "accounts": [
         "SIMULATION"
       ],
-      "current_action": "HOLD",
+      "current_action": "TRIM",
       "entry_price": 27.26,
       "latest_price": 31.26,
-      "next_step": "FRESH_D2_FOR_HOLD_TRIM_OR_EXIT",
+      "next_step": "PORTFOLIO_AND_EXECUTION_VALIDATION",
       "orders": 0,
       "price_as_of": "2026-12-01",
       "price_source": "A_SHARE_FULL_MARKET",
       "priority": "HIGH",
-      "reason": "Latest price 31.2600 has exhausted the current valuation margin; mark-to-weighted-value expected return is -0.69%.",
-      "review_type": "REUNDERWRITE_REQUIRED",
+      "reason": "Current decision-grade holding action is TRIM.",
+      "review_type": "USER_ACTION_REVIEW",
       "security_id": "600900.SH",
       "security_name": "长江电力",
       "trade_authority": "NONE",
-      "transition": "PERSISTING",
-      "trigger_key": "VALUATION_EXHAUSTION_REUNDERWRITE"
+      "transition": "NEW_TRIGGER",
+      "trigger_key": "POSITION_ACTION_TRIM"
     },
     {
       "accounts": [
@@ -260,7 +240,7 @@
       "security_id": "217003.OF",
       "security_name": "招商安泰债券A",
       "trade_authority": "NONE",
-      "transition": "NEW_TRIGGER",
+      "transition": "PERSISTING",
       "trigger_key": "HOLD_PRICE_REOPEN_CONDITION_MET"
     },
     {
@@ -324,8 +304,8 @@
       "trigger_key": "POSITION_ACTION_ADD"
     }
   ],
-  "review_count": 16,
+  "review_count": 15,
   "schema_version": "1.0.0",
-  "source_lifecycle_id": "DECISION_LIFECYCLE_CURRENT_d00ec61cd658bb4e",
+  "source_lifecycle_id": "DECISION_LIFECYCLE_CURRENT_3746728ca0e2872f",
   "trade_authority": "NONE"
 }
