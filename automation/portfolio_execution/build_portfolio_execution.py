@@ -16,6 +16,7 @@ DEFAULT_SINGLE_NAME_CAP = 0.10
 DEFAULT_GROUP_CAP = 0.30
 AI_CASH_FLOOR = 0.20
 AI_MIN_ORDINARY_REBALANCE_NOTIONAL = 5000.0
+AI_HOLDING_POLICY_VERSION = "V1_INDEPENDENT_HOLD_20261202"
 AI_RESEARCH_REVIEW_BLOCKERS = {"RESEARCH_REFRESH_PENDING", "FRESH_D2_REQUIRED_ON_PRICE_CROSS", "HOLDING_REUNDERWRITE_REQUIRED"}
 MAX_AI_POSITIONS = 10
 PROTECTED_POSITION_ACTIONS = {"ADD", "TRIM", "EXIT"}
@@ -543,95 +544,120 @@ def ai_target_weights(
     lifecycle: dict[str, Any],
     state: dict[str, Any],
 ) -> dict[str, dict[str, Any]]:
+    """V1 holding discipline: existing capital is not a new BUY contest.
+
+    Use explicit current recommendations for directional changes; reserve
+    retained holdings before ranking incremental capital. Existing AI risk
+    caps and research quarantine remain in force.
+    """
     recs = recommendation_map(recommendation)
     positions = ai_position_map(state)
-    candidates: list[dict[str, Any]] = []
-
-    for sid, rec in recs.items():
-        action = str(rec.get("action") or "WATCH")
-        held = sid in positions
-        if action in {"AVOID", "EXIT"}:
-            if held:
-                candidates.append({
-                    "security_id": sid,
-                    "rec": rec,
-                    "score": 0.0,
-                    "forced_target": 0.0,
-                    "risk_group": risk_group(None, rec),
-                })
-            continue
-        if held and action == "TRIM":
-            current_value = float(positions[sid].get("market_value") or 0.0)
-            current_weight = current_value / max(float(state.get("current_nav") or AI_INITIAL_CAPITAL), 1.0)
-            candidates.append({
-                "security_id": sid,
-                "rec": rec,
-                "score": research_score(rec),
-                "forced_target": min(DEFAULT_SINGLE_NAME_CAP, current_weight * 0.5),
-                "risk_group": risk_group(None, rec),
-            })
-            continue
-        if held and action in {"HOLD", "ADD", "BUY"}:
-            candidates.append({
-                "security_id": sid,
-                "rec": rec,
-                "score": research_score(rec),
-                "forced_target": None,
-                "risk_group": risk_group(None, rec),
-            })
-            continue
-        if not held and action == "BUY":
-            candidates.append({
-                "security_id": sid,
-                "rec": rec,
-                "score": research_score(rec),
-                "forced_target": None,
-                "risk_group": risk_group(None, rec),
-            })
-            continue
-        if not held and action == "BUY_BELOW":
-            continue
-
-    ranked = sorted(
-        [x for x in candidates if x["forced_target"] is None],
-        key=lambda x: (-x["score"], x["security_id"]),
-    )
-    allowed = ranked[:MAX_AI_POSITIONS]
-    allowed_ids = {x["security_id"] for x in allowed}
-    total_score = sum(max(x["score"], 1e-9) for x in allowed) or 1.0
-    investable = 1.0 - AI_CASH_FLOOR
-
+    nav = max(float(state.get("current_nav") or AI_INITIAL_CAPITAL), 1.0)
     out: dict[str, dict[str, Any]] = {}
-    group_used: dict[str, float] = {}
-    for item in candidates:
-        sid = item["security_id"]
-        if item["forced_target"] is not None:
-            weight = float(item["forced_target"])
-        elif sid not in allowed_ids:
-            weight = 0.0
-        else:
-            raw = investable * max(item["score"], 1e-9) / total_score
-            weight = min(DEFAULT_SINGLE_NAME_CAP, raw)
-        group = item["risk_group"]
-        remaining_group = max(0.0, DEFAULT_GROUP_CAP - group_used.get(group, 0.0))
-        weight = min(weight, remaining_group)
-        group_used[group] = group_used.get(group, 0.0) + weight
+    locked: set[str] = set()
+    add_ids: set[str] = set()
+    for sid, pos in sorted(positions.items()):
+        rec = recs.get(sid, {})
+        action = str(rec.get("action") or "")
+        weight = max(0.0, float(pos.get("market_value") or 0.0) / nav)
+        group = str(pos.get("risk_group") or risk_group(pos, rec))
+        fresh = rec.get("research_freshness") not in AI_RESEARCH_REVIEW_BLOCKERS
+        reason = "HOLD_CURRENT_QUANTITY"
+        target = weight
+        if not fresh:
+            locked.add(sid)
+            reason = "HOLD_REVIEW_NO_ADD"
+        elif action == "EXIT":
+            target, reason = 0.0, "EXPLICIT_RECOMMENDATION_EXIT"
+        elif action == "TRIM":
+            target, reason = weight * 0.5, "EXPLICIT_RECOMMENDATION_TRIM"
+        elif action == "ADD":
+            expected, bear = num(rec.get("expected_return")), num(rec.get("bear_downside"))
+            if expected is not None and bear is not None and expected >= 0.10 and bear >= -0.35:
+                add_ids.add(sid)
+                reason = "EXPLICIT_ADD_CAPITAL_COMPARISON"
+            else:
+                reason = "HOLD_REVIEW_NO_ADD"
+        elif action in {"", "AVOID", "WATCH", "WATCH_FOR_EVIDENCE"}:
+            reason = "HOLD_REVIEW_NO_ADD"
+        elif action == "BUY_BELOW":
+            reason = "BUY_BELOW_NOT_EXIT"
+        # Explicit new-capital BUY is not an authorization to add to a holding.
+        if sid not in locked and target > DEFAULT_SINGLE_NAME_CAP:
+            target = DEFAULT_SINGLE_NAME_CAP
+            reason = "RISK_LIMIT_CORRECTION"
+            add_ids.discard(sid)
         out[sid] = {
-            "target_weight": max(0.0, weight),
-            "score": item["score"],
-            "risk_group": group,
-            "action": item["rec"].get("action"),
-            "security_name": item["rec"].get("security_name"),
+            "target_weight": target, "score": research_score(rec),
+            "risk_group": group, "action": (
+                action if reason in {"EXPLICIT_RECOMMENDATION_EXIT", "EXPLICIT_RECOMMENDATION_TRIM",
+                                     "EXPLICIT_ADD_CAPITAL_COMPARISON"} else
+                "TRIM" if reason == "RISK_LIMIT_CORRECTION" else "HOLD"
+            ),
+            "security_name": rec.get("security_name") or pos.get("security_name"),
+            "decision_reason": reason,
         }
-    for sid, pos in positions.items():
-        if sid not in out:
-            out[sid] = {
-                "target_weight": 0.0,
-                "score": 0.0,
-                "risk_group": str(pos.get("risk_group") or "UNKNOWN"),
-                "action": "NO_CURRENT_ELIGIBLE_THESIS",
-                "security_name": pos.get("security_name"),
-            }
+
+    # Reserve existing exposures, including quarantined holdings. Pro-rata
+    # corrections are only for actual hard-cap excess, not a rank change.
+    def constrain(ids: list[str], cap: float) -> None:
+        locked_weight = sum(out[s]["target_weight"] for s in ids if s in locked)
+        adjustable = [s for s in ids if s not in locked]
+        total = sum(out[s]["target_weight"] for s in adjustable)
+        available = max(0.0, cap - locked_weight)
+        if total > available + 1e-10:
+            for s in adjustable:
+                old = out[s]["target_weight"]
+                new = old * available / total
+                if new < old - 1e-10:
+                    out[s]["target_weight"] = new
+                    if out[s]["action"] != "EXIT":
+                        out[s]["action"] = "TRIM"
+                        out[s]["decision_reason"] = "RISK_LIMIT_CORRECTION"
+                    add_ids.discard(s)
+
+    groups = sorted({row["risk_group"] for row in out.values()})
+    for group in groups:
+        constrain([s for s in out if out[s]["risk_group"] == group], DEFAULT_GROUP_CAP)
+    constrain(list(out), 1.0 - AI_CASH_FLOOR)
+
+    group_used: dict[str, float] = {}
+    for row in out.values():
+        group = row["risk_group"]
+        group_used[group] = group_used.get(group, 0.0) + row["target_weight"]
+    remaining_cash = max(0.0, 1.0 - AI_CASH_FLOOR - sum(group_used.values()))
+    remaining_slots = max(0, MAX_AI_POSITIONS - sum(r["target_weight"] > 0 for r in out.values()))
+    ranked = sorted(
+        [(sid, rec) for sid, rec in recs.items()
+         if (sid in add_ids or (sid not in positions and rec.get("action") == "BUY"))
+         and rec.get("research_freshness") not in AI_RESEARCH_REVIEW_BLOCKERS],
+        key=lambda item: (-research_score(item[1]), item[0]),
+    )
+    total_score = sum(max(research_score(rec), 1e-9) for _, rec in ranked) or 1.0
+    for sid, rec in ranked:
+        held = sid in out
+        if not held and remaining_slots <= 0:
+            continue
+        current = out[sid]["target_weight"] if held else 0.0
+        group = out[sid]["risk_group"] if held else risk_group(None, rec)
+        desired = min(DEFAULT_SINGLE_NAME_CAP, (1.0 - AI_CASH_FLOOR)
+                      * max(research_score(rec), 1e-9) / total_score)
+        increment = max(0.0, min(
+            desired - current, DEFAULT_GROUP_CAP - group_used.get(group, 0.0),
+            remaining_cash,
+        ))
+        if not held and increment <= 0:
+            continue
+        out[sid] = {
+            "target_weight": current + increment, "score": research_score(rec),
+            "risk_group": group, "action": "ADD" if held else "BUY",
+            "security_name": rec.get("security_name"),
+            "decision_reason": "EXPLICIT_ADD_CAPITAL_COMPARISON" if held else "FORMAL_NEW_BUY",
+        }
+        group_used[group] = group_used.get(group, 0.0) + increment
+        remaining_cash -= increment
+        if not held:
+            remaining_slots -= 1
     return out
 
 
@@ -734,6 +760,7 @@ def eligible_ai_deployable_capacity(
         rec for rec in recs.values()
         if rec.get("portfolio_implication") == "NEW_CAPITAL_CANDIDATE"
         and rec.get("action") == "BUY"
+        and str(rec.get("security_id") or "") not in positions
     ]
     eligible.sort(
         key=lambda rec: (
@@ -1028,6 +1055,9 @@ def apply_ai_virtual_rebalance(
         pos["market_value"] = float(pos.get("quantity") or 0.0) * price
         prior_nav += pos["market_value"]
     state["current_nav"] = prior_nav
+    # The marked position map contains copies. Bind the allocator to the
+    # current session marks, not the previous session market values.
+    state["positions"] = list(positions.values())
 
     targets = ai_target_weights(recommendation, lifecycle, state)
     recs = recommendation_map(recommendation)
@@ -1052,7 +1082,13 @@ def apply_ai_virtual_rebalance(
             target["action"] = "RESEARCH_REVIEW_HOLD" if current_qty else "RESEARCH_REVIEW_NO_BUY"
             diagnostics.append({"security_id": sid, "status": "BLOCK_TRADE_PENDING_FRESH_D2"})
             continue
-        target_qty = float(math.floor((target["target_weight"] * prior_nav / price) / LISTED_LOT) * LISTED_LOT)
+        # A retained position is an exact share quantity, not a rounded
+        # target-weight order. This also protects odd-lot holdings.
+        if current_qty > 0 and abs(target["target_weight"] * prior_nav - current_qty * price) <= 1e-6:
+            target_qty = current_qty
+            diagnostics.append({"security_id": sid, "status": target.get("decision_reason")})
+        else:
+            target_qty = float(math.floor((target["target_weight"] * prior_nav / price + 1e-9) / LISTED_LOT) * LISTED_LOT)
         delta = target_qty - current_qty
         action = str(target.get("action") or "")
         group = str(target.get("risk_group") or "UNKNOWN")
@@ -1099,6 +1135,8 @@ def apply_ai_virtual_rebalance(
             "notional": proceeds,
             "realized_pnl": realized,
             "reason": "AI_TARGET_WEIGHT_REBALANCE",
+            "decision_reason": targets[sid].get("decision_reason"),
+            "holding_policy_version": AI_HOLDING_POLICY_VERSION,
         })
         if pos["quantity"] <= 1e-9:
             positions.pop(sid, None)
@@ -1221,6 +1259,8 @@ def apply_ai_virtual_rebalance(
             "notional": notional,
             "realized_pnl": 0.0,
             "reason": "AI_TARGET_WEIGHT_REBALANCE",
+            "decision_reason": targets[sid].get("decision_reason"),
+            "holding_policy_version": AI_HOLDING_POLICY_VERSION,
         })
 
     ending_nav = float(state.get("cash") or 0.0)
@@ -1277,6 +1317,7 @@ def apply_ai_virtual_rebalance(
     if len(dates) != len(set(dates)):
         raise ValueError("AI_NAV_HISTORY_DUPLICATE_SESSION")
     state["nav_history"] = sorted(history, key=lambda row: row["as_of_date"])
+    state["holding_policy_version"] = AI_HOLDING_POLICY_VERSION
     state["orders"] = 0
     state["trade_authority"] = TRADE_AUTHORITY
 
