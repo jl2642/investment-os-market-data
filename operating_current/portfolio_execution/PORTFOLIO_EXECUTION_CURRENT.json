@@ -37,7 +37,7 @@
     },
     "current_nav": 1031930.8049999995,
     "deployment_discipline": {
-      "capacity_constrained_max_deployed_weight": 0.19792323236246445,
+      "capacity_constrained_max_deployed_weight": 0.1942707776806799,
       "cash_weight": 0.8057292223193201,
       "cumulative_decision_grade_d2_count": 41,
       "cumulative_decision_grade_d2_ids": [
@@ -139,18 +139,8 @@
       ],
       "deployed_weight": 0.1942707776806799,
       "deployment_status": "POLICY_PROPOSAL_REVIEW_REQUIRED",
-      "eligible_deployable_capacity_by_security": [
-        {
-          "allocatable_incremental_weight": 0.003652454681784559,
-          "current_weight": 0.09634754531821545,
-          "risk_group": "A_SHARE_STOCK",
-          "risk_group_headroom_before": 0.10572922231932003,
-          "security_id": "001227.SZ",
-          "security_name": "兰州银行",
-          "single_name_headroom": 0.003652454681784559
-        }
-      ],
-      "eligible_incremental_deployable_capacity_weight": 0.003652454681784559,
+      "eligible_deployable_capacity_by_security": [],
+      "eligible_incremental_deployable_capacity_weight": 0.0,
       "experiment_trading_day": 56,
       "high_cash_reason": "INSUFFICIENT_ELIGIBLE_DEPLOYABLE_CAPACITY_UNDER_PORTFOLIO_CAPS",
       "next_gate_trading_day": null,
@@ -186,14 +176,8 @@
     },
     "diagnostics": [
       {
-        "notional": 3744.0,
-        "security_id": "001227.SZ",
-        "status": "SKIP_SMALL_ORDINARY_REBALANCE"
-      },
-      {
-        "notional": 1720.0,
-        "security_id": "002807.SZ",
-        "status": "SKIP_SMALL_ORDINARY_REBALANCE"
+        "as_of_date": "2026-12-01",
+        "status": "NO_OP_SETTLED_SESSION_IMMUTABLE"
       }
     ],
     "new_transaction_count": 0,
@@ -208,18 +192,20 @@
     "prior_nav": 1031930.8049999995,
     "target_weights": {
       "001227.SZ": {
-        "action": "BUY",
+        "action": "HOLD",
+        "decision_reason": "HOLD_CURRENT_QUANTITY",
         "risk_group": "A_SHARE_STOCK",
         "score": 0.11235337736467636,
         "security_name": "兰州银行",
-        "target_weight": 0.1
+        "target_weight": 0.09634754531821545
       },
       "002807.SZ": {
         "action": "HOLD",
+        "decision_reason": "HOLD_CURRENT_QUANTITY",
         "risk_group": "A_SHARE_STOCK",
         "score": 0.12153445105462433,
         "security_name": "江阴银行",
-        "target_weight": 0.1
+        "target_weight": 0.0979232323624645
       }
     }
   },
@@ -238,10 +224,10 @@
     "target_weight_engine": true,
     "trade_authority": "NONE"
   },
-  "generated_at_utc": "2026-12-02T02:39:40+00:00",
+  "generated_at_utc": "2026-12-02T03:44:58+00:00",
   "orders": 0,
-  "phase3_id": "PORTFOLIO_EXECUTION_CURRENT_6a5060dbde34e57c",
-  "phase3_id_before_execution_episode_guard": "PORTFOLIO_EXECUTION_CURRENT_2b3285c48962bacb",
+  "phase3_id": "PORTFOLIO_EXECUTION_CURRENT_6fbb9a4b060a879a",
+  "phase3_id_before_execution_episode_guard": "PORTFOLIO_EXECUTION_CURRENT_a828cc3356776c48",
   "protected_execution_episode_guard": {
     "ai_autonomous_1m_affected": false,
     "diagnostics": [
