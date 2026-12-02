@@ -1,8 +1,8 @@
 {
   "as_of_date": "2026-12-01",
-  "generated_at_utc": "2026-12-01T16:56:48+00:00",
+  "generated_at_utc": "2026-12-02T02:36:11+00:00",
   "orders": 0,
-  "queue_id": "TRIGGER_REVIEW_QUEUE_b4e070c029dc445f",
+  "queue_id": "TRIGGER_REVIEW_QUEUE_8483759c9996ce16",
   "records": [
     {
       "accounts": [
@@ -48,7 +48,7 @@
       ],
       "current_action": "HOLD",
       "entry_price": 1.38,
-      "latest_price": 1.3912,
+      "latest_price": 1.3917,
       "next_step": "PHASE3_TARGET_WEIGHT_AND_SIZING_REVIEW",
       "orders": 0,
       "price_as_of": null,
@@ -89,7 +89,7 @@
       ],
       "current_action": "HOLD",
       "entry_price": 7.4,
-      "latest_price": 6.595,
+      "latest_price": 6.538,
       "next_step": "FRESH_D2_BEFORE_HOLD_ADD_TRIM_OR_EXIT",
       "orders": 0,
       "price_as_of": null,
@@ -140,7 +140,7 @@
       "security_id": "600900.SH",
       "security_name": "长江电力",
       "trade_authority": "NONE",
-      "transition": "NEW_TRIGGER",
+      "transition": "PERSISTING",
       "trigger_key": "VALUATION_EXHAUSTION_REUNDERWRITE"
     },
     {
@@ -229,18 +229,38 @@
       ],
       "current_action": "HOLD",
       "entry_price": 2.0,
-      "latest_price": 1.994,
+      "latest_price": 1.982,
       "next_step": "FRESH_D2_AND_PORTFOLIO_FIT_BEFORE_ADD",
       "orders": 0,
       "price_as_of": null,
       "price_source": "S3_PORTFOLIO_MARK",
       "priority": "MEDIUM_HIGH",
-      "reason": "Holding price 1.9940 is at/below research entry threshold 2.0000.",
+      "reason": "Holding price 1.9820 is at/below research entry threshold 2.0000.",
       "review_type": "REUNDERWRITE_REQUIRED",
       "security_id": "159612.SZ",
       "security_name": "标普500ETF国泰",
       "trade_authority": "NONE",
       "transition": "PERSISTING",
+      "trigger_key": "HOLD_PRICE_REOPEN_CONDITION_MET"
+    },
+    {
+      "accounts": [
+        "REAL"
+      ],
+      "current_action": "HOLD",
+      "entry_price": 1.37,
+      "latest_price": 1.3694,
+      "next_step": "FRESH_D2_AND_PORTFOLIO_FIT_BEFORE_ADD",
+      "orders": 0,
+      "price_as_of": null,
+      "price_source": "S3_PORTFOLIO_MARK",
+      "priority": "MEDIUM_HIGH",
+      "reason": "Holding price 1.3694 is at/below research entry threshold 1.3700.",
+      "review_type": "REUNDERWRITE_REQUIRED",
+      "security_id": "217003.OF",
+      "security_name": "招商安泰债券A",
+      "trade_authority": "NONE",
+      "transition": "NEW_TRIGGER",
       "trigger_key": "HOLD_PRICE_REOPEN_CONDITION_MET"
     },
     {
@@ -304,8 +324,8 @@
       "trigger_key": "POSITION_ACTION_ADD"
     }
   ],
-  "review_count": 15,
+  "review_count": 16,
   "schema_version": "1.0.0",
-  "source_lifecycle_id": "DECISION_LIFECYCLE_CURRENT_a43f81c93a6670cd",
+  "source_lifecycle_id": "DECISION_LIFECYCLE_CURRENT_d00ec61cd658bb4e",
   "trade_authority": "NONE"
 }
