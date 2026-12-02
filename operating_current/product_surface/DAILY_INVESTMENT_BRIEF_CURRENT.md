@@ -1,7 +1,7 @@
 # 股票投资助手｜Daily Investment Brief
 
 - 数据日期：2026-12-02
-- Recommendation 人工复核项（非执行待办）：7
+- Recommendation 人工复核项（非执行待办）：6
 - 持仓绩效监控：23 / 23（账户持仓行 24）
 - 当前投资判断覆盖：23 / 23
 - 新机会：40
@@ -12,7 +12,6 @@
 | 标的 | 账户 | 动作 | 当前价 | 预期收益 | 关键阻断 |
 |---|---|---|---:|---:|---|
 | 600406.SH 国电南瑞 | SIMULATION | TRIM | 24.26 | -0.7% | AVOID_NEGATIVE_EXPECTED_RETURN |
-| 600900.SH 长江电力 | SIMULATION | TRIM | 30.94 | 0.3% | AVOID_NEGATIVE_EXPECTED_RETURN |
 | 600941.SH 中国移动 | SIMULATION | TRIM | 103.31 | -7.3% | AVOID_NEGATIVE_EXPECTED_RETURN |
 | 300124.SZ 汇川技术 | SIMULATION | ADD | 54.38 | 29.8% | — |
 | 600309.SH 万华化学 | SIMULATION | ADD | 68.72 | 21.7% | — |
@@ -30,6 +29,7 @@
 | 600036.SH 招商银行 | SIMULATION | HOLD | 41.99 | 7.2% | PRICE_BLOCKED |
 | 600276.SH 恒瑞医药 | SIMULATION | HOLD | 47.74 | 8.9% | PRICE_BLOCKED |
 | 600690.SH 海尔智家 | SIMULATION | HOLD | 21.68 | 8.4% | PRICE_BLOCKED |
+| 600900.SH 长江电力 | SIMULATION | HOLD | 30.94 | 0.3% | PRICE_BLOCKED |
 | 600938.SH 中国海油 | SIMULATION | HOLD | 30.85 | 16.7% | — |
 | 601138.SH 工业富联 | SIMULATION | HOLD | 44.46 | 64.1% | RESEARCH_REFRESH_PENDING |
 | 601899.SH 紫金矿业 | SIMULATION | HOLD | 24.26 | 52.7% | HOLDING_REUNDERWRITE_REQUIRED |
