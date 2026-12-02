@@ -25,7 +25,8 @@ permissions:
   actions: write
 
 concurrency:
-  group: research-queue-d2-auto-consumer-${{ github.event_name }}
+  # All production events share one writer; PR validation remains isolated.
+  group: research-queue-d2-auto-consumer-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || 'production' }}
   cancel-in-progress: false
 
 env:
