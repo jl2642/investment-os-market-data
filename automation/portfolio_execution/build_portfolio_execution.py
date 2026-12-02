@@ -1132,6 +1132,8 @@ def apply_ai_virtual_rebalance(
             "notional": proceeds,
             "realized_pnl": realized,
             "reason": "AI_TARGET_WEIGHT_REBALANCE",
+            "decision_reason": targets[sid].get("decision_reason"),
+            "holding_policy_version": AI_HOLDING_POLICY_VERSION,
         })
         if pos["quantity"] <= 1e-9:
             positions.pop(sid, None)
@@ -1254,6 +1256,8 @@ def apply_ai_virtual_rebalance(
             "notional": notional,
             "realized_pnl": 0.0,
             "reason": "AI_TARGET_WEIGHT_REBALANCE",
+            "decision_reason": targets[sid].get("decision_reason"),
+            "holding_policy_version": AI_HOLDING_POLICY_VERSION,
         })
 
     ending_nav = float(state.get("cash") or 0.0)
