@@ -40,7 +40,7 @@ LLM不得输出可直接执行的原始股数。
 - 最多10只；单名10%；风险组30%；保留至少20%现金目标。
 - 只有Current decision-grade BUY可建立新仓。
 - BUY_BELOW必须先经Phase 2价格触发并重新D2成为BUY，不能直接买。
-- HOLD / ADD / TRIM / EXIT 驱动后续再平衡。
+- V1候选持仓纪律（正式合并及首个新结算日生效）：HOLD、既有BUY及BUY_BELOW不机械再平衡或退出；缺失建议、WATCH或AVOID不等同独立退出，保留现有数量、标识待复核，原fresh-D2隔离继续有效。只有当前正式ADD（仍须满足10%收益与35%悲观下行限制）、TRIM、EXIT或原AI硬风险约束纠偏可变更已有持仓。先保留既有持仓容量，再比较新增资金；不因新BUY排名出售HOLD。现行TRIM/EXIT的证据质量由上游正式承销负责，本次不新造承销理由。AI账本仅新结算日记录holding_policy_version；已结算历史不可改写。真实账户及普通模拟盘规则不变。
 - 固定10bps虚拟滑点。
 - 持续记录NAV、累计收益、最大回撤、换手、已实现/未实现贡献。
 - Deployment Discipline：第10个完整交易日若现金>80%触发部署复核；第20个交易日前累计跟踪至少5个适用于AI Book的正式 decision-grade D2。30%-50%部署目标只有在当前正式 BUY 集合按单名10%、风险组30%、现金底线20%计算后具有足够 eligible deployable capacity 时才构成欠部署诊断；若正式 BUY 已达到单名/风险组容量上限，则记录 opportunity-capacity constraint，不得把高现金误判为执行不足，也不得强制交易。第30日现金>70%触发 OPPORTUNITY_STARVATION_REVIEW_REQUIRED；第40日现金>50%触发 EXPERIMENT_INSUFFICIENT_DEPLOYMENT，仅形成 Policy Proposal。
