@@ -1055,6 +1055,9 @@ def apply_ai_virtual_rebalance(
         pos["market_value"] = float(pos.get("quantity") or 0.0) * price
         prior_nav += pos["market_value"]
     state["current_nav"] = prior_nav
+    # The marked position map contains copies. Bind the allocator to the
+    # current session marks, not the previous session market values.
+    state["positions"] = list(positions.values())
 
     targets = ai_target_weights(recommendation, lifecycle, state)
     recs = recommendation_map(recommendation)
