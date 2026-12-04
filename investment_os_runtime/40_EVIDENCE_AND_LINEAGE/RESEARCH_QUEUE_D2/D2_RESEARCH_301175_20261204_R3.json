@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0.0",
+  "artifact_id": "D2_SEMANTIC_RESEARCH_20261204_R3_301175",
+  "security_id": "301175.SZ",
+  "security_name": "中科环保",
+  "d1_rank": 10,
+  "archetype": "PRICE_CROSS_REUNDERWRITE",
+  "status": "D2_RESEARCH_COMPLETE",
+  "research_disposition": "AVOID_RESEARCH_COMPLETE_NEW_CAPITAL_NEGATIVE_RISK_ADJUSTED_RETURN_AND_CAPEX_FINANCING_PRESSURE",
+  "source_d1_state_id": "RESEARCH_QUEUE_D1_CURRENT_9dbb51932c55fc87",
+  "source_d2_state_id": "RESEARCH_QUEUE_D2_CURRENT_1bfa105aa22fe65e",
+  "source_primary_discovery_commit": "88c01c2e90265b24c3333927836e09a0998e28da",
+  "source_discovery_mode": "CHATGPT_NATIVE_AUTONOMOUS_AI_BOOK_D2",
+  "semantic_input_watermark": "2e44ceeeedf5c23f217628f64d870969971166e65ec77525f0a14d97b5607d59",
+  "verified_official_primary_count": 1,
+  "valuation_horizon": "12_TO_18_MONTH",
+  "underwriting": {
+    "current_price": 5.53,
+    "price_as_of": "2026-12-03",
+    "entry_price": 4.277272727272727,
+    "formal_buy_entry_price_10pct": 4.277272727272727,
+    "confidence": "MEDIUM",
+    "normalized_earnings_basis": {
+      "metric": "2027E normalized EPS",
+      "rationale": "2026 9M adjusted profit 369.65m; FY2026 consensus 467m, FY2027 consensus 565m. Bear/base fully converted shares 1.649bn imply 495/577m profit; bull existing 1.472bn shares imply 618m if conversion does not occur or is offset. EPS 0.30/0.35/0.42, PE 10/13/16; peer anchors roughly 9.5-10.6 on mixed forecast dates. Probabilities subjective; no dividends included."
+    },
+    "scenarios": [
+      {
+        "name": "BEAR",
+        "eps": 0.3,
+        "valuation_multiple_pe": 10,
+        "value_per_share": 3,
+        "probability": 0.25
+      },
+      {
+        "name": "BASE",
+        "eps": 0.35,
+        "valuation_multiple_pe": 13,
+        "value_per_share": 4.55,
+        "probability": 0.5
+      },
+      {
+        "name": "BULL",
+        "eps": 0.42,
+        "valuation_multiple_pe": 16,
+        "value_per_share": 6.72,
+        "probability": 0.25
+      }
+    ],
+    "probability_weighted_value": 4.705,
+    "expected_return": -0.14918625678119346,
+    "bear_downside": -0.45750452079566006,
+    "action": "AVOID",
+    "catalysts": [
+      "Proven project cash returns",
+      "CFO covers capex and leverage stabilizes",
+      "Privatisation closing and cash returns verified"
+    ],
+    "kill_thesis": [
+      "Sustained capex above CFO",
+      "Project delays or poor collections",
+      "Dilution without corresponding returns"
+    ]
+  },
+  "first_rejection_test": "FAIL_NEW_CAPITAL_AT_5.53__PW_4.705__PRICE_RETURN_MINUS14.92PCT__BEAR_MINUS45.75PCT",
+  "next_gate": "AVOID_NEW_CAPITAL; below 4.2773 requires fresh evidence and risk gates, not automatic BUY",
+  "evidence_gap": {
+    "material": false,
+    "missing": null,
+    "manual_user_input_required": false,
+    "monitoring": "Negative new-capital decision only. 12/2 cash-management full body unavailable; latest governance documents not exhaustively reviewed. Project IRR, maintenance capex, historical peer multiples and actual privatisation returns remain open."
+  },
+  "sources": [
+    {
+      "type": "PRIMARY_DISCLOSURE",
+      "title": "Official exchange Houma award",
+      "url": "https://disc.static.szse.cn/disc/disk03/finalpage/2026-08-05/91882219-c23b-4370-b3b3-6466df91f634.PDF",
+      "as_of": "2026-08-05"
+    },
+    {
+      "type": "ISSUER_DISCLOSURE_FULL_TEXT_REPRINT",
+      "title": "Q3 report",
+      "url": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12667553&stockid=301175",
+      "as_of": "2026-10-28"
+    },
+    {
+      "type": "ISSUER_DISCLOSURE_FULL_TEXT_REPRINT",
+      "title": "Houma concession signing",
+      "url": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?CompanyCode=80356555&gather=1&id=12739566",
+      "as_of": "2026-12-03"
+    },
+    {
+      "type": "ISSUER_DISCLOSURE_FULL_TEXT_REPRINT",
+      "title": "Convertible proceeds",
+      "url": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12668203&stockid=301175",
+      "as_of": "2026-10-28"
+    },
+    {
+      "type": "SECONDARY_RESEARCH",
+      "title": "Consensus earnings",
+      "url": "https://basic.10jqka.com.cn/301175/worth.html",
+      "as_of": "2026-11-29"
+    }
+  ],
+  "controls": {
+    "candidate_membership_mutations": 0,
+    "real_account_mutations": 0,
+    "simulation_mutations": 0,
+    "decision_mutations": 0,
+    "orders": 0,
+    "trade_authority": "NONE"
+  }
+}
