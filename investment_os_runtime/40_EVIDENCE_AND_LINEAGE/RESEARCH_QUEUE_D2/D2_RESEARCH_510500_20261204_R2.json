@@ -1,0 +1,146 @@
+{
+  "schema_version": "1.0.0",
+  "artifact_id": "D2_SEMANTIC_RESEARCH_20261204_510500",
+  "security_id": "510500.SH",
+  "security_name": "中证500ETF南方",
+  "d1_rank": 10,
+  "archetype": "HOLDING_REUNDERWRITE",
+  "status": "D2_RESEARCH_COMPLETE",
+  "research_disposition": "HOLD_RESEARCH_COMPLETE_INDEX_VALUATION_NOT_CHEAP_NO_ADD_PENDING_ALLOCATION_REVIEW",
+  "source_d1_state_id": "RESEARCH_QUEUE_D1_CURRENT_6994153e7d259016",
+  "source_d2_state_id": "RESEARCH_QUEUE_D2_CURRENT_27c4b9c13e433256",
+  "source_primary_discovery_commit": "096b71d207d09d0dac0a10cb73cfd68319ca6e99",
+  "source_discovery_mode": "CHATGPT_NATIVE_D2_RESEARCH_AND_UNDERWRITING_CONSUMER",
+  "semantic_input_watermark": "b194529b49de417559040fb0f9198d07f4ae126963c4a8a6c91cceaca09e7f37",
+  "verified_official_primary_count": 1,
+  "valuation_horizon": "12_TO_18_MONTH",
+  "thesis": {
+    "core": "HOLD_RESEARCH_COMPLETE_INDEX_VALUATION_NOT_CHEAP_NO_ADD_PENDING_ALLOCATION_REVIEW",
+    "normalized_earnings_basis": "12/3 third-party PE28.07; Q3 Wind/知行 earnings growth 3.33%, used as base not forecast certainty. September official factsheet screenshot PE25.09, inconsistent page cache dates; base 26 near verified historical anchor, not a claimed official current value. Price scenarios 6.639*(1+growth)*terminal_PE/28.07; price return excludes dividends, tracking/fees, and turnover. 1.52% third-party yield suggests little cushion; 0.20% fee estimate inherited. Official fund Q3 NAV 7.4683, NAV return -17.19% vs index -17.67%; fund product is functioning, relative return difference not tracking error. No large discount inferred from inherited Dec3 NAV 6.6317."
+  },
+  "operating_and_financial_quality": {
+    "nav_20260930": 7.4683,
+    "net_assets_rmb_100m": 419.0755,
+    "q3_nav_return": -0.1719,
+    "q3_index_return": -0.1767,
+    "stock_share_total_assets": 0.952,
+    "electronics_weight_secondary": 0.227
+  },
+  "underwriting": {
+    "current_price": 6.639,
+    "price_as_of": "2026-12-03",
+    "entry_price": 5.9307210253586815,
+    "formal_buy_entry_price_10pct": 5.9307210253586815,
+    "formal_downside_entry_price": 7.204636759748979,
+    "preferred_entry_price_15pct": 5.672863589473523,
+    "confidence": "MEDIUM",
+    "normalized_earnings_basis": {
+      "metric": "Index earnings growth multiplied by terminal PE",
+      "starting_pe": 28.07,
+      "earnings_growth": [
+        -0.1,
+        0.0333,
+        0.15
+      ],
+      "terminal_pe": [
+        22,
+        26,
+        32
+      ],
+      "rationale": "12/3 third-party PE28.07; Q3 Wind/知行 earnings growth 3.33%, used as base not forecast certainty. September official factsheet screenshot PE25.09, inconsistent page cache dates; base 26 near verified historical anchor, not a claimed official current value. Price scenarios 6.639*(1+growth)*terminal_PE/28.07; price return excludes dividends, tracking/fees, and turnover. 1.52% third-party yield suggests little cushion; 0.20% fee estimate inherited. Official fund Q3 NAV 7.4683, NAV return -17.19% vs index -17.67%; fund product is functioning, relative return difference not tracking error. No large discount inferred from inherited Dec3 NAV 6.6317."
+    },
+    "scenarios": [
+      {
+        "name": "BEAR",
+        "value_per_share": 4.683013893836836,
+        "probability": 0.25
+      },
+      {
+        "name": "BASE",
+        "value_per_share": 6.354187609547561,
+        "probability": 0.5
+      },
+      {
+        "name": "BULL",
+        "value_per_share": 8.703783398646241,
+        "probability": 0.25
+      }
+    ],
+    "probability_weighted_value": 6.5237931278945505,
+    "expected_return": -0.017353045956537083,
+    "bear_downside": -0.2946205913786961,
+    "action": "HOLD",
+    "catalysts": [
+      "Broad-based earnings improvement beyond 3.33%",
+      "Index valuation and risk premium become materially more attractive",
+      "Portfolio-level diversification and factor exposure verified"
+    ],
+    "kill_thesis": [
+      "Persistent index earnings contraction or material tracking/replication deterioration",
+      "Material portfolio overlap with technology exposures; allocation review",
+      "Valuation expansion without earnings support"
+    ]
+  },
+  "first_rejection_test": "FAIL_NEW_CAPITAL_EXPECTED_RETURN_GATE; functioning index exposure not thesis kill",
+  "next_gate": "HOLD existing allocation provisionally; no ADD; evaluate trim in R3 using actual overlap and alternative assets; below mechanical price requires fresh evidence",
+  "evidence_gap": {
+    "material": false,
+    "missing": null,
+    "manual_user_input_required": false,
+    "monitoring": "Official daily valuation not retrieved; index factsheet cached date mismatch disclosed. Full constituent overlap and account-specific allocation deferred to R3. Enough for no ADD and interim HOLD, not affirmative BUY or final trim decision."
+  },
+  "sources": [
+    {
+      "type": "PRIMARY_DISCLOSURE",
+      "title": "Southern CSI500 ETF Q3 report",
+      "url": "https://dataclouds.cninfo.com.cn/sjother2/fund/2026/20261026/d792c41f2751310415558300f8abeff2.pdf",
+      "as_of": "2026-10-27",
+      "verification": "official fund report text; page 1 and 2 screenshots verify 510500 and NAV/returns"
+    },
+    {
+      "type": "PRIMARY_INDEX_PROVIDER",
+      "title": "CSI500 factsheet",
+      "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/000905factsheet.pdf",
+      "as_of": "2026-09-30",
+      "verification": "page 1 screenshot dated Sep30 shows 25.09 PE; returned text index says Nov30 and page2 screenshot Jun30, therefore do not treat as latest or same-date evidence"
+    },
+    {
+      "type": "FUND_MANAGER",
+      "title": "Product details",
+      "url": "https://www.southernfund.com/new/personal-financing/detail.html?fundCode=510500",
+      "as_of": "2026-12-04",
+      "verification": "official manager page; verify product replication"
+    },
+    {
+      "type": "SECONDARY_DATA",
+      "title": "Dec3 TTM PE",
+      "url": "https://guzhi.suilang.net/i/000905/",
+      "as_of": "2026-12-03",
+      "verification": "28.07, ERP 2.01%, independent third-party not direct official daily file"
+    },
+    {
+      "type": "SECONDARY_DATA",
+      "title": "Index earnings and sector distribution",
+      "url": "https://youzhiyouxing.cn/data/indices/000905.SH",
+      "as_of": "2026-12-03",
+      "verification": "Wind/知行 Q3 earnings +3.33%; Nov30 electronics 22.7%; dividend yield 1.52%"
+    },
+    {
+      "type": "GOVERNED_MARKET_DATA",
+      "title": "Formal Dec3 portfolio marks",
+      "url": "https://github.com/jl2642/investment-os-market-data/commit/320a45ceda756308e3299ee272ace047ca0f5b80",
+      "as_of": "2026-12-03",
+      "verification": "inherited verified formal close 6.639"
+    }
+  ],
+  "source_quality_note": "Official and secondary sources explicitly separated. Bounded existing HOLD/no ADD only; no automatic trading. Earlier formal Dec3 marks retained consistently.",
+  "semantic_completed_at": "2026-12-04T12:33:00+00:00",
+  "controls": {
+    "candidate_membership_mutations": 0,
+    "real_account_mutations": 0,
+    "simulation_mutations": 0,
+    "decision_mutations": 0,
+    "orders": 0,
+    "trade_authority": "NONE"
+  }
+}
