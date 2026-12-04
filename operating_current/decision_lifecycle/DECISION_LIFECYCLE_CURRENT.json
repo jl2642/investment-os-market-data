@@ -15,17 +15,17 @@
     "simulation_mutations": 0,
     "trade_authority": "NONE"
   },
-  "generated_at_utc": "2026-12-04T18:41:44+00:00",
+  "generated_at_utc": "2026-12-04T19:20:11+00:00",
   "input_identity": {
     "event_evidence_id": null,
     "financial_statement_watermark": "2026-11-10",
     "market_date": "2026-12-04",
-    "recommendation_generated_at_utc": "2026-12-04T18:33:14+00:00",
-    "recommendation_state_id": "RECOMMENDATION_CURRENT_MARK_REBASED_b60db30be21385d0",
+    "recommendation_generated_at_utc": "2026-12-04T18:58:32+00:00",
+    "recommendation_state_id": "RECOMMENDATION_CURRENT_MARK_REBASED_f1d77a2b16764596",
     "surface_as_of_date": "2026-12-03",
-    "surface_id": "S3_PORTFOLIO_PRODUCT_SURFACE_73fb5a25c4cfc021"
+    "surface_id": "S3_PORTFOLIO_PRODUCT_SURFACE_e8bac42eca251e12"
   },
-  "lifecycle_id": "DECISION_LIFECYCLE_CURRENT_80342a4676ddaf14",
+  "lifecycle_id": "DECISION_LIFECYCLE_CURRENT_07c7d6c2b7a25b60",
   "orders": 0,
   "schema_version": "1.0.0",
   "status": "PASS_DECISION_LIFECYCLE",
@@ -67,36 +67,6 @@
         "semantic_reunderwrite_required_before_state_change": true
       },
       "top_blocker": "AVOID_NEGATIVE_EXPECTED_RETURN",
-      "trade_authority": "NONE"
-    },
-    {
-      "accounts": [],
-      "base_value": null,
-      "cleared_trigger_keys": [],
-      "current_action": "WATCH",
-      "entry_price": null,
-      "expected_return": null,
-      "latest_price": 24.19,
-      "lifecycle_state": "FLAT_WATCH",
-      "mark_expected_return": null,
-      "mechanical_trigger_keys": [],
-      "monitoring_flags": [],
-      "new_trigger_keys": [],
-      "orders": 0,
-      "position_state": "FLAT",
-      "price_as_of": "2026-12-04",
-      "price_source": "A_SHARE_FULL_MARKET",
-      "probability_weighted_value": null,
-      "ready_for_user_decision": false,
-      "security_id": "000158.SZ",
-      "security_name": "常山北明",
-      "semantic_watch": {
-        "automatic_keyword_inference_authorized": false,
-        "catalysts": [],
-        "kill_thesis": "Reject D2 promotion if the price move lacks a primary-source fundamental inflection or valuation already discounts the plausible upside.",
-        "semantic_reunderwrite_required_before_state_change": true
-      },
-      "top_blocker": "RESEARCH_REFRESH_PENDING",
       "trade_authority": "NONE"
     },
     {
@@ -1174,7 +1144,9 @@
         "SIMULATION"
       ],
       "base_value": 436.8,
-      "cleared_trigger_keys": [],
+      "cleared_trigger_keys": [
+        "HOLDING_RESEARCH_AGE_AND_LOSS_REUNDERWRITE"
+      ],
       "current_action": "HOLD",
       "entry_price": 365.0,
       "expected_return": 1.0659815733522326,
@@ -1185,15 +1157,12 @@
         "DRAWDOWN_MONITOR_ACTIVE",
         "DRAWDOWN_STEP_25_REUNDERWRITE",
         "DRAWDOWN_STEP_35_REUNDERWRITE",
-        "DRAWDOWN_STEP_50_REUNDERWRITE",
-        "HOLDING_RESEARCH_AGE_AND_LOSS_REUNDERWRITE"
+        "DRAWDOWN_STEP_50_REUNDERWRITE"
       ],
       "monitoring_flags": [
         "DRAWDOWN_GE_15PCT"
       ],
-      "new_trigger_keys": [
-        "HOLDING_RESEARCH_AGE_AND_LOSS_REUNDERWRITE"
-      ],
+      "new_trigger_keys": [],
       "orders": 0,
       "position_state": "HELD",
       "price_as_of": "2026-12-04",
@@ -1219,7 +1188,7 @@
         ],
         "semantic_reunderwrite_required_before_state_change": true
       },
-      "top_blocker": "HOLDING_REUNDERWRITE_REQUIRED",
+      "top_blocker": "RESEARCH_REFRESH_PENDING",
       "trade_authority": "NONE"
     },
     {
@@ -2207,9 +2176,7 @@
         "SIMULATION"
       ],
       "base_value": 36.975,
-      "cleared_trigger_keys": [
-        "HOLDING_RESEARCH_AGE_AND_LOSS_REUNDERWRITE"
-      ],
+      "cleared_trigger_keys": [],
       "current_action": "HOLD",
       "entry_price": 32.21,
       "expected_return": 0.4994939271255061,
@@ -2655,14 +2622,14 @@
   "summary": {
     "automatic_semantic_trigger_count": 0,
     "financial_context_triage_count": 0,
-    "flat_subject_count": 42,
+    "flat_subject_count": 41,
     "held_subject_count": 23,
     "material_event_trigger_count": 0,
     "portfolio_review_required_count": 2,
-    "reunderwrite_required_count": 6,
-    "review_queue_count": 15,
-    "semantic_watch_clause_count": 691,
-    "subject_count": 65,
+    "reunderwrite_required_count": 5,
+    "review_queue_count": 14,
+    "semantic_watch_clause_count": 555,
+    "subject_count": 64,
     "user_action_review_count": 7,
     "valuation_reunderwrite_count": 2
   },
