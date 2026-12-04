@@ -17,7 +17,7 @@
 
 ## Real 当前需要关注的执行建议
 
-- 当前没有需要执行验证的上市证券调仓。
+- 中证500ETF南方 (510500.SH) SELL 4000，状态 READY_FOR_USER_OR_VIRTUAL_EXECUTION。
 
 ## AI_AUTONOMOUS_1M
 

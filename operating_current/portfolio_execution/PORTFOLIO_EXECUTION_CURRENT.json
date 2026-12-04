@@ -226,10 +226,10 @@
     "target_weight_engine": true,
     "trade_authority": "NONE"
   },
-  "generated_at_utc": "2026-12-04T11:47:08+00:00",
+  "generated_at_utc": "2026-12-04T13:06:28+00:00",
   "orders": 0,
-  "phase3_id": "PORTFOLIO_EXECUTION_CURRENT_f6a07d995d5f9f32",
-  "phase3_id_before_execution_episode_guard": "PORTFOLIO_EXECUTION_CURRENT_f1ec5e242b159361",
+  "phase3_id": "PORTFOLIO_EXECUTION_CURRENT_f9a97c2033c32731",
+  "phase3_id_before_execution_episode_guard": "PORTFOLIO_EXECUTION_CURRENT_8fbf6a36d8d24dc9",
   "protected_execution_episode_guard": {
     "ai_autonomous_1m_affected": false,
     "diagnostics": [
@@ -244,7 +244,7 @@
       {
         "account": "SIMULATION",
         "action": "ADD",
-        "episode_key": "06f1df64e9236f1cdb79",
+        "episode_key": "f0ae84d0da5eea172e25",
         "guard_result": "SUPPRESS_REPEAT_ADD_TRIM",
         "matched_user_delta_id": "SIM_20260917_BUY_600309_100",
         "security_id": "600309.SH"
@@ -276,7 +276,7 @@
         "single_name_cap": 0.1,
         "trade_authority": "NONE"
       },
-      "ending_cash_if_all_validated_actions_executed": 92800.28,
+      "ending_cash_if_all_validated_actions_executed": 119356.28,
       "rows": [
         {
           "action": "HOLD",
@@ -379,21 +379,22 @@
           "validated_quantity": null
         },
         {
-          "action": "HOLD",
+          "action": "TRIM",
           "asset_class": "A_SHARE_ETF",
           "current_quantity": 7900.0,
           "current_weight": 0.07310259301508536,
+          "estimated_notional": 26556.0,
           "orders": 0,
           "price": 6.639,
-          "reason": "CURRENT_RECOMMENDATION_DOES_NOT_AUTHORIZE_POSITION_CHANGE",
+          "reason": "SELL_QUANTITY_VALIDATED",
           "security_id": "510500.SH",
           "security_name": "中证500ETF南方",
-          "side": "HOLD",
-          "status": "NO_ACTION_REVIEW_ONLY",
-          "target_quantity": 7900.0,
-          "target_weight": 0.07310259301508536,
+          "side": "SELL",
+          "status": "READY_FOR_USER_OR_VIRTUAL_EXECUTION",
+          "target_quantity": 3900.0,
+          "target_weight": 0.03655129650754268,
           "trade_authority": "NONE",
-          "validated_quantity": 0
+          "validated_quantity": 4000
         },
         {
           "action": "HOLD",
@@ -539,22 +540,22 @@
           ]
         },
         {
-          "action": "HOLD",
+          "action": "TRIM",
           "asset_class": "A_SHARE_ETF",
           "available_quantity": 7900.0,
-          "bear_downside": -0.02093688808555505,
+          "bear_downside": -0.2946205913786961,
           "confidence": "MEDIUM",
           "current_price": 6.639,
           "current_quantity": 7900.0,
           "current_weight": 0.07310259301508536,
-          "expected_return": 0.2712757945473714,
-          "research_score": 0.21247689887729043,
+          "expected_return": -0.017353045956537194,
+          "research_score": 0.0,
           "risk_group": "A_SHARE_CSI500",
           "security_id": "510500.SH",
           "security_name": "中证500ETF南方",
-          "target_weight": 0.07310259301508536,
+          "target_weight": 0.03655129650754268,
           "target_weight_reasons": [
-            "CURRENT_DECISION_HOLD_PRESERVE"
+            "CURRENT_DECISION_TRIM_HALF_STEP"
           ]
         },
         {
@@ -580,7 +581,7 @@
           ]
         }
       ],
-      "target_cash_weight": 0.12934579327994655,
+      "target_cash_weight": 0.1658970897874893,
       "total_assets": 717458.81831
     }
   },
@@ -597,7 +598,7 @@
         "single_name_cap": 0.1,
         "trade_authority": "NONE"
       },
-      "ending_cash_if_all_validated_actions_executed": 281710.49,
+      "ending_cash_if_all_validated_actions_executed": 305610.89,
       "rows": [
         {
           "action": "HOLD",
@@ -670,21 +671,22 @@
           "validated_quantity": 0
         },
         {
-          "action": "HOLD",
+          "action": "TRIM",
           "asset_class": "A_SHARE_STOCK",
           "current_quantity": 7100.0,
           "current_weight": 0.04839331681096965,
+          "estimated_notional": 23900.4,
           "orders": 0,
           "price": 6.639,
-          "reason": "CURRENT_RECOMMENDATION_DOES_NOT_AUTHORIZE_POSITION_CHANGE",
+          "reason": "SELL_QUANTITY_VALIDATED",
           "security_id": "510500.SH",
           "security_name": "中证500ETF南方",
-          "side": "HOLD",
-          "status": "NO_ACTION_REVIEW_ONLY",
-          "target_quantity": 7100.0,
-          "target_weight": 0.04839331681096965,
+          "side": "SELL",
+          "status": "READY_FOR_USER_OR_VIRTUAL_EXECUTION",
+          "target_quantity": 3500.0,
+          "target_weight": 0.024196658405484826,
           "trade_authority": "NONE",
-          "validated_quantity": 0
+          "validated_quantity": 3600
         },
         {
           "action": "HOLD",
@@ -725,7 +727,7 @@
           "asset_class": "A_SHARE_STOCK",
           "current_quantity": 800.0,
           "current_weight": 0.05663848284099238,
-          "execution_episode_key": "06f1df64e9236f1cdb79",
+          "execution_episode_key": "f0ae84d0da5eea172e25",
           "matched_user_delta_id": "SIM_20260917_BUY_600309_100",
           "orders": 0,
           "price": 68.96,
@@ -966,22 +968,22 @@
           ]
         },
         {
-          "action": "HOLD",
+          "action": "TRIM",
           "asset_class": "A_SHARE_STOCK",
           "available_quantity": 7100.0,
-          "bear_downside": -0.02093688808555505,
+          "bear_downside": -0.2946205913786961,
           "confidence": "MEDIUM",
           "current_price": 6.639,
           "current_quantity": 7100.0,
           "current_weight": 0.04839331681096965,
-          "expected_return": 0.2712757945473714,
-          "research_score": 0.21247689887729043,
+          "expected_return": -0.017353045956537194,
+          "research_score": 0.0,
           "risk_group": "A_SHARE_CSI500",
           "security_id": "510500.SH",
           "security_name": "中证500ETF南方",
-          "target_weight": 0.04839331681096965,
+          "target_weight": 0.024196658405484826,
           "target_weight_reasons": [
-            "CURRENT_DECISION_HOLD_PRESERVE"
+            "CURRENT_DECISION_TRIM_HALF_STEP"
           ]
         },
         {
@@ -1031,7 +1033,7 @@
           "current_price": 68.96,
           "current_quantity": 800.0,
           "current_weight": 0.05663848284099238,
-          "execution_episode_key": "06f1df64e9236f1cdb79",
+          "execution_episode_key": "f0ae84d0da5eea172e25",
           "expected_return": 0.21229698375870076,
           "matched_user_delta_id": "SIM_20260917_BUY_600309_100",
           "research_score": 0.1329934701040585,
@@ -1166,13 +1168,13 @@
           "action": "HOLD",
           "asset_class": "A_SHARE_STOCK",
           "available_quantity": 600.0,
-          "bear_downside": 0.15384615384615374,
-          "confidence": "MEDIUM_HIGH",
+          "bear_downside": -0.3589743589743589,
+          "confidence": "MEDIUM",
           "current_price": 43.68,
           "current_quantity": 800.0,
           "current_weight": 0.03587541952573299,
-          "expected_return": 0.6706730769230769,
-          "research_score": 0.6036057692307693,
+          "expected_return": 0.29349816849816857,
+          "research_score": 0.1505118812811121,
           "risk_group": "GROWTH",
           "security_id": "601138.SH",
           "security_name": "工业富联",
@@ -1201,7 +1203,7 @@
           ]
         }
       ],
-      "target_cash_weight": 0.28921937996651237,
+      "target_cash_weight": 0.31341603837199716,
       "total_assets": 974037.39
     }
   },
