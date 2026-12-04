@@ -15,17 +15,17 @@
     "simulation_mutations": 0,
     "trade_authority": "NONE"
   },
-  "generated_at_utc": "2026-12-04T01:48:48+00:00",
+  "generated_at_utc": "2026-12-04T11:42:55+00:00",
   "input_identity": {
     "event_evidence_id": null,
     "financial_statement_watermark": "2026-11-10",
     "market_date": "2026-12-03",
-    "recommendation_generated_at_utc": "2026-12-04T01:39:25+00:00",
-    "recommendation_state_id": "RECOMMENDATION_CURRENT_MARK_REBASED_84fc75c33a82208c",
+    "recommendation_generated_at_utc": "2026-12-04T11:34:45+00:00",
+    "recommendation_state_id": "RECOMMENDATION_CURRENT_MARK_REBASED_df7c3fb95942d8b9",
     "surface_as_of_date": "2026-12-03",
-    "surface_id": "S3_PORTFOLIO_PRODUCT_SURFACE_6518db220fdc08cd"
+    "surface_id": "S3_PORTFOLIO_PRODUCT_SURFACE_8b2def45615059d4"
   },
-  "lifecycle_id": "DECISION_LIFECYCLE_CURRENT_d5dfb8d74724d1f7",
+  "lifecycle_id": "DECISION_LIFECYCLE_CURRENT_c88dec473be403d7",
   "orders": 0,
   "schema_version": "1.0.0",
   "status": "PASS_DECISION_LIFECYCLE",
@@ -1129,9 +1129,7 @@
       "monitoring_flags": [
         "DRAWDOWN_GE_15PCT"
       ],
-      "new_trigger_keys": [
-        "HOLDING_RESEARCH_AGE_AND_LOSS_REUNDERWRITE"
-      ],
+      "new_trigger_keys": [],
       "orders": 0,
       "position_state": "HELD",
       "price_as_of": "2026-12-03",
@@ -1281,14 +1279,14 @@
     },
     {
       "accounts": [],
-      "base_value": 6.08,
+      "base_value": 4.55,
       "cleared_trigger_keys": [],
-      "current_action": "WATCH",
-      "entry_price": 5.33,
-      "expected_return": 0.10759493670886067,
+      "current_action": "AVOID",
+      "entry_price": 4.277272727272727,
+      "expected_return": -0.14918625678119346,
       "latest_price": 5.53,
-      "lifecycle_state": "FLAT_WATCH",
-      "mark_expected_return": 0.10759493670886067,
+      "lifecycle_state": "FLAT_AVOID",
+      "mark_expected_return": -0.14918625678119346,
       "mechanical_trigger_keys": [],
       "monitoring_flags": [],
       "new_trigger_keys": [],
@@ -1296,28 +1294,25 @@
       "position_state": "FLAT",
       "price_as_of": "2026-12-03",
       "price_source": "A_SHARE_FULL_MARKET",
-      "probability_weighted_value": 6.125,
+      "probability_weighted_value": 4.705,
       "ready_for_user_decision": false,
       "security_id": "301175.SZ",
       "security_name": "中科环保",
       "semantic_watch": {
         "automatic_keyword_inference_authorized": false,
         "catalysts": [
-          "New waste-to-energy projects and acquired capacity ramp on schedule with stable utilization.",
-          "Grid-power output and industrial heat sales continue to grow faster than waste tonnage through efficiency gains.",
-          "Convertible-funded projects earn returns above the incremental funding cost while leverage stabilizes.",
-          "Operating cash conversion remains above normalized earnings and the 60%+ payout framework is maintained."
+          "Proven project cash returns",
+          "CFO covers capex and leverage stabilizes",
+          "Privatisation closing and cash returns verified"
         ],
         "kill_thesis": [
-          "Project commissioning or utilization materially misses plan, reducing the expected 2027 earnings step-up.",
-          "Waste-treatment fees, power tariffs or subsidy collection deteriorate materially.",
-          "Receivables, debt and capex rise faster than operating cash generation for a sustained period.",
-          "Convertible financing creates dilution without a corresponding ROIC uplift.",
-          "Core waste-treatment margin or cash conversion deteriorates enough to negate the defensive-quality thesis."
+          "Sustained capex above CFO",
+          "Project delays or poor collections",
+          "Dilution without corresponding returns"
         ],
         "semantic_reunderwrite_required_before_state_change": true
       },
-      "top_blocker": "RESEARCH_REFRESH_PENDING",
+      "top_blocker": "AVOID_NEGATIVE_EXPECTED_RETURN",
       "trade_authority": "NONE"
     },
     {
@@ -2597,7 +2592,7 @@
     "portfolio_review_required_count": 2,
     "reunderwrite_required_count": 5,
     "review_queue_count": 13,
-    "semantic_watch_clause_count": 436,
+    "semantic_watch_clause_count": 433,
     "subject_count": 63,
     "user_action_review_count": 6,
     "valuation_reunderwrite_count": 1
