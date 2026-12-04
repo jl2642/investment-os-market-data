@@ -13,7 +13,7 @@
     "real_position_state_bound": true,
     "simulation_position_state_bound": true
   },
-  "generated_at_utc": "2026-12-04T11:34:45+00:00",
+  "generated_at_utc": "2026-12-04T12:51:06+00:00",
   "price_freshness_policy": {
     "active_semantic_refresh_fails_closed": true,
     "latest_mark_date": "2026-12-03",
@@ -84,7 +84,7 @@
         "underwriting_price_as_of": "2026-12-03"
       },
       "missing_requirements": [],
-      "peer_expected_return_median": -0.015120555782590861,
+      "peer_expected_return_median": -0.017353045956537194,
       "position_accounts": [],
       "rank_among_current_d2": 47,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
@@ -96,14 +96,14 @@
       "ai_existing_position": false,
       "capital_hurdle": 0.1,
       "cash_hurdle": 0.04,
-      "comparison_status": "RESEARCH_REFRESH_PENDING",
+      "comparison_status": "PRICE_BLOCKED",
       "comparison_vector": {
-        "bear_downside": 0.15384615384615374,
+        "bear_downside": -0.3589743589743589,
         "capital_hurdle": 0.1,
         "cash_hurdle": 0.04,
-        "confidence": "MEDIUM_HIGH",
+        "confidence": "MEDIUM",
         "existing_position": true,
-        "expected_return": 0.6706730769230769
+        "expected_return": 0.29349816849816857
       },
       "d2_status": "D2_RESEARCH_COMPLETE",
       "existing_position": true,
@@ -111,58 +111,76 @@
         73.0025
       ],
       "metrics": {
-        "base_value": 72.45,
-        "bear_downside": 0.15384615384615374,
-        "bear_value": 50.4,
-        "bull_value": 96.6,
+        "base_value": 56.0,
+        "bear_downside": -0.3589743589743589,
+        "bear_value": 28.0,
+        "bull_value": 86.0,
         "catalysts": [
-          "Cloud-service-provider AI server revenue and GPU/ASIC rack shipments remain on a high-growth trajectory through H2.",
-          "Higher-value AI server and high-speed networking mix sustains profit growth above revenue growth.",
-          "Operating cash conversion and free cash flow improve relative to net profit without disproportionate working-capital absorption."
+          "Audited annual operating cash flow and post-capex cash improve",
+          "AI deliveries and margins sustain revenue and earnings",
+          "ITC outcome does not impair market access or new product economics"
         ],
-        "confidence": "MEDIUM_HIGH",
+        "confidence": "MEDIUM",
         "current_market_price": 43.68,
         "current_market_price_as_of": "2026-12-03",
         "current_price": 43.68,
-        "entry_price": 63.4565217391,
-        "expected_return": 0.6706730769230769,
-        "formal_buy_entry_price": 66.34090909090908,
+        "entry_price": 43.07692307692307,
+        "expected_return": 0.29349816849816857,
+        "formal_buy_entry_price": 43.07692307692307,
         "formal_buy_hurdle": 0.1,
         "kill_thesis": [
-          "AI server or rack shipment growth decelerates sharply because customer capex weakens, technology transitions disrupt delivery, or market share is lost.",
-          "Gross or net margin reverses despite continued revenue growth, showing the mix upgrade is not durable.",
-          "Working capital and capex persistently absorb cash such that free-cash-flow growth materially lags earnings.",
-          "Customer concentration, export controls or geopolitical supply-chain disruption materially impair delivery or economics."
+          "Sustained low cash conversion with receivable/inventory accumulation and leverage",
+          "Material AI capex slowdown, customer losses or margin compression",
+          "Adverse ITC determination or export restrictions materially reduce addressable sales"
         ],
         "normalized_earnings_basis": {
-          "eps": 3.15,
-          "metric": "2026E_NORMALIZED_EPS",
-          "rationale": "Retained from the 2026-09-11 fresh D2 after checking current post-H1 disclosure state."
+          "eps": [
+            2,
+            3.5,
+            4.3
+          ],
+          "metric": "2027E revenue margin normalized attributable EPS",
+          "net_margin": [
+            0.036,
+            0.0533,
+            0.0568
+          ],
+          "pe": [
+            14,
+            16,
+            20
+          ],
+          "rationale": "9M2026 revenue 9414.14, reported parent profit 403.75, adjusted 394.49, CFO 32.16 and capex 140.88 (RMB 100m); current cash conversion 8%. 2025 annual CFO/NP about 15%; seasonality does not eliminate low conversion. Company 2027 plan revenue >=13000 and total net profit >=700, not a guarantee or strictly parent profit; base 693 on about 198.44 hundred million shares, rounded EPS. Bear allows cycle/ITC/working capital pressure; bull 852 broadly consistent with external estimates. 14/16/20 judgmental discount vs prior premium, not measured peer median. Excludes dividends; 0.67 proposal not a price floor.",
+          "revenue_rmb_100m": [
+            11000,
+            13000,
+            15000
+          ]
         },
-        "original_bear_downside": -0.17377049180327875,
-        "original_expected_return": 0.19631147540983607,
+        "original_bear_downside": -0.3589743589743589,
+        "original_expected_return": 0.29349816849816857,
         "portfolio_role": null,
         "preferred_entry_hurdle": 0.15,
-        "preferred_entry_price": 63.4565217391,
-        "price_as_of": "2026-09-24",
+        "preferred_entry_price": 43.07692307692307,
+        "price_as_of": "2026-12-03",
         "price_basis": "PORTFOLIO_MARKS_CURRENT",
-        "probability_weighted_value": 72.975,
+        "probability_weighted_value": 56.5,
         "scenario_probabilities": {
           "BASE": 0.5,
           "BEAR": 0.25,
           "BULL": 0.25
         },
-        "underwriting_action": "ADD",
-        "underwriting_price": 61.0,
-        "underwriting_price_as_of": "2026-09-24"
+        "underwriting_action": "HOLD",
+        "underwriting_price": 43.68,
+        "underwriting_price_as_of": "2026-12-03"
       },
       "missing_requirements": [],
-      "peer_expected_return_median": -0.015120555782590861,
+      "peer_expected_return_median": -0.017353045956537194,
       "position_accounts": [
         "SIMULATION"
       ],
-      "rank_among_current_d2": 2,
-      "research_freshness": "RESEARCH_REFRESH_PENDING",
+      "rank_among_current_d2": 4,
+      "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
       "security_id": "601138.SH",
       "security_name": "工业富联",
       "trade_authority": "NONE"
@@ -171,14 +189,14 @@
       "ai_existing_position": false,
       "capital_hurdle": 0.1,
       "cash_hurdle": 0.04,
-      "comparison_status": "HOLDING_REUNDERWRITE_REQUIRED",
+      "comparison_status": "AVOID_NEGATIVE_EXPECTED_RETURN",
       "comparison_vector": {
-        "bear_downside": -0.02093688808555505,
+        "bear_downside": -0.2946205913786961,
         "capital_hurdle": 0.1,
         "cash_hurdle": 0.04,
         "confidence": "MEDIUM",
         "existing_position": true,
-        "expected_return": 0.2712757945473714
+        "expected_return": -0.017353045956537194
       },
       "d2_status": "D2_RESEARCH_COMPLETE",
       "existing_position": true,
@@ -187,55 +205,68 @@
         8.276
       ],
       "metrics": {
-        "base_value": 8.7,
-        "bear_downside": -0.02093688808555505,
-        "bear_value": 6.5,
-        "bull_value": 9.6,
+        "base_value": 6.354187609547561,
+        "bear_downside": -0.2946205913786961,
+        "bear_value": 4.683013893836836,
+        "bull_value": 8.703783398646241,
         "catalysts": [
-          "中盘盈利周期改善",
-          "小中盘风险溢价修复"
+          "Broad-based earnings improvement beyond 3.33%",
+          "Index valuation and risk premium become materially more attractive",
+          "Portfolio-level diversification and factor exposure verified"
         ],
         "confidence": "MEDIUM",
         "current_market_price": 6.639,
         "current_market_price_as_of": "2026-12-03",
         "current_price": 6.639,
-        "entry_price": 7.4,
-        "expected_return": 0.2712757945473714,
-        "formal_buy_entry_price": 7.672727272727272,
+        "entry_price": 5.9307210253586815,
+        "expected_return": -0.017353045956537194,
+        "formal_buy_entry_price": 5.930721025358681,
         "formal_buy_hurdle": 0.1,
         "kill_thesis": [
-          "组合层明确削减中盘Beta",
-          "产品跟踪质量恶化"
+          "Persistent index earnings contraction or material tracking/replication deterioration",
+          "Material portfolio overlap with technology exposures; allocation review",
+          "Valuation expansion without earnings support"
         ],
         "normalized_earnings_basis": {
-          "basis": "CSI 500 total-return scenario with cross-account overlap awareness.",
-          "year": "2026E_OR_CURRENT_CYCLE"
+          "earnings_growth": [
+            -0.1,
+            0.0333,
+            0.15
+          ],
+          "metric": "Index earnings growth multiplied by terminal PE",
+          "rationale": "12/3 third-party PE28.07; Q3 Wind/知行 earnings growth 3.33%, used as base not forecast certainty. September official factsheet screenshot PE25.09, inconsistent page cache dates; base 26 near verified historical anchor, not a claimed official current value. Price scenarios 6.639*(1+growth)*terminal_PE/28.07; price return excludes dividends, tracking/fees, and turnover. 1.52% third-party yield suggests little cushion; 0.20% fee estimate inherited. Official fund Q3 NAV 7.4683, NAV return -17.19% vs index -17.67%; fund product is functioning, relative return difference not tracking error. No large discount inferred from inherited Dec3 NAV 6.6317.",
+          "starting_pe": 28.07,
+          "terminal_pe": [
+            22,
+            26,
+            32
+          ]
         },
-        "original_bear_downside": -0.17523156959776676,
-        "original_expected_return": 0.07093008501459197,
+        "original_bear_downside": -0.2946205913786961,
+        "original_expected_return": -0.017353045956537194,
         "portfolio_role": null,
         "preferred_entry_hurdle": 0.15,
-        "preferred_entry_price": 7.4,
-        "price_as_of": "2026-09-01",
+        "preferred_entry_price": 5.9307210253586815,
+        "price_as_of": "2026-12-03",
         "price_basis": "PORTFOLIO_MARKS_CURRENT",
-        "probability_weighted_value": 8.44,
+        "probability_weighted_value": 6.52379312789455,
         "scenario_probabilities": {
-          "BASE": 0.6,
-          "BEAR": 0.2,
-          "BULL": 0.2
+          "BASE": 0.5,
+          "BEAR": 0.25,
+          "BULL": 0.25
         },
         "underwriting_action": "HOLD",
-        "underwriting_price": 7.881,
-        "underwriting_price_as_of": "2026-09-01"
+        "underwriting_price": 6.639,
+        "underwriting_price_as_of": "2026-12-03"
       },
       "missing_requirements": [],
-      "peer_expected_return_median": -0.015120555782590861,
+      "peer_expected_return_median": -0.017353045956537194,
       "position_accounts": [
         "REAL",
         "SIMULATION"
       ],
-      "rank_among_current_d2": 6,
-      "research_freshness": "HOLDING_REUNDERWRITE_REQUIRED",
+      "rank_among_current_d2": 32,
+      "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
       "security_id": "510500.SH",
       "security_name": "中证500ETF南方",
       "trade_authority": "NONE"
@@ -306,7 +337,7 @@
         "underwriting_price_as_of": "2026-10-28"
       },
       "missing_requirements": [],
-      "peer_expected_return_median": -0.015120555782590861,
+      "peer_expected_return_median": -0.017353045956537194,
       "position_accounts": [],
       "rank_among_current_d2": 42,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
@@ -377,11 +408,11 @@
         "underwriting_price_as_of": "2026-09-01"
       },
       "missing_requirements": [],
-      "peer_expected_return_median": -0.015120555782590861,
+      "peer_expected_return_median": -0.017353045956537194,
       "position_accounts": [
         "SIMULATION"
       ],
-      "rank_among_current_d2": 19,
+      "rank_among_current_d2": 18,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
       "security_id": "000333.SZ",
       "security_name": "美的集团",
@@ -455,7 +486,7 @@
         "underwriting_price_as_of": "2026-10-29"
       },
       "missing_requirements": [],
-      "peer_expected_return_median": -0.015120555782590861,
+      "peer_expected_return_median": -0.017353045956537194,
       "position_accounts": [],
       "rank_among_current_d2": 61,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
@@ -536,9 +567,9 @@
         "underwriting_price_as_of": "2026-11-11 10:23:03 Asia/Shanghai"
       },
       "missing_requirements": [],
-      "peer_expected_return_median": -0.015120555782590861,
+      "peer_expected_return_median": -0.017353045956537194,
       "position_accounts": [],
-      "rank_among_current_d2": 31,
+      "rank_among_current_d2": 30,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
       "security_id": "000589.SZ",
       "security_name": "贵州轮胎",
@@ -607,7 +638,7 @@
         "underwriting_price_as_of": "2026-09-28"
       },
       "missing_requirements": [],
-      "peer_expected_return_median": -0.015120555782590861,
+      "peer_expected_return_median": -0.017353045956537194,
       "position_accounts": [],
       "rank_among_current_d2": 55,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
@@ -680,9 +711,9 @@
         "underwriting_price_as_of": "2026-09-16"
       },
       "missing_requirements": [],
-      "peer_expected_return_median": -0.015120555782590861,
+      "peer_expected_return_median": -0.017353045956537194,
       "position_accounts": [],
-      "rank_among_current_d2": 29,
+      "rank_among_current_d2": 28,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
       "security_id": "000900.SZ",
       "security_name": "现代投资",
@@ -753,7 +784,7 @@
         "underwriting_price_as_of": "2026-09-24"
       },
       "missing_requirements": [],
-      "peer_expected_return_median": -0.015120555782590861,
+      "peer_expected_return_median": -0.017353045956537194,
       "position_accounts": [],
       "rank_among_current_d2": 60,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
@@ -827,9 +858,9 @@
         "underwriting_price_as_of": "2026-09-24"
       },
       "missing_requirements": [],
-      "peer_expected_return_median": -0.015120555782590861,
+      "peer_expected_return_median": -0.017353045956537194,
       "position_accounts": [],
-      "rank_among_current_d2": 9,
+      "rank_among_current_d2": 8,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
       "security_id": "001227.SZ",
       "security_name": "兰州银行",
@@ -904,7 +935,7 @@
         "underwriting_price_as_of": "2026-11-11 11:30 Asia/Shanghai"
       },
       "missing_requirements": [],
-      "peer_expected_return_median": -0.015120555782590861,
+      "peer_expected_return_median": -0.017353045956537194,
       "position_accounts": [],
       "rank_among_current_d2": 43,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
@@ -985,7 +1016,7 @@
         "underwriting_price_as_of": "2026-11-02"
       },
       "missing_requirements": [],
-      "peer_expected_return_median": -0.015120555782590861,
+      "peer_expected_return_median": -0.017353045956537194,
       "position_accounts": [],
       "rank_among_current_d2": 33,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
@@ -1065,11 +1096,11 @@
         "underwriting_price_as_of": "2026-09-03"
       },
       "missing_requirements": [],
-      "peer_expected_return_median": -0.015120555782590861,
+      "peer_expected_return_median": -0.017353045956537194,
       "position_accounts": [
         "REAL"
       ],
-      "rank_among_current_d2": 10,
+      "rank_among_current_d2": 9,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
       "security_id": "002807.SZ",
       "security_name": "江阴银行",
@@ -1142,7 +1173,7 @@
         "underwriting_price_as_of": "2026-09-23"
       },
       "missing_requirements": [],
-      "peer_expected_return_median": -0.015120555782590861,
+      "peer_expected_return_median": -0.017353045956537194,
       "position_accounts": [],
       "rank_among_current_d2": 46,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
@@ -1215,7 +1246,7 @@
         "underwriting_price_as_of": "2026-09-15"
       },
       "missing_requirements": [],
-      "peer_expected_return_median": -0.015120555782590861,
+      "peer_expected_return_median": -0.017353045956537194,
       "position_accounts": [],
       "rank_among_current_d2": 41,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
@@ -1289,9 +1320,9 @@
         "underwriting_price_as_of": "2026-09-15"
       },
       "missing_requirements": [],
-      "peer_expected_return_median": -0.015120555782590861,
+      "peer_expected_return_median": -0.017353045956537194,
       "position_accounts": [],
-      "rank_among_current_d2": 27,
+      "rank_among_current_d2": 26,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
       "security_id": "002936.SZ",
       "security_name": "郑州银行",
@@ -1365,7 +1396,7 @@
         "underwriting_price_as_of": "2026-10-27"
       },
       "missing_requirements": [],
-      "peer_expected_return_median": -0.015120555782590861,
+      "peer_expected_return_median": -0.017353045956537194,
       "position_accounts": [],
       "rank_among_current_d2": 49,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
@@ -1441,7 +1472,7 @@
         "underwriting_price_as_of": "2026-09-04"
       },
       "missing_requirements": [],
-      "peer_expected_return_median": -0.015120555782590861,
+      "peer_expected_return_median": -0.017353045956537194,
       "position_accounts": [],
       "rank_among_current_d2": 56,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
@@ -1510,11 +1541,11 @@
         "underwriting_price_as_of": "2026-09-01"
       },
       "missing_requirements": [],
-      "peer_expected_return_median": -0.015120555782590861,
+      "peer_expected_return_median": -0.017353045956537194,
       "position_accounts": [
         "REAL"
       ],
-      "rank_among_current_d2": 25,
+      "rank_among_current_d2": 24,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
       "security_id": "017534.OF",
       "security_name": "富国天利增长债券C",
@@ -1581,11 +1612,11 @@
         "underwriting_price_as_of": "2026-09-01"
       },
       "missing_requirements": [],
-      "peer_expected_return_median": -0.015120555782590861,
+      "peer_expected_return_median": -0.017353045956537194,
       "position_accounts": [
         "REAL"
       ],
-      "rank_among_current_d2": 7,
+      "rank_among_current_d2": 6,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
       "security_id": "159352.SZ",
       "security_name": "A500ETF南方",
@@ -1650,11 +1681,11 @@
         "underwriting_price_as_of": "2026-09-01"
       },
       "missing_requirements": [],
-      "peer_expected_return_median": -0.015120555782590861,
+      "peer_expected_return_median": -0.017353045956537194,
       "position_accounts": [
         "REAL"
       ],
-      "rank_among_current_d2": 17,
+      "rank_among_current_d2": 16,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
       "security_id": "159612.SZ",
       "security_name": "标普500ETF国泰",
@@ -1721,11 +1752,11 @@
         "underwriting_price_as_of": "2026-09-01"
       },
       "missing_requirements": [],
-      "peer_expected_return_median": -0.015120555782590861,
+      "peer_expected_return_median": -0.017353045956537194,
       "position_accounts": [
         "REAL"
       ],
-      "rank_among_current_d2": 14,
+      "rank_among_current_d2": 13,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
       "security_id": "159655.SZ",
       "security_name": "标普500ETF华夏",
@@ -1791,11 +1822,11 @@
         "underwriting_price_as_of": "2026-09-01"
       },
       "missing_requirements": [],
-      "peer_expected_return_median": -0.015120555782590861,
+      "peer_expected_return_median": -0.017353045956537194,
       "position_accounts": [
         "REAL"
       ],
-      "rank_among_current_d2": 22,
+      "rank_among_current_d2": 21,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
       "security_id": "217003.OF",
       "security_name": "招商安泰债券A",
@@ -1862,11 +1893,11 @@
         "underwriting_price_as_of": "2026-09-01"
       },
       "missing_requirements": [],
-      "peer_expected_return_median": -0.015120555782590861,
+      "peer_expected_return_median": -0.017353045956537194,
       "position_accounts": [
         "SIMULATION"
       ],
-      "rank_among_current_d2": 15,
+      "rank_among_current_d2": 14,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
       "security_id": "300012.SZ",
       "security_name": "华测检测",
@@ -1936,7 +1967,7 @@
         "underwriting_price_as_of": "2026-10-27"
       },
       "missing_requirements": [],
-      "peer_expected_return_median": -0.015120555782590861,
+      "peer_expected_return_median": -0.017353045956537194,
       "position_accounts": [],
       "rank_among_current_d2": 35,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
@@ -2011,7 +2042,7 @@
         "underwriting_price_as_of": "2026-09-09"
       },
       "missing_requirements": [],
-      "peer_expected_return_median": -0.015120555782590861,
+      "peer_expected_return_median": -0.017353045956537194,
       "position_accounts": [
         "SIMULATION"
       ],
@@ -2087,9 +2118,9 @@
         "underwriting_price_as_of": "2026-09-18"
       },
       "missing_requirements": [],
-      "peer_expected_return_median": -0.015120555782590861,
+      "peer_expected_return_median": -0.017353045956537194,
       "position_accounts": [],
-      "rank_among_current_d2": 21,
+      "rank_among_current_d2": 20,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
       "security_id": "300230.SZ",
       "security_name": "永利股份",
@@ -2160,7 +2191,7 @@
         "underwriting_price_as_of": "2026-10-30"
       },
       "missing_requirements": [],
-      "peer_expected_return_median": -0.015120555782590861,
+      "peer_expected_return_median": -0.017353045956537194,
       "position_accounts": [],
       "rank_among_current_d2": 63,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
@@ -2232,7 +2263,7 @@
         "underwriting_price_as_of": "2026-09-15"
       },
       "missing_requirements": [],
-      "peer_expected_return_median": -0.015120555782590861,
+      "peer_expected_return_median": -0.017353045956537194,
       "position_accounts": [],
       "rank_among_current_d2": 62,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
@@ -2308,7 +2339,7 @@
         "underwriting_price_as_of": "2026-08-31"
       },
       "missing_requirements": [],
-      "peer_expected_return_median": -0.015120555782590861,
+      "peer_expected_return_median": -0.017353045956537194,
       "position_accounts": [
         "SIMULATION"
       ],
@@ -2383,7 +2414,7 @@
         "underwriting_price_as_of": "2026-09-24"
       },
       "missing_requirements": [],
-      "peer_expected_return_median": -0.015120555782590861,
+      "peer_expected_return_median": -0.017353045956537194,
       "position_accounts": [],
       "rank_among_current_d2": 52,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
@@ -2456,7 +2487,7 @@
         "underwriting_price_as_of": "2026-09-15"
       },
       "missing_requirements": [],
-      "peer_expected_return_median": -0.015120555782590861,
+      "peer_expected_return_median": -0.017353045956537194,
       "position_accounts": [],
       "rank_among_current_d2": 37,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
@@ -2532,7 +2563,7 @@
         "underwriting_price_as_of": "2026-09-18"
       },
       "missing_requirements": [],
-      "peer_expected_return_median": -0.015120555782590861,
+      "peer_expected_return_median": -0.017353045956537194,
       "position_accounts": [],
       "rank_among_current_d2": 58,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
@@ -2606,7 +2637,7 @@
         "underwriting_price_as_of": "2026-09-22"
       },
       "missing_requirements": [],
-      "peer_expected_return_median": -0.015120555782590861,
+      "peer_expected_return_median": -0.017353045956537194,
       "position_accounts": [],
       "rank_among_current_d2": 54,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
@@ -2680,7 +2711,7 @@
         "underwriting_price_as_of": "2026-11-10 close"
       },
       "missing_requirements": [],
-      "peer_expected_return_median": -0.015120555782590861,
+      "peer_expected_return_median": -0.017353045956537194,
       "position_accounts": [],
       "rank_among_current_d2": 59,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
@@ -2749,11 +2780,11 @@
         "underwriting_price_as_of": "2026-09-01"
       },
       "missing_requirements": [],
-      "peer_expected_return_median": -0.015120555782590861,
+      "peer_expected_return_median": -0.017353045956537194,
       "position_accounts": [
         "SIMULATION"
       ],
-      "rank_among_current_d2": 20,
+      "rank_among_current_d2": 19,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
       "security_id": "600036.SH",
       "security_name": "招商银行",
@@ -2820,11 +2851,11 @@
         "underwriting_price_as_of": "2026-09-01"
       },
       "missing_requirements": [],
-      "peer_expected_return_median": -0.015120555782590861,
+      "peer_expected_return_median": -0.017353045956537194,
       "position_accounts": [
         "SIMULATION"
       ],
-      "rank_among_current_d2": 16,
+      "rank_among_current_d2": 15,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
       "security_id": "600276.SH",
       "security_name": "恒瑞医药",
@@ -2897,11 +2928,11 @@
         "underwriting_price_as_of": "2026-09-16"
       },
       "missing_requirements": [],
-      "peer_expected_return_median": -0.015120555782590861,
+      "peer_expected_return_median": -0.017353045956537194,
       "position_accounts": [
         "SIMULATION"
       ],
-      "rank_among_current_d2": 8,
+      "rank_among_current_d2": 7,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
       "security_id": "600309.SH",
       "security_name": "万华化学",
@@ -2968,11 +2999,11 @@
         "underwriting_price_as_of": "2026-09-01"
       },
       "missing_requirements": [],
-      "peer_expected_return_median": -0.015120555782590861,
+      "peer_expected_return_median": -0.017353045956537194,
       "position_accounts": [
         "SIMULATION"
       ],
-      "rank_among_current_d2": 32,
+      "rank_among_current_d2": 31,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
       "security_id": "600406.SH",
       "security_name": "国电南瑞",
@@ -3046,9 +3077,9 @@
         "underwriting_price_as_of": "2026-09-01"
       },
       "missing_requirements": [],
-      "peer_expected_return_median": -0.015120555782590861,
+      "peer_expected_return_median": -0.017353045956537194,
       "position_accounts": [],
-      "rank_among_current_d2": 24,
+      "rank_among_current_d2": 23,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
       "security_id": "600428.SH",
       "security_name": "中远海特",
@@ -3125,11 +3156,11 @@
         "underwriting_price_as_of": "2026-09-18"
       },
       "missing_requirements": [],
-      "peer_expected_return_median": -0.015120555782590861,
+      "peer_expected_return_median": -0.017353045956537194,
       "position_accounts": [
         "SIMULATION"
       ],
-      "rank_among_current_d2": 11,
+      "rank_among_current_d2": 10,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
       "security_id": "600660.SH",
       "security_name": "福耀玻璃",
@@ -3196,11 +3227,11 @@
         "underwriting_price_as_of": "2026-09-01"
       },
       "missing_requirements": [],
-      "peer_expected_return_median": -0.015120555782590861,
+      "peer_expected_return_median": -0.017353045956537194,
       "position_accounts": [
         "SIMULATION"
       ],
-      "rank_among_current_d2": 18,
+      "rank_among_current_d2": 17,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
       "security_id": "600690.SH",
       "security_name": "海尔智家",
@@ -3271,7 +3302,7 @@
         "underwriting_price_as_of": "2026-09-09"
       },
       "missing_requirements": [],
-      "peer_expected_return_median": -0.015120555782590861,
+      "peer_expected_return_median": -0.017353045956537194,
       "position_accounts": [],
       "rank_among_current_d2": 36,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
@@ -3350,11 +3381,11 @@
         "underwriting_price_as_of": "2026-09-02"
       },
       "missing_requirements": [],
-      "peer_expected_return_median": -0.015120555782590861,
+      "peer_expected_return_median": -0.017353045956537194,
       "position_accounts": [
         "SIMULATION"
       ],
-      "rank_among_current_d2": 30,
+      "rank_among_current_d2": 29,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
       "security_id": "600900.SH",
       "security_name": "长江电力",
@@ -3424,7 +3455,7 @@
         "underwriting_price_as_of": "2026-09-28"
       },
       "missing_requirements": [],
-      "peer_expected_return_median": -0.015120555782590861,
+      "peer_expected_return_median": -0.017353045956537194,
       "position_accounts": [],
       "rank_among_current_d2": 34,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
@@ -3494,11 +3525,11 @@
         "underwriting_price_as_of": "2026-09-01"
       },
       "missing_requirements": [],
-      "peer_expected_return_median": -0.015120555782590861,
+      "peer_expected_return_median": -0.017353045956537194,
       "position_accounts": [
         "SIMULATION"
       ],
-      "rank_among_current_d2": 12,
+      "rank_among_current_d2": 11,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
       "security_id": "600938.SH",
       "security_name": "中国海油",
@@ -3572,7 +3603,7 @@
         "underwriting_price_as_of": "2026-09-22"
       },
       "missing_requirements": [],
-      "peer_expected_return_median": -0.015120555782590861,
+      "peer_expected_return_median": -0.017353045956537194,
       "position_accounts": [
         "SIMULATION"
       ],
@@ -3652,7 +3683,7 @@
         "underwriting_price_as_of": "2026-11-02"
       },
       "missing_requirements": [],
-      "peer_expected_return_median": -0.015120555782590861,
+      "peer_expected_return_median": -0.017353045956537194,
       "position_accounts": [],
       "rank_among_current_d2": 44,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
@@ -3735,9 +3766,9 @@
         "underwriting_price_as_of": "2026-10-28"
       },
       "missing_requirements": [],
-      "peer_expected_return_median": -0.015120555782590861,
+      "peer_expected_return_median": -0.017353045956537194,
       "position_accounts": [],
-      "rank_among_current_d2": 28,
+      "rank_among_current_d2": 27,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
       "security_id": "601328.SH",
       "security_name": "交通银行",
@@ -3815,7 +3846,7 @@
         "underwriting_price_as_of": "2026-10-29"
       },
       "missing_requirements": [],
-      "peer_expected_return_median": -0.015120555782590861,
+      "peer_expected_return_median": -0.017353045956537194,
       "position_accounts": [],
       "rank_among_current_d2": 45,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
@@ -3890,9 +3921,9 @@
         "underwriting_price_as_of": "2026-09-21"
       },
       "missing_requirements": [],
-      "peer_expected_return_median": -0.015120555782590861,
+      "peer_expected_return_median": -0.017353045956537194,
       "position_accounts": [],
-      "rank_among_current_d2": 23,
+      "rank_among_current_d2": 22,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
       "security_id": "601886.SH",
       "security_name": "江河集团",
@@ -3965,11 +3996,11 @@
         "underwriting_price_as_of": "2026-09-10"
       },
       "missing_requirements": [],
-      "peer_expected_return_median": -0.015120555782590861,
+      "peer_expected_return_median": -0.017353045956537194,
       "position_accounts": [
         "SIMULATION"
       ],
-      "rank_among_current_d2": 3,
+      "rank_among_current_d2": 2,
       "research_freshness": "HOLDING_REUNDERWRITE_REQUIRED",
       "security_id": "601899.SH",
       "security_name": "紫金矿业",
@@ -4041,9 +4072,9 @@
         "underwriting_price_as_of": "2026-10-27"
       },
       "missing_requirements": [],
-      "peer_expected_return_median": -0.015120555782590861,
+      "peer_expected_return_median": -0.017353045956537194,
       "position_accounts": [],
-      "rank_among_current_d2": 26,
+      "rank_among_current_d2": 25,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
       "security_id": "601939.SH",
       "security_name": "建设银行",
@@ -4125,7 +4156,7 @@
         "underwriting_price_as_of": "2026-10-29"
       },
       "missing_requirements": [],
-      "peer_expected_return_median": -0.015120555782590861,
+      "peer_expected_return_median": -0.017353045956537194,
       "position_accounts": [],
       "rank_among_current_d2": 40,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
@@ -4198,7 +4229,7 @@
         "underwriting_price_as_of": "2026-09-18"
       },
       "missing_requirements": [],
-      "peer_expected_return_median": -0.015120555782590861,
+      "peer_expected_return_median": -0.017353045956537194,
       "position_accounts": [],
       "rank_among_current_d2": 51,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
@@ -4271,7 +4302,7 @@
         "underwriting_price_as_of": "2026-09-28"
       },
       "missing_requirements": [],
-      "peer_expected_return_median": -0.015120555782590861,
+      "peer_expected_return_median": -0.017353045956537194,
       "position_accounts": [],
       "rank_among_current_d2": 53,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
@@ -4346,7 +4377,7 @@
         "underwriting_price_as_of": "2026-10-30"
       },
       "missing_requirements": [],
-      "peer_expected_return_median": -0.015120555782590861,
+      "peer_expected_return_median": -0.017353045956537194,
       "position_accounts": [],
       "rank_among_current_d2": 57,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
@@ -4419,7 +4450,7 @@
         "underwriting_price_as_of": "2026-11-18"
       },
       "missing_requirements": [],
-      "peer_expected_return_median": -0.015120555782590861,
+      "peer_expected_return_median": -0.017353045956537194,
       "position_accounts": [],
       "rank_among_current_d2": 38,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
@@ -4490,11 +4521,11 @@
         "underwriting_price_as_of": "2026-09-01"
       },
       "missing_requirements": [],
-      "peer_expected_return_median": -0.015120555782590861,
+      "peer_expected_return_median": -0.017353045956537194,
       "position_accounts": [
         "REAL"
       ],
-      "rank_among_current_d2": 4,
+      "rank_among_current_d2": 3,
       "research_freshness": "HOLDING_REUNDERWRITE_REQUIRED",
       "security_id": "605090.SH",
       "security_name": "九丰能源",
@@ -4568,7 +4599,7 @@
         "underwriting_price_as_of": "2026-10-30"
       },
       "missing_requirements": [],
-      "peer_expected_return_median": -0.015120555782590861,
+      "peer_expected_return_median": -0.017353045956537194,
       "position_accounts": [],
       "rank_among_current_d2": 48,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
@@ -4644,7 +4675,7 @@
         "underwriting_price_as_of": "2026-10-28"
       },
       "missing_requirements": [],
-      "peer_expected_return_median": -0.015120555782590861,
+      "peer_expected_return_median": -0.017353045956537194,
       "position_accounts": [],
       "rank_among_current_d2": 50,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
@@ -4725,9 +4756,9 @@
         "underwriting_price_as_of": "2026-11-02"
       },
       "missing_requirements": [],
-      "peer_expected_return_median": -0.015120555782590861,
+      "peer_expected_return_median": -0.017353045956537194,
       "position_accounts": [],
-      "rank_among_current_d2": 13,
+      "rank_among_current_d2": 12,
       "research_freshness": "CURRENT_OR_PERSISTED_NO_ACTIVE_REFRESH",
       "security_id": "920663.BJ",
       "security_name": "明阳科技",
@@ -4735,7 +4766,7 @@
     }
   ],
   "schema_version": "2.0.0",
-  "source_d2_state_id": "RESEARCH_QUEUE_D2_CURRENT_27c4b9c13e433256_SEMANTIC_60be9c1bf058",
-  "state_id": "CAPITAL_COMPARISON_CURRENT_MARK_REBASED_63b5778446c3cb0d",
+  "source_d2_state_id": "RESEARCH_QUEUE_D2_CURRENT_7014135c82a69cb6_SEMANTIC_0e3bcba01340",
+  "state_id": "CAPITAL_COMPARISON_CURRENT_MARK_REBASED_09e44c9011f41d76",
   "status": "PASS_LIVE_CAPITAL_COMPARISON"
 }
