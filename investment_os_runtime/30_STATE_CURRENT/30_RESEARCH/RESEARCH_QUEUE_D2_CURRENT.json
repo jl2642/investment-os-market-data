@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-04T12:33:00+00:00",
+  "as_of": "2026-12-04T18:55:01+00:00",
   "consumer_policy": {
     "ai_book_near_gate_refresh": "AUTO_ROUTED_TO_CHATGPT_NATIVE_SEMANTIC_D2_WITHOUT_MANUAL_D1_D2_DISPATCH",
     "bounded_batch_size": 3,
@@ -20,115 +20,53 @@
   },
   "queue": [
     {
-      "ai_book_auto_reunderwrite": true,
-      "ai_book_reunderwrite_reason": "HIGH_CASH_FRESH_D2_REQUIRED_ON_PRICE_CROSS",
-      "archetype": "PRICE_CROSS_REUNDERWRITE",
+      "ai_book_auto_reunderwrite": false,
+      "ai_book_reunderwrite_reason": null,
+      "archetype": "DEFENSIVE_STABILITY",
       "attempt_count": 1,
       "backlog_reason": "UNFINISHED_EVIDENCE_READY_SEMANTIC_D2",
       "baseline_source_count": 0,
       "candidate_membership_mutation_authorized": false,
-      "carried_forward_from_d1_state_id": "RESEARCH_QUEUE_D1_CURRENT_6994153e7d259016",
-      "d1_disposition": "ADVANCE_TO_D2_AI_BOOK_AUTO_REUNDERWRITE",
-      "d1_rank": 10,
+      "carried_forward_from_d1_state_id": "RESEARCH_QUEUE_D1_CURRENT_90a895b2d8ac5cd1",
+      "d1_disposition": "ADVANCE_TO_D2_FAST_TRIAGE",
+      "d1_rank": 6,
       "d2_questions": [
-        "Validate the original thesis against fresh issuer disclosures after the formal price gate was crossed.",
-        "Recalculate normalized earnings, scenarios and risk-adjusted margin of safety before BUY promotion.",
+        "Test balance-sheet resilience, cash conversion and sustainable shareholder return.",
+        "Compare the opportunity with lower-risk defensive and cash alternatives.",
         "Normalize earnings and cash flow using the latest primary financial disclosures.",
         "Build an explicit valuation range and identify what expectations are embedded in the current price.",
         "Define the first-rejection test and the evidence that would invalidate the thesis."
       ],
       "decision_mutation_authorized": false,
-      "first_rejection": "Reject renewed BUY promotion unless new primary evidence supports normalized earnings, at least 10% expected return and the formal downside gate.",
-      "input_watermark": "439d04a6556b218b3ed50495d496f7751276556437c32148d03fb365a81bd8ed",
-      "last_attempt_at": "2026-11-24T21:52:21+00:00",
+      "first_rejection": "Reject D2 promotion if balance-sheet, cash-conversion or normalized-return evidence does not support the defensive label.",
+      "input_watermark": "b467b936d0ffedcf53e72293fe11b9f9ae040745986bf021622afa6a52f8258b",
+      "last_attempt_at": "2026-12-04T15:15:05+00:00",
       "order_generation_authorized": false,
       "primary_source_count": 20,
       "real_account_mutation_authorized": false,
-      "security_id": "301175.SZ",
-      "security_name": "中科环保",
-      "semantic_input_watermark": "2e44ceeeedf5c23f217628f64d870969971166e65ec77525f0a14d97b5607d59",
-      "semantic_research_owner": "CHATGPT_NATIVE_AUTONOMOUS_AI_BOOK_D2",
-      "semantic_research_required": false,
+      "security_id": "000598.SZ",
+      "security_name": "兴蓉环境",
+      "semantic_input_watermark": "c17005aee3ff744b676c5bcbfcedb8547134d79c4b0b13c85ac9aa8aa3a8110b",
+      "semantic_research_owner": "CHATGPT_NATIVE_D2_RESEARCH_AND_UNDERWRITING_CONSUMER",
+      "semantic_research_required": true,
       "semantic_reuse_source": null,
       "simulation_mutation_authorized": false,
       "source_inventory_evidence_files": [
-        "investment_os_runtime/40_EVIDENCE_AND_LINEAGE/RESEARCH_QUEUE_D2/RESEARCH_QUEUE_D2_EVIDENCE_20261124T215221Z.json"
+        "investment_os_runtime/40_EVIDENCE_AND_LINEAGE/RESEARCH_QUEUE_D2/RESEARCH_QUEUE_D2_EVIDENCE_20261204T151505Z.json"
       ],
       "source_inventory_status": "DURABLE_DISCOVERY_RECORDS_PRESENT",
-      "status": "D2_RESEARCH_COMPLETE",
-      "trade_authority": "NONE",
-      "research_disposition": "AVOID_RESEARCH_COMPLETE_NEW_CAPITAL_NEGATIVE_RISK_ADJUSTED_RETURN_AND_CAPEX_FINANCING_PRESSURE",
-      "semantic_artifact": "investment_os_runtime/40_EVIDENCE_AND_LINEAGE/RESEARCH_QUEUE_D2/D2_RESEARCH_301175_20261204_R3.json",
-      "first_rejection_test": "FAIL_NEW_CAPITAL_AT_5.53__PW_4.705__PRICE_RETURN_MINUS14.92PCT__BEAR_MINUS45.75PCT",
-      "next_gate": "AVOID_NEW_CAPITAL; below 4.2773 requires fresh evidence and risk gates, not automatic BUY",
-      "evidence_gap": {
-        "material": false,
-        "missing": null,
-        "manual_user_input_required": false,
-        "monitoring": "Negative new-capital decision only. 12/2 cash-management full body unavailable; latest governance documents not exhaustively reviewed. Project IRR, maintenance capex, historical peer multiples and actual privatisation returns remain open."
-      },
-      "underwriting": {
-        "current_price": 5.53,
-        "price_as_of": "2026-12-03",
-        "entry_price": 4.277272727272727,
-        "formal_buy_entry_price_10pct": 4.277272727272727,
-        "confidence": "MEDIUM",
-        "normalized_earnings_basis": {
-          "metric": "2027E normalized EPS",
-          "rationale": "2026 9M adjusted profit 369.65m; FY2026 consensus 467m, FY2027 consensus 565m. Bear/base fully converted shares 1.649bn imply 495/577m profit; bull existing 1.472bn shares imply 618m if conversion does not occur or is offset. EPS 0.30/0.35/0.42, PE 10/13/16; peer anchors roughly 9.5-10.6 on mixed forecast dates. Probabilities subjective; no dividends included."
-        },
-        "scenarios": [
-          {
-            "name": "BEAR",
-            "eps": 0.3,
-            "valuation_multiple_pe": 10,
-            "value_per_share": 3,
-            "probability": 0.25
-          },
-          {
-            "name": "BASE",
-            "eps": 0.35,
-            "valuation_multiple_pe": 13,
-            "value_per_share": 4.55,
-            "probability": 0.5
-          },
-          {
-            "name": "BULL",
-            "eps": 0.42,
-            "valuation_multiple_pe": 16,
-            "value_per_share": 6.72,
-            "probability": 0.25
-          }
-        ],
-        "probability_weighted_value": 4.705,
-        "expected_return": -0.14918625678119346,
-        "bear_downside": -0.45750452079566006,
-        "action": "AVOID",
-        "catalysts": [
-          "Proven project cash returns",
-          "CFO covers capex and leverage stabilizes",
-          "Privatisation closing and cash returns verified"
-        ],
-        "kill_thesis": [
-          "Sustained capex above CFO",
-          "Project delays or poor collections",
-          "Dilution without corresponding returns"
-        ]
-      },
-      "manual_user_input_required": false,
-      "verified_official_primary_count": 1,
-      "source_d2_state_id": "RESEARCH_QUEUE_D2_CURRENT_1bfa105aa22fe65e",
-      "source_d1_state_id": "RESEARCH_QUEUE_D1_CURRENT_9dbb51932c55fc87"
+      "status": "PRIMARY_EVIDENCE_DISCOVERED_SEMANTIC_RESEARCH_PENDING",
+      "trade_authority": "NONE"
     },
     {
       "ai_book_auto_reunderwrite": false,
       "ai_book_reunderwrite_reason": null,
       "archetype": "HOLDING_REUNDERWRITE",
-      "attempt_count": 2,
+      "attempt_count": 1,
       "backlog_reason": "UNFINISHED_EVIDENCE_READY_SEMANTIC_D2",
       "baseline_source_count": 0,
       "candidate_membership_mutation_authorized": false,
-      "carried_forward_from_d1_state_id": "RESEARCH_QUEUE_D1_CURRENT_6994153e7d259016",
+      "carried_forward_from_d1_state_id": "RESEARCH_QUEUE_D1_CURRENT_90a895b2d8ac5cd1",
       "d1_disposition": "ADVANCE_TO_D2_HOLDING_REUNDERWRITE",
       "d1_rank": 10,
       "d2_questions": [
@@ -139,108 +77,30 @@
       ],
       "decision_mutation_authorized": false,
       "first_rejection": "Reject old ADD authority until current issuer evidence and normalized valuation are re-underwritten.",
-      "input_watermark": "c555fa6ba326a13214414c1dbf9ffe93d9e14bd3ad7406b67a2a59e84603b755",
-      "last_attempt_at": "2026-11-30T08:58:20+00:00",
+      "input_watermark": "e8d0795a13e97d9b4406726fb635587e09a1c751f7ad8eddaf313e8b3dcd3cbb",
+      "last_attempt_at": "2026-12-04T18:29:20+00:00",
       "order_generation_authorized": false,
       "primary_source_count": 20,
       "real_account_mutation_authorized": false,
-      "security_id": "601138.SH",
-      "security_name": "工业富联",
-      "semantic_input_watermark": "6722e7cadd85bf8bda73fab7135eb22ecca5718d9ae4fe8e5130ae6782576d9b",
+      "security_id": "601899.SH",
+      "security_name": "紫金矿业",
+      "semantic_input_watermark": "f18877c8b34faba76da7fa6ab311009b05d0193c70b32744a0b6ee4f7692ea31",
       "semantic_research_owner": "CHATGPT_NATIVE_D2_RESEARCH_AND_UNDERWRITING_CONSUMER",
-      "semantic_research_required": false,
+      "semantic_research_required": true,
       "semantic_reuse_source": null,
       "simulation_mutation_authorized": false,
       "source_inventory_evidence_files": [
-        "investment_os_runtime/40_EVIDENCE_AND_LINEAGE/RESEARCH_QUEUE_D2/RESEARCH_QUEUE_D2_EVIDENCE_20261130T085820Z.json"
+        "investment_os_runtime/40_EVIDENCE_AND_LINEAGE/RESEARCH_QUEUE_D2/RESEARCH_QUEUE_D2_EVIDENCE_20261204T182920Z.json"
       ],
       "source_inventory_status": "DURABLE_DISCOVERY_RECORDS_PRESENT",
-      "status": "D2_RESEARCH_COMPLETE",
-      "trade_authority": "NONE",
-      "research_disposition": "HOLD_RESEARCH_COMPLETE_REVISED_VALUATION_AND_CASH_CONVERSION_RISK_NO_ADD",
-      "semantic_artifact": "investment_os_runtime/40_EVIDENCE_AND_LINEAGE/RESEARCH_QUEUE_D2/D2_RESEARCH_601138_20261204_R3.json",
-      "first_rejection_test": "FAIL_NEW_CAPITAL_DOWNSIDE_GATE; existing holding thesis not invalidated",
-      "next_gate": "HOLD existing position pending portfolio sizing; no ADD; reunderwrite on cash and margin evidence or price below 43.0769 subject to all gates",
-      "evidence_gap": {
-        "material": false,
-        "missing": null,
-        "manual_user_input_required": false,
-        "monitoring": "No current customer-level receivable aging or precise litigation economic exposure. Sufficient for bounded existing HOLD/no ADD; not a final portfolio sizing or automatic trade judgment."
-      },
-      "underwriting": {
-        "current_price": 43.68,
-        "price_as_of": "2026-12-03",
-        "entry_price": 43.07692307692307,
-        "formal_buy_entry_price_10pct": 51.36363636363636,
-        "formal_downside_entry_price": 43.07692307692307,
-        "preferred_entry_price_15pct": 43.07692307692307,
-        "confidence": "MEDIUM",
-        "normalized_earnings_basis": {
-          "metric": "2027E revenue margin normalized attributable EPS",
-          "revenue_rmb_100m": [
-            11000,
-            13000,
-            15000
-          ],
-          "net_margin": [
-            0.036,
-            0.0533,
-            0.0568
-          ],
-          "eps": [
-            2,
-            3.5,
-            4.3
-          ],
-          "pe": [
-            14,
-            16,
-            20
-          ],
-          "rationale": "9M2026 revenue 9414.14, reported parent profit 403.75, adjusted 394.49, CFO 32.16 and capex 140.88 (RMB 100m); current cash conversion 8%. 2025 annual CFO/NP about 15%; seasonality does not eliminate low conversion. Company 2027 plan revenue >=13000 and total net profit >=700, not a guarantee or strictly parent profit; base 693 on about 198.44 hundred million shares, rounded EPS. Bear allows cycle/ITC/working capital pressure; bull 852 broadly consistent with external estimates. 14/16/20 judgmental discount vs prior premium, not measured peer median. Excludes dividends; 0.67 proposal not a price floor."
-        },
-        "scenarios": [
-          {
-            "name": "BEAR",
-            "value_per_share": 28,
-            "probability": 0.25
-          },
-          {
-            "name": "BASE",
-            "value_per_share": 56,
-            "probability": 0.5
-          },
-          {
-            "name": "BULL",
-            "value_per_share": 86,
-            "probability": 0.25
-          }
-        ],
-        "probability_weighted_value": 56.5,
-        "expected_return": 0.29349816849816857,
-        "bear_downside": -0.3589743589743589,
-        "action": "HOLD",
-        "catalysts": [
-          "Audited annual operating cash flow and post-capex cash improve",
-          "AI deliveries and margins sustain revenue and earnings",
-          "ITC outcome does not impair market access or new product economics"
-        ],
-        "kill_thesis": [
-          "Sustained low cash conversion with receivable/inventory accumulation and leverage",
-          "Material AI capex slowdown, customer losses or margin compression",
-          "Adverse ITC determination or export restrictions materially reduce addressable sales"
-        ]
-      },
-      "manual_user_input_required": false,
-      "verified_official_primary_count": 3,
-      "source_d2_state_id": "RESEARCH_QUEUE_D2_CURRENT_27c4b9c13e433256",
-      "source_d1_state_id": "RESEARCH_QUEUE_D1_CURRENT_fc04f7a76baa4fce"
+      "status": "PRIMARY_EVIDENCE_DISCOVERED_SEMANTIC_RESEARCH_PENDING",
+      "trade_authority": "NONE"
     },
     {
       "ai_book_auto_reunderwrite": false,
       "ai_book_reunderwrite_reason": null,
       "archetype": "HOLDING_REUNDERWRITE",
-      "attempt_count": 2,
+      "attempt_count": 1,
       "baseline_source_count": 0,
       "candidate_membership_mutation_authorized": false,
       "d1_disposition": "ADVANCE_TO_D2_HOLDING_REUNDERWRITE",
@@ -253,107 +113,39 @@
       ],
       "decision_mutation_authorized": false,
       "first_rejection": "Reject old ADD authority until current issuer evidence and normalized valuation are re-underwritten.",
-      "input_watermark": "4b05e8d4e82b3b31bc42c20b2c98c0e022839727dedc60ae7dfb4212cffd7a96",
-      "last_attempt_at": "2026-12-04T12:33:00+00:00",
+      "input_watermark": "fa051f9713079f7389632de3847c5600ba33d80e833857654cf4bab6104183b6",
+      "last_attempt_at": "2026-12-04T18:55:01+00:00",
       "order_generation_authorized": false,
-      "primary_source_count": 1,
+      "primary_source_count": 20,
       "real_account_mutation_authorized": false,
-      "security_id": "510500.SH",
-      "security_name": "中证500ETF南方",
-      "semantic_input_watermark": "b194529b49de417559040fb0f9198d07f4ae126963c4a8a6c91cceaca09e7f37",
+      "security_id": "300750.SZ",
+      "security_name": "宁德时代",
+      "semantic_input_watermark": "9a39662edf288aba145824b32531580fbb1431cd8e87af1c18039da52f084c19",
       "semantic_research_owner": "CHATGPT_NATIVE_D2_RESEARCH_AND_UNDERWRITING_CONSUMER",
-      "semantic_research_required": false,
+      "semantic_research_required": true,
       "semantic_reuse_source": null,
       "simulation_mutation_authorized": false,
       "source_inventory_evidence_files": [
-        "investment_os_runtime/40_EVIDENCE_AND_LINEAGE/RESEARCH_QUEUE_D2/RESEARCH_QUEUE_D2_EVIDENCE_20261204T123300Z.json"
+        "investment_os_runtime/40_EVIDENCE_AND_LINEAGE/RESEARCH_QUEUE_D2/RESEARCH_QUEUE_D2_EVIDENCE_20261204T151505Z.json",
+        "investment_os_runtime/40_EVIDENCE_AND_LINEAGE/RESEARCH_QUEUE_D2/RESEARCH_QUEUE_D2_EVIDENCE_20261204T185501Z.json"
       ],
-      "source_inventory_status": "DURABLE_DISCOVERY_RECORDS_PRESENT",
-      "status": "D2_RESEARCH_COMPLETE",
-      "trade_authority": "NONE",
-      "research_disposition": "HOLD_RESEARCH_COMPLETE_INDEX_VALUATION_NOT_CHEAP_NO_ADD_PENDING_ALLOCATION_REVIEW",
-      "semantic_artifact": "investment_os_runtime/40_EVIDENCE_AND_LINEAGE/RESEARCH_QUEUE_D2/D2_RESEARCH_510500_20261204_R2.json",
-      "first_rejection_test": "FAIL_NEW_CAPITAL_EXPECTED_RETURN_GATE; functioning index exposure not thesis kill",
-      "next_gate": "HOLD existing allocation provisionally; no ADD; evaluate trim in R3 using actual overlap and alternative assets; below mechanical price requires fresh evidence",
-      "evidence_gap": {
-        "material": false,
-        "missing": null,
-        "manual_user_input_required": false,
-        "monitoring": "Official daily valuation not retrieved; index factsheet cached date mismatch disclosed. Full constituent overlap and account-specific allocation deferred to R3. Enough for no ADD and interim HOLD, not affirmative BUY or final trim decision."
-      },
-      "underwriting": {
-        "current_price": 6.639,
-        "price_as_of": "2026-12-03",
-        "entry_price": 5.9307210253586815,
-        "formal_buy_entry_price_10pct": 5.9307210253586815,
-        "formal_downside_entry_price": 7.204636759748979,
-        "preferred_entry_price_15pct": 5.672863589473523,
-        "confidence": "MEDIUM",
-        "normalized_earnings_basis": {
-          "metric": "Index earnings growth multiplied by terminal PE",
-          "starting_pe": 28.07,
-          "earnings_growth": [
-            -0.1,
-            0.0333,
-            0.15
-          ],
-          "terminal_pe": [
-            22,
-            26,
-            32
-          ],
-          "rationale": "12/3 third-party PE28.07; Q3 Wind/知行 earnings growth 3.33%, used as base not forecast certainty. September official factsheet screenshot PE25.09, inconsistent page cache dates; base 26 near verified historical anchor, not a claimed official current value. Price scenarios 6.639*(1+growth)*terminal_PE/28.07; price return excludes dividends, tracking/fees, and turnover. 1.52% third-party yield suggests little cushion; 0.20% fee estimate inherited. Official fund Q3 NAV 7.4683, NAV return -17.19% vs index -17.67%; fund product is functioning, relative return difference not tracking error. No large discount inferred from inherited Dec3 NAV 6.6317."
-        },
-        "scenarios": [
-          {
-            "name": "BEAR",
-            "value_per_share": 4.683013893836836,
-            "probability": 0.25
-          },
-          {
-            "name": "BASE",
-            "value_per_share": 6.354187609547561,
-            "probability": 0.5
-          },
-          {
-            "name": "BULL",
-            "value_per_share": 8.703783398646241,
-            "probability": 0.25
-          }
-        ],
-        "probability_weighted_value": 6.5237931278945505,
-        "expected_return": -0.017353045956537083,
-        "bear_downside": -0.2946205913786961,
-        "action": "HOLD",
-        "catalysts": [
-          "Broad-based earnings improvement beyond 3.33%",
-          "Index valuation and risk premium become materially more attractive",
-          "Portfolio-level diversification and factor exposure verified"
-        ],
-        "kill_thesis": [
-          "Persistent index earnings contraction or material tracking/replication deterioration",
-          "Material portfolio overlap with technology exposures; allocation review",
-          "Valuation expansion without earnings support"
-        ]
-      },
-      "manual_user_input_required": false,
-      "verified_official_primary_count": 1,
-      "source_d2_state_id": "RESEARCH_QUEUE_D2_CURRENT_27c4b9c13e433256",
-      "source_d1_state_id": "RESEARCH_QUEUE_D1_CURRENT_6994153e7d259016"
+      "source_inventory_status": "DISCOVERY_RECORDS_WRITTEN_THIS_RUN",
+      "status": "PRIMARY_EVIDENCE_DISCOVERED_SEMANTIC_RESEARCH_PENDING",
+      "trade_authority": "NONE"
     }
   ],
   "schema_version": "1.1.0",
-  "source_d1_state_id": "RESEARCH_QUEUE_D1_CURRENT_6994153e7d259016",
-  "state_id": "RESEARCH_QUEUE_D2_CURRENT_7014135c82a69cb6",
-  "status": "D2_AUTO_CONSUMER_ACTIVE_NO_PENDING_WORK",
+  "source_d1_state_id": "RESEARCH_QUEUE_D1_CURRENT_7711e413282d66ff",
+  "state_id": "RESEARCH_QUEUE_D2_CURRENT_0444dcff8be9b13c",
+  "status": "D2_AUTO_CONSUMER_ACTIVE_BACKLOG_PENDING",
   "summary": {
     "ai_book_auto_reunderwrite_pending_count": 0,
     "batch_capacity": 3,
     "blocked_count": 0,
-    "completed_count": 3,
+    "completed_count": 0,
     "hold_evidence_gap_count": 0,
     "manual_trigger_required": false,
-    "pending_count": 0,
+    "pending_count": 3,
     "provider_incident_active": false,
     "reused_completed_count": 0,
     "routed_count": 3
