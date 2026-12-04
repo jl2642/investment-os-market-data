@@ -15,17 +15,17 @@
     "simulation_mutations": 0,
     "trade_authority": "NONE"
   },
-  "generated_at_utc": "2026-12-04T11:42:55+00:00",
+  "generated_at_utc": "2026-12-04T13:00:44+00:00",
   "input_identity": {
     "event_evidence_id": null,
     "financial_statement_watermark": "2026-11-10",
     "market_date": "2026-12-03",
-    "recommendation_generated_at_utc": "2026-12-04T11:34:45+00:00",
-    "recommendation_state_id": "RECOMMENDATION_CURRENT_MARK_REBASED_df7c3fb95942d8b9",
+    "recommendation_generated_at_utc": "2026-12-04T12:51:06+00:00",
+    "recommendation_state_id": "RECOMMENDATION_CURRENT_MARK_REBASED_76dcccd1dd950c09",
     "surface_as_of_date": "2026-12-03",
-    "surface_id": "S3_PORTFOLIO_PRODUCT_SURFACE_8b2def45615059d4"
+    "surface_id": "S3_PORTFOLIO_PRODUCT_SURFACE_a5339ac02d0ec0c2"
   },
-  "lifecycle_id": "DECISION_LIFECYCLE_CURRENT_c88dec473be403d7",
+  "lifecycle_id": "DECISION_LIFECYCLE_CURRENT_a5ec37ad547697f7",
   "orders": 0,
   "schema_version": "1.0.0",
   "status": "PASS_DECISION_LIFECYCLE",
@@ -1400,43 +1400,49 @@
         "REAL",
         "SIMULATION"
       ],
-      "base_value": 8.7,
-      "cleared_trigger_keys": [],
-      "current_action": "HOLD",
-      "entry_price": 7.4,
-      "expected_return": 0.2712757945473714,
+      "base_value": 6.354187609547561,
+      "cleared_trigger_keys": [
+        "HOLDING_RESEARCH_AGE_AND_LOSS_REUNDERWRITE"
+      ],
+      "current_action": "TRIM",
+      "entry_price": 5.9307210253586815,
+      "expected_return": -0.017353045956537194,
       "latest_price": 6.639,
-      "lifecycle_state": "HELD_HOLD_DRAWDOWN_MONITOR",
-      "mark_expected_return": 0.2712757945473714,
+      "lifecycle_state": "HELD_TRIM_REVIEW",
+      "mark_expected_return": -0.017353045956537194,
       "mechanical_trigger_keys": [
         "DRAWDOWN_MONITOR_ACTIVE",
-        "HOLDING_RESEARCH_AGE_AND_LOSS_REUNDERWRITE"
+        "POSITION_ACTION_TRIM"
       ],
       "monitoring_flags": [
         "DRAWDOWN_GE_15PCT"
       ],
-      "new_trigger_keys": [],
+      "new_trigger_keys": [
+        "POSITION_ACTION_TRIM"
+      ],
       "orders": 0,
       "position_state": "HELD",
       "price_as_of": null,
       "price_source": "S3_PORTFOLIO_MARK",
-      "probability_weighted_value": 8.44,
-      "ready_for_user_decision": false,
+      "probability_weighted_value": 6.52379312789455,
+      "ready_for_user_decision": true,
       "security_id": "510500.SH",
       "security_name": "中证500ETF南方",
       "semantic_watch": {
         "automatic_keyword_inference_authorized": false,
         "catalysts": [
-          "中盘盈利周期改善",
-          "小中盘风险溢价修复"
+          "Broad-based earnings improvement beyond 3.33%",
+          "Index valuation and risk premium become materially more attractive",
+          "Portfolio-level diversification and factor exposure verified"
         ],
         "kill_thesis": [
-          "组合层明确削减中盘Beta",
-          "产品跟踪质量恶化"
+          "Persistent index earnings contraction or material tracking/replication deterioration",
+          "Material portfolio overlap with technology exposures; allocation review",
+          "Valuation expansion without earnings support"
         ],
         "semantic_reunderwrite_required_before_state_change": true
       },
-      "top_blocker": "HOLDING_REUNDERWRITE_REQUIRED",
+      "top_blocker": "AVOID_NEGATIVE_EXPECTED_RETURN",
       "trade_authority": "NONE"
     },
     {
@@ -1971,14 +1977,14 @@
       "accounts": [
         "SIMULATION"
       ],
-      "base_value": 72.45,
+      "base_value": 56.0,
       "cleared_trigger_keys": [],
       "current_action": "HOLD",
-      "entry_price": 63.4565217391,
-      "expected_return": 0.6706730769230769,
+      "entry_price": 43.07692307692307,
+      "expected_return": 0.29349816849816857,
       "latest_price": 43.68,
       "lifecycle_state": "HELD_HOLD_DRAWDOWN_MONITOR",
-      "mark_expected_return": 0.6706730769230769,
+      "mark_expected_return": 0.29349816849816857,
       "mechanical_trigger_keys": [
         "DRAWDOWN_MONITOR_ACTIVE",
         "DRAWDOWN_STEP_25_REUNDERWRITE",
@@ -1992,26 +1998,25 @@
       "position_state": "HELD",
       "price_as_of": "2026-12-03",
       "price_source": "A_SHARE_FULL_MARKET",
-      "probability_weighted_value": 72.975,
+      "probability_weighted_value": 56.5,
       "ready_for_user_decision": false,
       "security_id": "601138.SH",
       "security_name": "工业富联",
       "semantic_watch": {
         "automatic_keyword_inference_authorized": false,
         "catalysts": [
-          "Cloud-service-provider AI server revenue and GPU/ASIC rack shipments remain on a high-growth trajectory through H2.",
-          "Higher-value AI server and high-speed networking mix sustains profit growth above revenue growth.",
-          "Operating cash conversion and free cash flow improve relative to net profit without disproportionate working-capital absorption."
+          "Audited annual operating cash flow and post-capex cash improve",
+          "AI deliveries and margins sustain revenue and earnings",
+          "ITC outcome does not impair market access or new product economics"
         ],
         "kill_thesis": [
-          "AI server or rack shipment growth decelerates sharply because customer capex weakens, technology transitions disrupt delivery, or market share is lost.",
-          "Gross or net margin reverses despite continued revenue growth, showing the mix upgrade is not durable.",
-          "Working capital and capex persistently absorb cash such that free-cash-flow growth materially lags earnings.",
-          "Customer concentration, export controls or geopolitical supply-chain disruption materially impair delivery or economics."
+          "Sustained low cash conversion with receivable/inventory accumulation and leverage",
+          "Material AI capex slowdown, customer losses or margin compression",
+          "Adverse ITC determination or export restrictions materially reduce addressable sales"
         ],
         "semantic_reunderwrite_required_before_state_change": true
       },
-      "top_blocker": "RESEARCH_REFRESH_PENDING",
+      "top_blocker": "PRICE_BLOCKED",
       "trade_authority": "NONE"
     },
     {
@@ -2590,11 +2595,11 @@
     "held_subject_count": 23,
     "material_event_trigger_count": 0,
     "portfolio_review_required_count": 2,
-    "reunderwrite_required_count": 5,
+    "reunderwrite_required_count": 4,
     "review_queue_count": 13,
-    "semantic_watch_clause_count": 433,
+    "semantic_watch_clause_count": 434,
     "subject_count": 63,
-    "user_action_review_count": 6,
+    "user_action_review_count": 7,
     "valuation_reunderwrite_count": 1
   },
   "trade_authority": "NONE"
