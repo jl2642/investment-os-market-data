@@ -7,13 +7,14 @@
     "industry_fill_ratio"
   ],
   "metrics": {
-    "row_count": 5539,
+    "row_count": 5583,
     "duplicate_count": 0,
     "symbol_valid_ratio": 1.0,
     "identity_fill_ratio": 1.0,
-    "industry_fill_ratio": 0.5827766744899802,
-    "listing_date_fill_ratio": 1.0,
-    "lkg_row_ratio": 1.0,
+    "industry_fill_ratio": 0.584452803152427,
+    "listing_date_fill_ratio": 0.999820884828945,
+    "lkg_row_ratio": 1.0079436721429862,
+    "lkg_identity_retention": 0.9990973099837516,
     "schema_error_examples": []
   },
   "gate_results": [
@@ -27,7 +28,7 @@
     {
       "gate_id": "minimum_row_count",
       "severity": "HARD",
-      "actual": 5539,
+      "actual": 5583,
       "expected": ">=4000",
       "passed": true
     },
@@ -55,21 +56,21 @@
     {
       "gate_id": "minimum_lkg_row_ratio",
       "severity": "HARD",
-      "actual": 1.0,
+      "actual": 1.0079436721429862,
       "expected": ">=0.97",
       "passed": true
     },
     {
       "gate_id": "industry_fill_ratio",
       "severity": "SOFT",
-      "actual": 0.5827766744899802,
+      "actual": 0.584452803152427,
       "expected": ">=0.9",
       "passed": false
     },
     {
       "gate_id": "listing_date_fill_ratio",
       "severity": "SOFT",
-      "actual": 1.0,
+      "actual": 0.999820884828945,
       "expected": ">=0.95",
       "passed": true
     }
