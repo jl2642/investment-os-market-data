@@ -158,9 +158,37 @@ jobs:
           print(f"mark_watermark={marks['data_watermark']}")
           print(f"investment_commit={investment['source_commit_sha']}")
           print(f"investment_watermark={investment['data_watermark']}")
+          recommendation=json.load(open("/tmp/s2-recommendation.json",encoding="utf-8"))
+          decision_mark=str(recommendation.get("price_freshness_policy",{}).get("latest_mark_date") or "")
+          mark_date=str(marks["data_watermark"])
+          if not decision_mark or decision_mark > mark_date:
+              raise SystemExit("S3_RECOMMENDATION_MARK_WATERMARK_INVALID")
+          print(f"needs_s2_rebase={'true' if decision_mark < mark_date else 'false'}")
           PY
 
+      - name: Reuse S2 decision callback when portfolio marks advance
+        if: steps.authority.outputs.needs_s2_rebase == 'true'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -Eeuo pipefail
+          git show origin/operating-current:operating_current/domains/RESEARCH_D2.json > /tmp/s3-d2-domain.json
+          read -r D2_BRANCH D2_COMMIT < <(python - <<'PY'
+          import json, re
+          d=json.load(open("/tmp/s3-d2-domain.json",encoding="utf-8"))
+          assert d["status"] == "PASS" and d["trade_authority"] == "NONE" and d["orders"] == 0
+          branch=d["source_branch"]
+          commit=d["source_commit_sha"]
+          assert re.fullmatch(r"[A-Za-z0-9._/-]+",branch) and re.fullmatch(r"[0-9a-f]{40}",commit)
+          print(branch,commit)
+          PY
+          )
+          gh workflow run s2-investment-pipeline.yml --ref main -f mode=d2_callback -f d2_source_branch="$D2_BRANCH" -f d2_source_commit="$D2_COMMIT"
+          echo "Portfolio marks advanced; S2 rebase callback dispatched. No stale S3 publication."
+
       - name: Restore exact current portfolio marks and position identities
+        if: steps.authority.outputs.needs_s2_rebase == 'false'
         shell: bash
         env:
           MARK_BRANCH: ${{ steps.authority.outputs.mark_branch }}
@@ -174,10 +202,12 @@ jobs:
           git show "$MARK_COMMIT:investment_os_runtime/30_STATE_CURRENT/20_SIMULATION/SIMULATION_POSITIONS_CURRENT.json" > /tmp/simulation-positions.json
 
       - name: Build simplified portfolio decision surface and daily brief
+        if: steps.authority.outputs.needs_s2_rebase == 'false'
         run: |
           python automation/product_surface/build_product_surface.py             --marks-domain /tmp/marks-domain.json             --investment-domain /tmp/investment-domain.json             --marks /tmp/portfolio-marks.json             --real-positions /tmp/real-positions.json             --simulation-positions /tmp/simulation-positions.json             --recommendation /tmp/s2-recommendation.json             --d1 /tmp/s2-d1.json             --output-json /tmp/PORTFOLIO_DECISION_SURFACE_CURRENT.json             --output-md /tmp/DAILY_INVESTMENT_BRIEF_CURRENT.md
 
       - name: Validate product boundary before publication
+        if: steps.authority.outputs.needs_s2_rebase == 'false'
         run: |
           python - <<'PY'
           import json
@@ -206,6 +236,7 @@ jobs:
           PY
 
       - name: Publish canonical S3 product surface to Operating Current
+        if: steps.authority.outputs.needs_s2_rebase == 'false'
         shell: bash
         run: |
           set -Eeuo pipefail
@@ -213,6 +244,7 @@ jobs:
           python automation/product_surface/publish_product_surface.py             --surface-json /tmp/PORTFOLIO_DECISION_SURFACE_CURRENT.json             --daily-brief /tmp/DAILY_INVESTMENT_BRIEF_CURRENT.md             --source-workflow "S3 Portfolio + Product Surface"             --source-run-id "${{ github.run_id }}"             --source-run-attempt "${{ github.run_attempt }}"             --source-branch main             --source-commit "$MAIN_HEAD"
 
       - name: Explicitly hand off Current S3 to Decision Lifecycle
+        if: steps.authority.outputs.needs_s2_rebase == 'false'
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
@@ -222,6 +254,7 @@ jobs:
           echo "Decision Lifecycle workflow_dispatch accepted after S3 publication."
 
       - name: Record S3 operating summary
+        if: steps.authority.outputs.needs_s2_rebase == 'false'
         run: |
           {
             echo "## S3 Portfolio + Product Surface"
