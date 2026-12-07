@@ -15,17 +15,17 @@
     "simulation_mutations": 0,
     "trade_authority": "NONE"
   },
-  "generated_at_utc": "2026-12-04T22:20:52+00:00",
+  "generated_at_utc": "2026-12-07T06:21:20+00:00",
   "input_identity": {
     "event_evidence_id": null,
     "financial_statement_watermark": "2026-11-10",
     "market_date": "2026-12-04",
-    "recommendation_generated_at_utc": "2026-12-04T18:58:32+00:00",
-    "recommendation_state_id": "RECOMMENDATION_CURRENT_MARK_REBASED_f1d77a2b16764596",
+    "recommendation_generated_at_utc": "2026-12-07T06:13:48+00:00",
+    "recommendation_state_id": "RECOMMENDATION_CURRENT_MARK_REBASED_2806468c5bc30523",
     "surface_as_of_date": "2026-12-04",
-    "surface_id": "S3_PORTFOLIO_PRODUCT_SURFACE_d40194e1b7cb80eb"
+    "surface_id": "S3_PORTFOLIO_PRODUCT_SURFACE_1bbabd6bed3c7a01"
   },
-  "lifecycle_id": "DECISION_LIFECYCLE_CURRENT_6f6a1bca4b4fe33c",
+  "lifecycle_id": "DECISION_LIFECYCLE_CURRENT_a63ff61264c39e11",
   "orders": 0,
   "schema_version": "1.0.0",
   "status": "PASS_DECISION_LIFECYCLE",
@@ -77,7 +77,7 @@
       "cleared_trigger_keys": [],
       "current_action": "HOLD",
       "entry_price": 82.0,
-      "expected_return": 0.0743938890733975,
+      "expected_return": 0.03730226592560926,
       "latest_price": 93.56,
       "lifecycle_state": "HELD_HOLD",
       "mark_expected_return": 0.03730226592560926,
@@ -190,36 +190,6 @@
         "semantic_reunderwrite_required_before_state_change": true
       },
       "top_blocker": "PRICE_BLOCKED",
-      "trade_authority": "NONE"
-    },
-    {
-      "accounts": [],
-      "base_value": null,
-      "cleared_trigger_keys": [],
-      "current_action": "WATCH",
-      "entry_price": null,
-      "expected_return": null,
-      "latest_price": 7.27,
-      "lifecycle_state": "FLAT_WATCH",
-      "mark_expected_return": null,
-      "mechanical_trigger_keys": [],
-      "monitoring_flags": [],
-      "new_trigger_keys": [],
-      "orders": 0,
-      "position_state": "FLAT",
-      "price_as_of": "2026-12-04",
-      "price_source": "A_SHARE_FULL_MARKET",
-      "probability_weighted_value": null,
-      "ready_for_user_decision": false,
-      "security_id": "000598.SZ",
-      "security_name": "兴蓉环境",
-      "semantic_watch": {
-        "automatic_keyword_inference_authorized": false,
-        "catalysts": [],
-        "kill_thesis": "Reject D2 promotion if balance-sheet, cash-conversion or normalized-return evidence does not support the defensive label.",
-        "semantic_reunderwrite_required_before_state_change": true
-      },
-      "top_blocker": "RESEARCH_REFRESH_PENDING",
       "trade_authority": "NONE"
     },
     {
@@ -710,7 +680,7 @@
       "cleared_trigger_keys": [],
       "current_action": "HOLD",
       "entry_price": 1.38,
-      "expected_return": 0.03683492496589347,
+      "expected_return": 0.03765449841908586,
       "latest_price": 1.3916,
       "lifecycle_state": "HELD_CONCENTRATION_REVIEW",
       "mark_expected_return": 0.03765449841908586,
@@ -752,17 +722,20 @@
       "cleared_trigger_keys": [],
       "current_action": "HOLD",
       "entry_price": 1.2,
-      "expected_return": 0.23652968036529698,
+      "expected_return": 0.258364312267658,
       "latest_price": 1.076,
       "lifecycle_state": "HELD_HOLD_DRAWDOWN_MONITOR",
       "mark_expected_return": 0.258364312267658,
       "mechanical_trigger_keys": [
-        "DRAWDOWN_MONITOR_ACTIVE"
+        "DRAWDOWN_MONITOR_ACTIVE",
+        "HOLDING_RESEARCH_AGE_AND_LOSS_REUNDERWRITE"
       ],
       "monitoring_flags": [
         "DRAWDOWN_GE_15PCT"
       ],
-      "new_trigger_keys": [],
+      "new_trigger_keys": [
+        "HOLDING_RESEARCH_AGE_AND_LOSS_REUNDERWRITE"
+      ],
       "orders": 0,
       "position_state": "HELD",
       "price_as_of": null,
@@ -783,7 +756,7 @@
         ],
         "semantic_reunderwrite_required_before_state_change": true
       },
-      "top_blocker": null,
+      "top_blocker": "HOLDING_REUNDERWRITE_REQUIRED",
       "trade_authority": "NONE"
     },
     {
@@ -794,7 +767,7 @@
       "cleared_trigger_keys": [],
       "current_action": "HOLD",
       "entry_price": 2.0,
-      "expected_return": 0.08134920634920628,
+      "expected_return": 0.09713135379969784,
       "latest_price": 1.987,
       "lifecycle_state": "HELD_PRICE_REUNDERWRITE",
       "mark_expected_return": 0.09713135379969784,
@@ -802,9 +775,7 @@
         "HOLD_PRICE_REOPEN_CONDITION_MET"
       ],
       "monitoring_flags": [],
-      "new_trigger_keys": [
-        "HOLD_PRICE_REOPEN_CONDITION_MET"
-      ],
+      "new_trigger_keys": [],
       "orders": 0,
       "position_state": "HELD",
       "price_as_of": null,
@@ -831,20 +802,18 @@
         "REAL"
       ],
       "base_value": 2.2,
-      "cleared_trigger_keys": [],
+      "cleared_trigger_keys": [
+        "HOLD_PRICE_REOPEN_CONDITION_MET"
+      ],
       "current_action": "HOLD",
       "entry_price": 1.95,
-      "expected_return": 0.09109518935516903,
+      "expected_return": 0.10868434737389499,
       "latest_price": 1.923,
-      "lifecycle_state": "HELD_PRICE_REUNDERWRITE",
+      "lifecycle_state": "HELD_HOLD",
       "mark_expected_return": 0.10868434737389499,
-      "mechanical_trigger_keys": [
-        "HOLD_PRICE_REOPEN_CONDITION_MET"
-      ],
+      "mechanical_trigger_keys": [],
       "monitoring_flags": [],
-      "new_trigger_keys": [
-        "HOLD_PRICE_REOPEN_CONDITION_MET"
-      ],
+      "new_trigger_keys": [],
       "orders": 0,
       "position_state": "HELD",
       "price_as_of": null,
@@ -865,7 +834,7 @@
         ],
         "semantic_reunderwrite_required_before_state_change": true
       },
-      "top_blocker": "PRICE_BLOCKED",
+      "top_blocker": null,
       "trade_authority": "NONE"
     },
     {
@@ -876,7 +845,7 @@
       "cleared_trigger_keys": [],
       "current_action": "HOLD",
       "entry_price": 1.37,
-      "expected_return": 0.04336437718277053,
+      "expected_return": 0.04839888872642195,
       "latest_price": 1.3678,
       "lifecycle_state": "HELD_PRICE_REUNDERWRITE",
       "mark_expected_return": 0.04839888872642195,
@@ -884,9 +853,7 @@
         "HOLD_PRICE_REOPEN_CONDITION_MET"
       ],
       "monitoring_flags": [],
-      "new_trigger_keys": [
-        "HOLD_PRICE_REOPEN_CONDITION_MET"
-      ],
+      "new_trigger_keys": [],
       "orders": 0,
       "position_state": "HELD",
       "price_as_of": null,
@@ -917,7 +884,7 @@
       "cleared_trigger_keys": [],
       "current_action": "HOLD",
       "entry_price": 14.5,
-      "expected_return": 0.08819796954314718,
+      "expected_return": 0.0875079264426124,
       "latest_price": 15.77,
       "lifecycle_state": "HELD_HOLD",
       "mark_expected_return": 0.0875079264426124,
@@ -994,7 +961,7 @@
       "cleared_trigger_keys": [],
       "current_action": "ADD",
       "entry_price": 61.39,
-      "expected_return": 0.29233022149002386,
+      "expected_return": 0.2824704813805634,
       "latest_price": 55.05,
       "lifecycle_state": "HELD_ADD_REVIEW",
       "mark_expected_return": 0.2824704813805634,
@@ -1159,7 +1126,7 @@
       "cleared_trigger_keys": [],
       "current_action": "HOLD",
       "entry_price": 365.0,
-      "expected_return": 1.0659815733522326,
+      "expected_return": 1.1327919227392451,
       "latest_price": 205.02,
       "lifecycle_state": "HELD_HOLD_DRAWDOWN_MONITOR",
       "mark_expected_return": 1.1327919227392451,
@@ -1444,16 +1411,17 @@
         "SIMULATION"
       ],
       "base_value": 6.354187609547561,
-      "cleared_trigger_keys": [],
-      "current_action": "TRIM",
+      "cleared_trigger_keys": [
+        "POSITION_ACTION_TRIM"
+      ],
+      "current_action": "HOLD",
       "entry_price": 5.9307210253586815,
-      "expected_return": -0.017353045956537194,
+      "expected_return": 0.012225465926229528,
       "latest_price": 6.445,
-      "lifecycle_state": "HELD_TRIM_REVIEW",
+      "lifecycle_state": "HELD_HOLD_DRAWDOWN_MONITOR",
       "mark_expected_return": 0.012225465926229528,
       "mechanical_trigger_keys": [
-        "DRAWDOWN_MONITOR_ACTIVE",
-        "POSITION_ACTION_TRIM"
+        "DRAWDOWN_MONITOR_ACTIVE"
       ],
       "monitoring_flags": [
         "DRAWDOWN_GE_15PCT"
@@ -1464,7 +1432,7 @@
       "price_as_of": null,
       "price_source": "S3_PORTFOLIO_MARK",
       "probability_weighted_value": 6.52379312789455,
-      "ready_for_user_decision": true,
+      "ready_for_user_decision": false,
       "security_id": "510500.SH",
       "security_name": "中证500ETF南方",
       "semantic_watch": {
@@ -1481,7 +1449,7 @@
         ],
         "semantic_reunderwrite_required_before_state_change": true
       },
-      "top_blocker": "AVOID_NEGATIVE_EXPECTED_RETURN",
+      "top_blocker": "PRICE_BLOCKED",
       "trade_authority": "NONE"
     },
     {
@@ -1492,7 +1460,7 @@
       "cleared_trigger_keys": [],
       "current_action": "HOLD",
       "entry_price": 38.0,
-      "expected_return": 0.07015457788347224,
+      "expected_return": 0.06685633001422486,
       "latest_price": 42.18,
       "lifecycle_state": "HELD_HOLD",
       "mark_expected_return": 0.06685633001422486,
@@ -1530,7 +1498,7 @@
       "cleared_trigger_keys": [],
       "current_action": "HOLD",
       "entry_price": 43.0,
-      "expected_return": 0.0837849103793249,
+      "expected_return": 0.0876385693369588,
       "latest_price": 47.81,
       "lifecycle_state": "HELD_HOLD",
       "mark_expected_return": 0.0876385693369588,
@@ -1568,7 +1536,7 @@
       "cleared_trigger_keys": [],
       "current_action": "ADD",
       "entry_price": 72.7,
-      "expected_return": 0.21229698375870076,
+      "expected_return": 0.24943954565834692,
       "latest_price": 66.91,
       "lifecycle_state": "HELD_ADD_REVIEW",
       "mark_expected_return": 0.24943954565834692,
@@ -1612,7 +1580,7 @@
       "cleared_trigger_keys": [],
       "current_action": "TRIM",
       "entry_price": 21.0,
-      "expected_return": -0.015120555782590861,
+      "expected_return": -0.021121039805036546,
       "latest_price": 24.62,
       "lifecycle_state": "HELD_TRIM_REVIEW",
       "mark_expected_return": -0.021121039805036546,
@@ -1693,7 +1661,7 @@
       "cleared_trigger_keys": [],
       "current_action": "ADD",
       "entry_price": 55.01,
-      "expected_return": 0.17851154992548435,
+      "expected_return": 0.15653564899451555,
       "latest_price": 54.7,
       "lifecycle_state": "HELD_ADD_REVIEW",
       "mark_expected_return": 0.15653564899451555,
@@ -1737,7 +1705,7 @@
       "cleared_trigger_keys": [],
       "current_action": "HOLD",
       "entry_price": 20.0,
-      "expected_return": 0.0774873911049978,
+      "expected_return": 0.05098389982110918,
       "latest_price": 22.36,
       "lifecycle_state": "HELD_HOLD",
       "mark_expected_return": 0.05098389982110918,
@@ -1810,24 +1778,28 @@
         "SIMULATION"
       ],
       "base_value": 31.16,
-      "cleared_trigger_keys": [],
-      "current_action": "HOLD",
-      "entry_price": 27.26,
-      "expected_return": 0.0014193548387095856,
-      "latest_price": 31.15,
-      "lifecycle_state": "HELD_HOLD",
-      "mark_expected_return": -0.0034028892455859605,
-      "mechanical_trigger_keys": [
+      "cleared_trigger_keys": [
         "VALUATION_EXHAUSTION_REUNDERWRITE"
       ],
+      "current_action": "TRIM",
+      "entry_price": 27.26,
+      "expected_return": -0.0034028892455859605,
+      "latest_price": 31.15,
+      "lifecycle_state": "HELD_TRIM_REVIEW",
+      "mark_expected_return": -0.0034028892455859605,
+      "mechanical_trigger_keys": [
+        "POSITION_ACTION_TRIM"
+      ],
       "monitoring_flags": [],
-      "new_trigger_keys": [],
+      "new_trigger_keys": [
+        "POSITION_ACTION_TRIM"
+      ],
       "orders": 0,
       "position_state": "HELD",
       "price_as_of": "2026-12-04",
       "price_source": "A_SHARE_FULL_MARKET",
       "probability_weighted_value": 31.043999999999997,
-      "ready_for_user_decision": false,
+      "ready_for_user_decision": true,
       "security_id": "600900.SH",
       "security_name": "长江电力",
       "semantic_watch": {
@@ -1847,7 +1819,7 @@
         ],
         "semantic_reunderwrite_required_before_state_change": true
       },
-      "top_blocker": "PRICE_BLOCKED",
+      "top_blocker": "AVOID_NEGATIVE_EXPECTED_RETURN",
       "trade_authority": "NONE"
     },
     {
@@ -1898,7 +1870,7 @@
       "cleared_trigger_keys": [],
       "current_action": "HOLD",
       "entry_price": 31.0,
-      "expected_return": 0.17608624632473058,
+      "expected_return": 0.2016021361815754,
       "latest_price": 29.96,
       "lifecycle_state": "HELD_HOLD",
       "mark_expected_return": 0.2016021361815754,
@@ -1937,7 +1909,7 @@
       "cleared_trigger_keys": [],
       "current_action": "TRIM",
       "entry_price": 92.09,
-      "expected_return": -0.07280073550759691,
+      "expected_return": -0.07441310018355718,
       "latest_price": 103.51,
       "lifecycle_state": "HELD_TRIM_REVIEW",
       "mark_expected_return": -0.07441310018355718,
@@ -2017,18 +1989,19 @@
         "SIMULATION"
       ],
       "base_value": 56.0,
-      "cleared_trigger_keys": [],
+      "cleared_trigger_keys": [
+        "HOLD_PRICE_REOPEN_CONDITION_MET"
+      ],
       "current_action": "HOLD",
       "entry_price": 43.07692307692307,
-      "expected_return": 0.29349816849816857,
+      "expected_return": 0.3683700653911359,
       "latest_price": 41.29,
-      "lifecycle_state": "HELD_PRICE_REUNDERWRITE",
+      "lifecycle_state": "HELD_HOLD_DRAWDOWN_MONITOR",
       "mark_expected_return": 0.3683700653911359,
       "mechanical_trigger_keys": [
         "DRAWDOWN_MONITOR_ACTIVE",
         "DRAWDOWN_STEP_25_REUNDERWRITE",
-        "DRAWDOWN_STEP_35_REUNDERWRITE",
-        "HOLD_PRICE_REOPEN_CONDITION_MET"
+        "DRAWDOWN_STEP_35_REUNDERWRITE"
       ],
       "monitoring_flags": [
         "DRAWDOWN_GE_15PCT"
@@ -2056,7 +2029,7 @@
         ],
         "semantic_reunderwrite_required_before_state_change": true
       },
-      "top_blocker": "PRICE_BLOCKED",
+      "top_blocker": null,
       "trade_authority": "NONE"
     },
     {
@@ -2189,7 +2162,7 @@
       "cleared_trigger_keys": [],
       "current_action": "HOLD",
       "entry_price": 32.21,
-      "expected_return": 0.4994939271255061,
+      "expected_return": 0.5400207900207901,
       "latest_price": 24.05,
       "lifecycle_state": "HELD_HOLD_DRAWDOWN_MONITOR",
       "mark_expected_return": 0.5400207900207901,
@@ -2468,16 +2441,17 @@
         "REAL"
       ],
       "base_value": 38.0,
-      "cleared_trigger_keys": [],
+      "cleared_trigger_keys": [
+        "HOLDING_RESEARCH_AGE_AND_LOSS_REUNDERWRITE"
+      ],
       "current_action": "HOLD",
       "entry_price": 31.0,
-      "expected_return": 0.34312320916905437,
+      "expected_return": 0.4263978699125144,
       "latest_price": 26.29,
       "lifecycle_state": "HELD_CONCENTRATION_REVIEW",
       "mark_expected_return": 0.4263978699125144,
       "mechanical_trigger_keys": [
         "DRAWDOWN_MONITOR_ACTIVE",
-        "HOLDING_RESEARCH_AGE_AND_LOSS_REUNDERWRITE",
         "PORTFOLIO_CONCENTRATION_ACTIVE"
       ],
       "monitoring_flags": [
@@ -2507,7 +2481,7 @@
         ],
         "semantic_reunderwrite_required_before_state_change": true
       },
-      "top_blocker": "HOLDING_REUNDERWRITE_REQUIRED",
+      "top_blocker": "RESEARCH_REFRESH_PENDING",
       "trade_authority": "NONE"
     },
     {
@@ -2632,16 +2606,16 @@
   "summary": {
     "automatic_semantic_trigger_count": 0,
     "financial_context_triage_count": 0,
-    "flat_subject_count": 41,
+    "flat_subject_count": 40,
     "held_subject_count": 23,
     "material_event_trigger_count": 0,
     "portfolio_review_required_count": 2,
-    "reunderwrite_required_count": 8,
-    "review_queue_count": 17,
-    "semantic_watch_clause_count": 555,
-    "subject_count": 64,
+    "reunderwrite_required_count": 5,
+    "review_queue_count": 14,
+    "semantic_watch_clause_count": 434,
+    "subject_count": 63,
     "user_action_review_count": 7,
-    "valuation_reunderwrite_count": 2
+    "valuation_reunderwrite_count": 1
   },
   "trade_authority": "NONE"
 }
