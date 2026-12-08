@@ -1,25 +1,27 @@
 # 股票投资助手｜Decision Lifecycle Watch CURRENT
 
-- 数据水位：`2026-12-04`
+- 数据水位：`2026-12-07`
 - Thesis subjects：`63`
 - 持仓 / 非持仓：`23 / 40`
-- 当前复核队列：`14`
-- 需要重新D2：`5`
+- 当前复核队列：`16`
+- 需要重新D2：`7`
 - 需要用户动作复核：`7`
 - 组合风险复核：`2`
 - 自动交易：`false`；Orders：`0`；trade_authority：`NONE`
 
 ## 当前复核队列
 
-- **美的集团 (000333.SZ)** — `REUNDERWRITE_REQUIRED` / `HIGH`：Latest price 93.5600 has exhausted the current valuation margin; mark-to-weighted-value expected return is 3.73%. 下一步：`FRESH_D2_FOR_HOLD_TRIM_OR_EXIT`。
+- **美的集团 (000333.SZ)** — `REUNDERWRITE_REQUIRED` / `HIGH`：Latest price 94.2100 has exhausted the current valuation margin; mark-to-weighted-value expected return is 3.01%. 下一步：`FRESH_D2_FOR_HOLD_TRIM_OR_EXIT`。
 - **兰州银行 (001227.SZ)** — `USER_ACTION_REVIEW` / `HIGH`：Current decision-grade new-capital action is BUY. 下一步：`PORTFOLIO_AND_EXECUTION_VALIDATION`。
 - **富国天利增长债券C (017534.OF)** — `PORTFOLIO_REVIEW_REQUIRED` / `HIGH`：Current account weight is at/above the governed 15% concentration flag. 下一步：`PHASE3_TARGET_WEIGHT_AND_SIZING_REVIEW`。
 - **A500ETF南方 (159352.SZ)** — `REUNDERWRITE_REQUIRED` / `HIGH`：Old underwriting and material price/cost deterioration require fresh issuer evidence; loss alone is not an exit. 下一步：`FRESH_D2_BEFORE_HOLD_ADD_TRIM_OR_EXIT`。
 - **国电南瑞 (600406.SH)** — `USER_ACTION_REVIEW` / `HIGH`：Current decision-grade holding action is TRIM. 下一步：`PORTFOLIO_AND_EXECUTION_VALIDATION`。
+- **海尔智家 (600690.SH)** — `REUNDERWRITE_REQUIRED` / `HIGH`：Latest price 22.8000 has exhausted the current valuation margin; mark-to-weighted-value expected return is 3.07%. 下一步：`FRESH_D2_FOR_HOLD_TRIM_OR_EXIT`。
 - **长江电力 (600900.SH)** — `USER_ACTION_REVIEW` / `HIGH`：Current decision-grade holding action is TRIM. 下一步：`PORTFOLIO_AND_EXECUTION_VALIDATION`。
 - **中国移动 (600941.SH)** — `USER_ACTION_REVIEW` / `HIGH`：Current decision-grade holding action is TRIM. 下一步：`PORTFOLIO_AND_EXECUTION_VALIDATION`。
+- **九丰能源 (605090.SH)** — `REUNDERWRITE_REQUIRED` / `HIGH`：Old underwriting and material price/cost deterioration require fresh issuer evidence; loss alone is not an exit. 下一步：`FRESH_D2_BEFORE_HOLD_ADD_TRIM_OR_EXIT`。
 - **九丰能源 (605090.SH)** — `PORTFOLIO_REVIEW_REQUIRED` / `HIGH`：Current account weight is at/above the governed 15% concentration flag. 下一步：`PHASE3_TARGET_WEIGHT_AND_SIZING_REVIEW`。
-- **明阳科技 (920663.BJ)** — `REUNDERWRITE_REQUIRED` / `HIGH`：Latest price 11.8500 is at/below entry threshold 12.2100. 下一步：`FRESH_D2_BEFORE_ANY_BUY`。
+- **明阳科技 (920663.BJ)** — `REUNDERWRITE_REQUIRED` / `HIGH`：Latest price 11.7300 is at/below entry threshold 12.2100. 下一步：`FRESH_D2_BEFORE_ANY_BUY`。
 - **标普500ETF国泰 (159612.SZ)** — `REUNDERWRITE_REQUIRED` / `MEDIUM_HIGH`：Holding price 1.9870 is at/below research entry threshold 2.0000. 下一步：`FRESH_D2_AND_PORTFOLIO_FIT_BEFORE_ADD`。
 - **招商安泰债券A (217003.OF)** — `REUNDERWRITE_REQUIRED` / `MEDIUM_HIGH`：Holding price 1.3678 is at/below research entry threshold 1.3700. 下一步：`FRESH_D2_AND_PORTFOLIO_FIT_BEFORE_ADD`。
 - **汇川技术 (300124.SZ)** — `USER_ACTION_REVIEW` / `MEDIUM_HIGH`：Current decision-grade holding action is ADD. 下一步：`PORTFOLIO_AND_EXECUTION_VALIDATION`。
