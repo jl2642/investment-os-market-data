@@ -1,14 +1,14 @@
 # 股票投资助手｜Portfolio + Execution + AI Autonomous CURRENT
 
-- 数据水位：2026-12-07
+- 数据水位：2026-12-08
 - Target Weight Engine：true
 - Execution Validator：true
-- AI_AUTONOMOUS_1M NAV：1030488.80
-- AI现金：831456.80（80.7%）
+- AI_AUTONOMOUS_1M NAV：1031444.80
+- AI现金：831456.80（80.6%）
 - AI持仓数：2
-- AI累计收益：3.05%
+- AI累计收益：3.14%
 - AI最大回撤：-1.11%
-- AI部署阶段：第 59 个完整观察交易日 / POLICY_PROPOSAL_REVIEW_REQUIRED
+- AI部署阶段：第 60 个完整观察交易日 / POLICY_PROPOSAL_REVIEW_REQUIRED
 - AI累计 decision-grade D2：41
 - 已进入最终 deployment gate 区间
 - 高现金原因：INSUFFICIENT_ELIGIBLE_DEPLOYABLE_CAPACITY_UNDER_PORTFOLIO_CAPS
@@ -17,7 +17,7 @@
 
 ## Real 当前需要关注的执行建议
 
-- 当前没有需要执行验证的上市证券调仓。
+- 中证500ETF南方 (510500.SH) SELL 4000，状态 READY_FOR_USER_OR_VIRTUAL_EXECUTION。
 
 ## AI_AUTONOMOUS_1M
 
