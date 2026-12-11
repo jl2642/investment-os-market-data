@@ -1,8 +1,8 @@
 {
-  "run_id": "FMDL1BC_20260807T162152+0800",
-  "as_of_date": "2026-08-07",
-  "generated_at": "2026-08-07T16:21:52+08:00",
-  "adapter_version": "1.18.83",
+  "run_id": "FMDL1BC_20261211T105606+0800",
+  "as_of_date": "2026-12-10",
+  "generated_at": "2026-12-11T10:56:06+08:00",
+  "adapter_version": "1.20.42",
   "market_wide_source_function": "stock_zh_a_spot",
   "market_wide_provider": "sina_public",
   "market_wide_volume_unit": "SHARES",
@@ -15,13 +15,14 @@
       "industry_fill_ratio"
     ],
     "metrics": {
-      "row_count": 5539,
+      "row_count": 5583,
       "duplicate_count": 0,
       "symbol_valid_ratio": 1.0,
       "identity_fill_ratio": 1.0,
-      "industry_fill_ratio": 0.5827766744899802,
+      "industry_fill_ratio": 0.584811033494537,
       "listing_date_fill_ratio": 1.0,
       "lkg_row_ratio": 1.0,
+      "lkg_identity_retention": 0.999820884828945,
       "schema_error_examples": []
     },
     "gate_results": [
@@ -35,7 +36,7 @@
       {
         "gate_id": "minimum_row_count",
         "severity": "HARD",
-        "actual": 5539,
+        "actual": 5583,
         "expected": ">=4000",
         "passed": true
       },
@@ -70,7 +71,7 @@
       {
         "gate_id": "industry_fill_ratio",
         "severity": "SOFT",
-        "actual": 0.5827766744899802,
+        "actual": 0.584811033494537,
         "expected": ">=0.9",
         "passed": false
       },
@@ -94,17 +95,20 @@
       "maximum_unexplained_absolute_return_pct"
     ],
     "metrics": {
-      "row_count": 5539,
-      "universe_coverage_ratio": 1.0,
-      "traded_row_count": 5534,
+      "row_count": 5583,
+      "universe_coverage_ratio": 0.9992835393157801,
+      "snapshot_symbol_coverage_ratio": 1.0,
+      "priced_universe_symbol_count": 5579,
+      "unpriced_universe_symbol_count": 4,
+      "traded_row_count": 5579,
       "positive_close_ratio_for_traded_rows": 1.0,
       "negative_volume_rows": 0,
       "negative_turnover_rows": 0,
-      "maximum_return_reconciliation_difference_pp": 0.0004999999999963922,
+      "maximum_return_reconciliation_difference_pp": 0.0005000000000046079,
       "market_cap_fill_ratio": 0.0,
       "valuation_fill_ratio": 0.0,
-      "zero_turnover_ratio": 0.0009026900162484203,
-      "maximum_absolute_return_pct": 396.887,
+      "zero_turnover_ratio": 0.0008955758552749418,
+      "maximum_absolute_return_pct": 44.68,
       "schema_error_examples": []
     },
     "gate_results": [
@@ -118,7 +122,7 @@
       {
         "gate_id": "minimum_active_universe_coverage",
         "severity": "HARD",
-        "actual": 1.0,
+        "actual": 0.9992835393157801,
         "expected": ">=0.95",
         "passed": true
       },
@@ -153,7 +157,7 @@
       {
         "gate_id": "return_reconciliation",
         "severity": "HARD",
-        "actual": 0.0004999999999963922,
+        "actual": 0.0005000000000046079,
         "expected": "<=0.05",
         "passed": true
       },
@@ -174,14 +178,14 @@
       {
         "gate_id": "maximum_unexplained_absolute_return_pct",
         "severity": "SOFT",
-        "actual": 396.887,
+        "actual": 44.68,
         "expected": "<=35.0",
         "passed": false
       },
       {
         "gate_id": "maximum_zero_turnover_ratio",
         "severity": "SOFT",
-        "actual": 0.0009026900162484203,
+        "actual": 0.0008955758552749418,
         "expected": "<=0.15",
         "passed": true
       }
@@ -189,11 +193,17 @@
   },
   "source_warnings": [
     "primary_provider_unavailable: stock_zh_a_spot_em",
-    "attempt_1: ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
+    "attempt_1: Push2RateLimitError: 东方财富 push2 行情服务器断开了连接，通常是短时间内请求过多，当前 IP 被临时限流。首次限流一般约 5 分钟后恢复，反复触发后可能需要 40 分钟以上；等待期间不要重复调用东方财富的行情接口，否则会延长限流。",
+    "explicit_rate_limit_no_immediate_retry",
     "optional_source_unavailable",
     "volume_unit_source=SHARES; no lot multiplier applied",
-    "source_zero_price_rows_classified_as_suspended=000838.SZ,300246.SZ,300333.SZ,300862.SZ"
+    "unpriced_rows_not_confirmed_suspended=4",
+    "unpriced_symbol_examples=000972.SZ,002717.SZ,301611.SZ,689009.SH"
   ],
+  "identity_lkg": {
+    "mode": "CURRENT",
+    "universe_sha256": "85623446efe42923762807432dba1a033ba641d5da214221a8fc9ac4820f0374"
+  },
   "candidate_files": [
     "outputs/candidate/A_SHARE_UNIVERSE.csv",
     "outputs/candidate/DAILY_MARKET_SNAPSHOT.csv"
