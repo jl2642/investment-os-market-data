@@ -15,7 +15,7 @@
     "simulation_mutations": 0,
     "trade_authority": "NONE"
   },
-  "generated_at_utc": "2026-12-12T03:16:59+00:00",
+  "generated_at_utc": "2026-12-12T07:25:50+00:00",
   "input_identity": {
     "event_evidence_id": null,
     "financial_statement_watermark": "2026-11-10",
@@ -23,9 +23,9 @@
     "recommendation_generated_at_utc": "2026-12-11T15:57:43+00:00",
     "recommendation_state_id": "RECOMMENDATION_CURRENT_MARK_REBASED_965c3461b5ddd4bc",
     "surface_as_of_date": "2026-12-11",
-    "surface_id": "S3_PORTFOLIO_PRODUCT_SURFACE_fb4f60c9f9237f74"
+    "surface_id": "S3_PORTFOLIO_PRODUCT_SURFACE_95bafa2f05ef58b8"
   },
-  "lifecycle_id": "DECISION_LIFECYCLE_CURRENT_4e03a7d310425ddc",
+  "lifecycle_id": "DECISION_LIFECYCLE_CURRENT_3dd1a125de490e49",
   "orders": 0,
   "schema_version": "1.0.0",
   "status": "PASS_DECISION_LIFECYCLE",
@@ -711,9 +711,9 @@
       "current_action": "HOLD",
       "entry_price": 1.38,
       "expected_return": 0.03594232010904652,
-      "latest_price": 1.3939,
+      "latest_price": 1.394,
       "lifecycle_state": "HELD_CONCENTRATION_REVIEW",
-      "mark_expected_return": 0.03594232010904652,
+      "mark_expected_return": 0.03586800573888094,
       "mechanical_trigger_keys": [
         "PORTFOLIO_CONCENTRATION_ACTIVE"
       ],
@@ -870,12 +870,16 @@
       "current_action": "HOLD",
       "entry_price": 1.37,
       "expected_return": 0.044884873214806165,
-      "latest_price": 1.3724,
-      "lifecycle_state": "HELD_HOLD",
-      "mark_expected_return": 0.044884873214806165,
-      "mechanical_trigger_keys": [],
+      "latest_price": 1.3695,
+      "lifecycle_state": "HELD_PRICE_REUNDERWRITE",
+      "mark_expected_return": 0.04709748083242049,
+      "mechanical_trigger_keys": [
+        "HOLD_PRICE_REOPEN_CONDITION_MET"
+      ],
       "monitoring_flags": [],
-      "new_trigger_keys": [],
+      "new_trigger_keys": [
+        "HOLD_PRICE_REOPEN_CONDITION_MET"
+      ],
       "orders": 0,
       "position_state": "HELD",
       "price_as_of": null,
@@ -2628,8 +2632,8 @@
     "held_subject_count": 23,
     "material_event_trigger_count": 0,
     "portfolio_review_required_count": 2,
-    "reunderwrite_required_count": 7,
-    "review_queue_count": 17,
+    "reunderwrite_required_count": 8,
+    "review_queue_count": 18,
     "semantic_watch_clause_count": 553,
     "subject_count": 64,
     "user_action_review_count": 8,
