@@ -24,7 +24,7 @@
 | 159352.SZ A500ETF南方 | REAL | HOLD | 1.08 | 25.7% | HOLDING_REUNDERWRITE_REQUIRED |
 | 159612.SZ 标普500ETF国泰 | REAL | HOLD | 1.94 | 12.1% | — |
 | 159655.SZ 标普500ETF华夏 | REAL | HOLD | 1.89 | 13.0% | — |
-| 217003.OF 招商安泰债券A | REAL | HOLD | 1.37 | 4.5% | PRICE_BLOCKED |
+| 217003.OF 招商安泰债券A | REAL | HOLD | 1.37 | 4.7% | PRICE_BLOCKED |
 | 300012.SZ 华测检测 | SIMULATION | HOLD | 16.57 | 3.5% | PRICE_BLOCKED |
 | 300750.SZ 宁德时代 | SIMULATION | HOLD | 206.34 | 111.9% | RESEARCH_REFRESH_PENDING |
 | 600036.SH 招商银行 | SIMULATION | HOLD | 42.51 | 5.9% | PRICE_BLOCKED |
@@ -37,7 +37,7 @@
 
 ## 2. 组合表现与再承销队列
 
-- REAL：总资产 699,614.00；账户累计收益 —；持仓数 8。
+- REAL：总资产 699,410.05；账户累计收益 —；持仓数 8。
 - SIMULATION：总资产 976,512.79；账户累计收益 -24,548.06；持仓数 16。
 
 ## 3. 新资本机会
