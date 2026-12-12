@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-10T02:07:25+00:00",
+  "as_of": "2026-12-12T03:03:28+00:00",
   "consumer_policy": {
     "ai_book_near_gate_refresh": "AUTO_ROUTED_TO_CHATGPT_NATIVE_SEMANTIC_D2_WITHOUT_MANUAL_D1_D2_DISPATCH",
     "bounded_batch_size": 3,
@@ -27,127 +27,7 @@
       "backlog_reason": "UNFINISHED_EVIDENCE_READY_SEMANTIC_D2",
       "baseline_source_count": 0,
       "candidate_membership_mutation_authorized": false,
-      "carried_forward_from_d1_state_id": "RESEARCH_QUEUE_D1_CURRENT_b3a529007624f529",
-      "d1_disposition": "ADVANCE_TO_D2_HOLDING_REUNDERWRITE",
-      "d1_rank": 10,
-      "d2_questions": [
-        "Re-test the existing thesis against latest filings and cash flow; decide HOLD, ADD, TRIM or EXIT without treating losses as automatic exit.",
-        "Normalize earnings and cash flow using the latest primary financial disclosures.",
-        "Build an explicit valuation range and identify what expectations are embedded in the current price.",
-        "Define the first-rejection test and the evidence that would invalidate the thesis."
-      ],
-      "decision_mutation_authorized": false,
-      "first_rejection": "Reject old ADD authority until current issuer evidence and normalized valuation are re-underwritten.",
-      "input_watermark": "e8d0795a13e97d9b4406726fb635587e09a1c751f7ad8eddaf313e8b3dcd3cbb",
-      "last_attempt_at": "2026-12-04T18:29:20+00:00",
-      "order_generation_authorized": false,
-      "primary_source_count": 20,
-      "real_account_mutation_authorized": false,
-      "security_id": "601899.SH",
-      "security_name": "紫金矿业",
-      "semantic_input_watermark": "f18877c8b34faba76da7fa6ab311009b05d0193c70b32744a0b6ee4f7692ea31",
-      "semantic_research_owner": "CHATGPT_NATIVE_D2_RESEARCH_AND_UNDERWRITING_CONSUMER",
-      "semantic_research_required": false,
-      "semantic_reuse_source": null,
-      "simulation_mutation_authorized": false,
-      "source_inventory_evidence_files": [
-        "investment_os_runtime/40_EVIDENCE_AND_LINEAGE/RESEARCH_QUEUE_D2/RESEARCH_QUEUE_D2_EVIDENCE_20261204T182920Z.json"
-      ],
-      "source_inventory_status": "DURABLE_DISCOVERY_RECORDS_PRESENT",
-      "status": "D2_RESEARCH_COMPLETE",
-      "trade_authority": "NONE",
-      "research_disposition": "HOLD_RESEARCH_COMPLETE_COMMODITY_NORMALIZATION_NO_ADD_DOWNSIDE_GATE",
-      "semantic_artifact": "investment_os_runtime/40_EVIDENCE_AND_LINEAGE/RESEARCH_QUEUE_D2/D2_RESEARCH_601899_20261210_R2.json",
-      "first_rejection_test": "FAIL_INCREMENTAL_CAPITAL_DOWNSIDE_GATE; existing operating thesis not falsified; HOLD no ADD",
-      "next_gate": "Re-underwrite on verified price at or below 23.4239, commodity regime, acquisition consolidation, or capital commitment evidence; no automatic trade.",
-      "evidence_gap": {
-        "material": false,
-        "missing": null,
-        "manual_user_input_required": false,
-        "monitoring": "Sufficient for bounded HOLD/no ADD; mine-level NAV, full post-acquisition consolidated debt, 2027 volume/cost forecasts, rigorous peer median and latest exact diluted share count not confirmed. Not sufficient for aggressive incremental capital or unconditional BUY. Latest visible issuer disclosure index Dec3, not exhaustive."
-      },
-      "underwriting": {
-        "current_price": 24.8,
-        "price_as_of": "2026-12-09",
-        "price_basis": "A_SHARE_FULL_MARKET_TRADED_VALID; portfolio mark 2026-12-08 remains older, not used as newer official account mark",
-        "entry_price": 23.423944476576054,
-        "formal_buy_entry_price_10pct": 26.956596035543402,
-        "formal_downside_entry_price": 23.423944476576054,
-        "preferred_entry_price_15pct": 23.423944476576054,
-        "confidence": "MEDIUM",
-        "valuation_method": "COMMODITY_NORMALIZED_PARENT_PROFIT_PE_SCENARIOS",
-        "normalized_earnings_basis": {
-          "metric": "2027 normalized attributable profit RMB100m divided by 266 hundred million shares",
-          "net_profit_rmb_100m": [
-            450,
-            650,
-            850
-          ],
-          "shares_rmb_100m": 266,
-          "pe": [
-            9,
-            12,
-            14
-          ],
-          "rationale": "2025 attributable profit about RMB51.8bn; 2026 9M RMB57.526bn versus 37.864bn; TTM approximately 71.46bn. 9M recurring RMB55.842bn. Use 2027 normalized parent profit RMB45/65/85bn on rounded 26.6bn shares (9M basic EPS 2.163; Q3 share capital RMB2.659bn; do not assume cancellation of employee-plan repurchases; conversion/options may dilute). In 9M gold ingot/concentrate and three mined copper product sales approximate RMB125bn before internal eliminations using disclosed volumes/prices. A 20% decline at same volumes implies about RMB25bn 9M gross revenue pressure, not equal to parent earnings loss; costs, taxes, minority ownership, hedges and volumes vary. Bear below 2025 profit, base below TTM, bull assumes continued expansion at supportive prices but below some external 2027 forecasts. PE 9/12/14 judgmental cross-cycle sensitivities, not measured peer medians; lower than old premium 9.5/12.75/15 on base/bull. No dividend or fees; no separately added resource NAV. Chifeng acquired 25.85% ownership and control October22, no full subsidiary earnings attributed to parent; no precise incremental earnings claimed."
-        },
-        "scenarios": [
-          {
-            "name": "BEAR",
-            "normalized_attributable_profit_rmb_100m": 450,
-            "eps": 1.6917293233082706,
-            "valuation_multiple_pe": 9,
-            "value_per_share": 15.225563909774436,
-            "probability": 0.25
-          },
-          {
-            "name": "BASE",
-            "normalized_attributable_profit_rmb_100m": 650,
-            "eps": 2.443609022556391,
-            "valuation_multiple_pe": 12,
-            "value_per_share": 29.32330827067669,
-            "probability": 0.5
-          },
-          {
-            "name": "BULL",
-            "normalized_attributable_profit_rmb_100m": 850,
-            "eps": 3.1954887218045114,
-            "valuation_multiple_pe": 14,
-            "value_per_share": 44.73684210526316,
-            "probability": 0.25
-          }
-        ],
-        "probability_weighted_value": 29.652255639097746,
-        "expected_return": 0.19565546931845734,
-        "bear_downside": -0.38606597138006304,
-        "action": "HOLD",
-        "catalysts": [
-          "Kamoa production recovery and Junuo ramp convert into sustainable attributable cash flow",
-          "Chifeng integration improves attributable production and returns after minority ownership and acquisition funding",
-          "Copper/gold prices and mine costs support normalized earnings without leverage deterioration"
-        ],
-        "kill_thesis": [
-          "Sustained gold/copper price reset together with production/cost misses lowers normalized earnings materially below RMB45bn",
-          "Major operational/permitting/geopolitical loss or repeated delays impair mine economics",
-          "Post-acquisition leverage and capital commitments materially impair cash generation or returns; CFO no longer covers maintenance and debt service"
-        ]
-      },
-      "semantic_completed_at": "2026-12-10T02:07:25+00:00",
-      "verified_official_primary_count": 4,
-      "source_d2_state_id": "RESEARCH_QUEUE_D2_CURRENT_85956d067cc2a03b",
-      "source_d1_state_id": "RESEARCH_QUEUE_D1_CURRENT_90a895b2d8ac5cd1",
-      "source_discovery_mode": "CHATGPT_NATIVE_D2_RESEARCH_AND_UNDERWRITING_CONSUMER",
-      "manual_user_input_required": false
-    },
-    {
-      "ai_book_auto_reunderwrite": false,
-      "ai_book_reunderwrite_reason": null,
-      "archetype": "HOLDING_REUNDERWRITE",
-      "attempt_count": 1,
-      "backlog_reason": "UNFINISHED_EVIDENCE_READY_SEMANTIC_D2",
-      "baseline_source_count": 0,
-      "candidate_membership_mutation_authorized": false,
-      "carried_forward_from_d1_state_id": "RESEARCH_QUEUE_D1_CURRENT_b3a529007624f529",
+      "carried_forward_from_d1_state_id": "RESEARCH_QUEUE_D1_CURRENT_16fa88d18961fd46",
       "d1_disposition": "ADVANCE_TO_D2_HOLDING_REUNDERWRITE",
       "d1_rank": 10,
       "d2_questions": [
@@ -180,8 +60,47 @@
     {
       "ai_book_auto_reunderwrite": false,
       "ai_book_reunderwrite_reason": null,
+      "archetype": "DEFENSIVE_STABILITY",
+      "attempt_count": 2,
+      "backlog_reason": "UNFINISHED_EVIDENCE_READY_SEMANTIC_D2",
+      "baseline_source_count": 0,
+      "candidate_membership_mutation_authorized": false,
+      "carried_forward_from_d1_state_id": "RESEARCH_QUEUE_D1_CURRENT_16fa88d18961fd46",
+      "d1_disposition": "ADVANCE_TO_D2_FAST_TRIAGE",
+      "d1_rank": 1,
+      "d2_questions": [
+        "Test balance-sheet resilience, cash conversion and sustainable shareholder return.",
+        "Compare the opportunity with lower-risk defensive and cash alternatives.",
+        "Normalize earnings and cash flow using the latest primary financial disclosures.",
+        "Build an explicit valuation range and identify what expectations are embedded in the current price.",
+        "Define the first-rejection test and the evidence that would invalidate the thesis."
+      ],
+      "decision_mutation_authorized": false,
+      "first_rejection": "Reject D2 promotion if balance-sheet, cash-conversion or normalized-return evidence does not support the defensive label.",
+      "input_watermark": "7360c606ba84403f5c9066b319ef288ba3e7a8675de6de7cb2b9f5227535f526",
+      "last_attempt_at": "2026-12-11T15:44:03+00:00",
+      "order_generation_authorized": false,
+      "primary_source_count": 20,
+      "real_account_mutation_authorized": false,
+      "security_id": "000538.SZ",
+      "security_name": "云南白药",
+      "semantic_input_watermark": "ca8fc70fd192dfd1a2107487e4e57abcdd98106dc118b9408252103e4fa89836",
+      "semantic_research_owner": "CHATGPT_NATIVE_D2_RESEARCH_AND_UNDERWRITING_CONSUMER",
+      "semantic_research_required": true,
+      "semantic_reuse_source": null,
+      "simulation_mutation_authorized": false,
+      "source_inventory_evidence_files": [
+        "investment_os_runtime/40_EVIDENCE_AND_LINEAGE/RESEARCH_QUEUE_D2/RESEARCH_QUEUE_D2_EVIDENCE_20261211T154403Z.json"
+      ],
+      "source_inventory_status": "DURABLE_DISCOVERY_RECORDS_PRESENT",
+      "status": "PRIMARY_EVIDENCE_DISCOVERED_SEMANTIC_RESEARCH_PENDING",
+      "trade_authority": "NONE"
+    },
+    {
+      "ai_book_auto_reunderwrite": false,
+      "ai_book_reunderwrite_reason": null,
       "archetype": "HOLDING_REUNDERWRITE",
-      "attempt_count": 4,
+      "attempt_count": 2,
       "baseline_source_count": 0,
       "candidate_membership_mutation_authorized": false,
       "d1_disposition": "ADVANCE_TO_D2_HOLDING_REUNDERWRITE",
@@ -194,8 +113,8 @@
       ],
       "decision_mutation_authorized": false,
       "first_rejection": "Reject old ADD authority until current issuer evidence and normalized valuation are re-underwritten.",
-      "input_watermark": "732f3c815419f349537151e7b3cfbc9472376ca75b3d9dece021dca7f71dd9f3",
-      "last_attempt_at": "2026-12-10T01:21:31+00:00",
+      "input_watermark": "4b8ceb2e7ded9d4752655fd432325fdc6bc81f80478acd5ecf83e72f479de21f",
+      "last_attempt_at": "2026-12-12T03:03:28+00:00",
       "order_generation_authorized": false,
       "primary_source_count": 0,
       "real_account_mutation_authorized": false,
@@ -213,17 +132,17 @@
     }
   ],
   "schema_version": "1.1.0",
-  "source_d1_state_id": "RESEARCH_QUEUE_D1_CURRENT_97e2cc9f16d7b125",
-  "state_id": "RESEARCH_QUEUE_D2_CURRENT_edc91a440a3adf7e",
+  "source_d1_state_id": "RESEARCH_QUEUE_D1_CURRENT_a19dfb2099075172",
+  "state_id": "RESEARCH_QUEUE_D2_CURRENT_069e5a2c312c143b",
   "status": "D2_AUTO_CONSUMER_ACTIVE_BACKLOG_PENDING",
   "summary": {
     "ai_book_auto_reunderwrite_pending_count": 0,
     "batch_capacity": 3,
     "blocked_count": 1,
-    "completed_count": 1,
+    "completed_count": 0,
     "hold_evidence_gap_count": 0,
     "manual_trigger_required": false,
-    "pending_count": 2,
+    "pending_count": 3,
     "provider_incident_active": false,
     "reused_completed_count": 0,
     "routed_count": 3
