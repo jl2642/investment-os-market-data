@@ -28,35 +28,35 @@
       "domain_id": "A_SHARE_FULL_MARKET",
       "exchange_session_aligned": false,
       "exchange_session_reference_date": "2026-12-11",
-      "health": "CURRENT",
+      "health": "LATEST_ATTEMPT_FAILED_CURRENT_PRESERVED",
       "latest_attempt": {
-        "advance_current_requested": true,
-        "data_watermark": "2026-12-11",
+        "advance_current_requested": false,
+        "data_watermark": "",
         "domain_id": "A_SHARE_FULL_MARKET",
         "fail_closed": true,
-        "note": null,
+        "note": "Workflow failed before a QC-passed Current pointer could advance",
         "orders": 0,
         "protected_mutations": {
           "candidate_membership": 0,
           "real_account": 0,
           "simulation": 0
         },
-        "published_at_utc": "2026-12-11T15:46:39Z",
-        "qc_status": "PASS_CHAIN_COHERENT",
+        "published_at_utc": "2026-12-12T01:19:39Z",
+        "qc_status": "failure",
         "schema_version": "1.0.0",
-        "source_branch": "automation/fmdl-daily-48816276874-a1",
-        "source_commit_sha": "a4af6d7cff937313208c89b4923f9211b9bfc123",
+        "source_branch": "main",
+        "source_commit_sha": "bc4986e40b0393b2efbe57740653f9850f4734a8",
         "source_run_attempt": 1,
-        "source_run_id": "48816276874",
-        "source_workflow": "FMDL Daily A-share Governed Production",
-        "status": "PASS",
+        "source_run_id": "48910881491",
+        "source_workflow": "FMDL 2B-4 governed multi-session recovery",
+        "status": "FAIL",
         "trade_authority": "NONE",
-        "watermark_sort_key": "2026-12-11"
+        "watermark_sort_key": ""
       },
       "latest_attempt_age_calendar_days": 0,
       "runtime_role": "PRIMARY_CHAIN",
       "stale_threshold_calendar_days": 5,
-      "watermark_age_calendar_days": 0
+      "watermark_age_calendar_days": 1
     },
     {
       "blocks_primary_investment_chain": false,
@@ -110,10 +110,10 @@
         "trade_authority": "NONE",
         "watermark_sort_key": "2026-12-04"
       },
-      "latest_attempt_age_calendar_days": 7,
+      "latest_attempt_age_calendar_days": 8,
       "runtime_role": "AUXILIARY_OR_LEGACY",
       "stale_threshold_calendar_days": 10,
-      "watermark_age_calendar_days": 7
+      "watermark_age_calendar_days": 8
     },
     {
       "blocks_primary_investment_chain": false,
@@ -167,10 +167,10 @@
         "trade_authority": "NONE",
         "watermark_sort_key": "2026-12-10"
       },
-      "latest_attempt_age_calendar_days": 0,
+      "latest_attempt_age_calendar_days": 1,
       "runtime_role": "SUPPORTING_NON_BLOCKING",
       "stale_threshold_calendar_days": 5,
-      "watermark_age_calendar_days": 1
+      "watermark_age_calendar_days": 2
     },
     {
       "blocks_primary_investment_chain": true,
@@ -197,7 +197,7 @@
         "watermark_sort_key": "2026-12-11"
       },
       "domain_id": "DECISION_LIFECYCLE",
-      "exchange_session_aligned": true,
+      "exchange_session_aligned": false,
       "exchange_session_reference_date": "2026-12-11",
       "health": "CURRENT",
       "latest_attempt": {
@@ -224,10 +224,10 @@
         "trade_authority": "NONE",
         "watermark_sort_key": "2026-12-11"
       },
-      "latest_attempt_age_calendar_days": 0,
+      "latest_attempt_age_calendar_days": 1,
       "runtime_role": "PRIMARY_CHAIN",
       "stale_threshold_calendar_days": 5,
-      "watermark_age_calendar_days": 0
+      "watermark_age_calendar_days": 1
     },
     {
       "blocks_primary_investment_chain": false,
@@ -281,10 +281,10 @@
         "trade_authority": "NONE",
         "watermark_sort_key": "2026-11-10"
       },
-      "latest_attempt_age_calendar_days": 30,
+      "latest_attempt_age_calendar_days": 31,
       "runtime_role": "AUXILIARY_OR_LEGACY",
       "stale_threshold_calendar_days": 120,
-      "watermark_age_calendar_days": 31
+      "watermark_age_calendar_days": 32
     },
     {
       "blocks_primary_investment_chain": false,
@@ -311,7 +311,7 @@
         "watermark_sort_key": "2026-12-11"
       },
       "domain_id": "FINANCIAL_VALUATION_CONTEXT",
-      "exchange_session_aligned": true,
+      "exchange_session_aligned": false,
       "exchange_session_reference_date": "2026-12-11",
       "health": "CURRENT",
       "latest_attempt": {
@@ -338,10 +338,10 @@
         "trade_authority": "NONE",
         "watermark_sort_key": "2026-12-11"
       },
-      "latest_attempt_age_calendar_days": 0,
+      "latest_attempt_age_calendar_days": 1,
       "runtime_role": "AUXILIARY_OR_LEGACY",
       "stale_threshold_calendar_days": 7,
-      "watermark_age_calendar_days": 0
+      "watermark_age_calendar_days": 1
     },
     {
       "blocks_primary_investment_chain": false,
@@ -395,10 +395,10 @@
         "trade_authority": "NONE",
         "watermark_sort_key": "2026-08-28T06:08:10Z"
       },
-      "latest_attempt_age_calendar_days": 102,
+      "latest_attempt_age_calendar_days": 103,
       "runtime_role": "AUXILIARY_OR_LEGACY",
       "stale_threshold_calendar_days": null,
-      "watermark_age_calendar_days": 105
+      "watermark_age_calendar_days": 106
     },
     {
       "blocks_primary_investment_chain": true,
@@ -452,10 +452,10 @@
         "trade_authority": "NONE",
         "watermark_sort_key": "2026-12-11T15:57:43+00:00"
       },
-      "latest_attempt_age_calendar_days": 0,
+      "latest_attempt_age_calendar_days": 1,
       "runtime_role": "PRIMARY_CHAIN",
       "stale_threshold_calendar_days": null,
-      "watermark_age_calendar_days": 0
+      "watermark_age_calendar_days": 1
     },
     {
       "blocks_primary_investment_chain": false,
@@ -509,10 +509,10 @@
         "trade_authority": "NONE",
         "watermark_sort_key": "2026-08-31T14:59:08+00:00"
       },
-      "latest_attempt_age_calendar_days": 102,
+      "latest_attempt_age_calendar_days": 103,
       "runtime_role": "AUXILIARY_OR_LEGACY",
       "stale_threshold_calendar_days": null,
-      "watermark_age_calendar_days": 102
+      "watermark_age_calendar_days": 103
     },
     {
       "blocks_primary_investment_chain": true,
@@ -566,10 +566,10 @@
         "trade_authority": "NONE",
         "watermark_sort_key": "2026-12-11T15:50:08+00:00"
       },
-      "latest_attempt_age_calendar_days": 0,
+      "latest_attempt_age_calendar_days": 1,
       "runtime_role": "PRIMARY_CHAIN",
       "stale_threshold_calendar_days": null,
-      "watermark_age_calendar_days": 0
+      "watermark_age_calendar_days": 1
     },
     {
       "blocks_primary_investment_chain": false,
@@ -623,10 +623,10 @@
         "trade_authority": "NONE",
         "watermark_sort_key": "2026-08-28"
       },
-      "latest_attempt_age_calendar_days": 102,
+      "latest_attempt_age_calendar_days": 103,
       "runtime_role": "AUXILIARY_OR_LEGACY",
       "stale_threshold_calendar_days": 5,
-      "watermark_age_calendar_days": 105
+      "watermark_age_calendar_days": 106
     },
     {
       "blocks_primary_investment_chain": true,
@@ -653,7 +653,7 @@
         "watermark_sort_key": "2026-12-11"
       },
       "domain_id": "PORTFOLIO_EXECUTION_SIMULATION",
-      "exchange_session_aligned": true,
+      "exchange_session_aligned": false,
       "exchange_session_reference_date": "2026-12-11",
       "health": "CURRENT",
       "latest_attempt": {
@@ -680,10 +680,10 @@
         "trade_authority": "NONE",
         "watermark_sort_key": "2026-12-11"
       },
-      "latest_attempt_age_calendar_days": 0,
+      "latest_attempt_age_calendar_days": 1,
       "runtime_role": "PRIMARY_CHAIN",
       "stale_threshold_calendar_days": 5,
-      "watermark_age_calendar_days": 0
+      "watermark_age_calendar_days": 1
     },
     {
       "blocks_primary_investment_chain": true,
@@ -710,7 +710,7 @@
         "watermark_sort_key": "2026-12-11"
       },
       "domain_id": "PORTFOLIO_MARKS",
-      "exchange_session_aligned": true,
+      "exchange_session_aligned": false,
       "exchange_session_reference_date": "2026-12-11",
       "health": "CURRENT",
       "latest_attempt": {
@@ -737,10 +737,10 @@
         "trade_authority": "NONE",
         "watermark_sort_key": "2026-12-11"
       },
-      "latest_attempt_age_calendar_days": 0,
+      "latest_attempt_age_calendar_days": 1,
       "runtime_role": "PRIMARY_CHAIN",
       "stale_threshold_calendar_days": 5,
-      "watermark_age_calendar_days": 0
+      "watermark_age_calendar_days": 1
     },
     {
       "blocks_primary_investment_chain": true,
@@ -767,7 +767,7 @@
         "watermark_sort_key": "2026-12-11"
       },
       "domain_id": "PORTFOLIO_PRODUCT_SURFACE",
-      "exchange_session_aligned": true,
+      "exchange_session_aligned": false,
       "exchange_session_reference_date": "2026-12-11",
       "health": "CURRENT",
       "latest_attempt": {
@@ -794,10 +794,10 @@
         "trade_authority": "NONE",
         "watermark_sort_key": "2026-12-11"
       },
-      "latest_attempt_age_calendar_days": 0,
+      "latest_attempt_age_calendar_days": 1,
       "runtime_role": "PRIMARY_CHAIN",
       "stale_threshold_calendar_days": 5,
-      "watermark_age_calendar_days": 0
+      "watermark_age_calendar_days": 1
     },
     {
       "blocks_primary_investment_chain": false,
@@ -851,10 +851,10 @@
         "trade_authority": "NONE",
         "watermark_sort_key": "2026-08-31T14:59:56+00:00"
       },
-      "latest_attempt_age_calendar_days": 102,
+      "latest_attempt_age_calendar_days": 103,
       "runtime_role": "AUXILIARY_OR_LEGACY",
       "stale_threshold_calendar_days": null,
-      "watermark_age_calendar_days": 102
+      "watermark_age_calendar_days": 103
     },
     {
       "blocks_primary_investment_chain": true,
@@ -908,10 +908,10 @@
         "trade_authority": "NONE",
         "watermark_sort_key": "2026-12-11T15:54:19+00:00"
       },
-      "latest_attempt_age_calendar_days": 0,
+      "latest_attempt_age_calendar_days": 1,
       "runtime_role": "PRIMARY_CHAIN",
       "stale_threshold_calendar_days": 10,
-      "watermark_age_calendar_days": 0
+      "watermark_age_calendar_days": 1
     },
     {
       "blocks_primary_investment_chain": false,
@@ -944,7 +944,7 @@
         "trade_authority": "NONE",
         "watermark_sort_key": "2026-12-10"
       },
-      "latest_attempt_age_calendar_days": 0,
+      "latest_attempt_age_calendar_days": 1,
       "runtime_role": "SUPPORTING_NON_BLOCKING",
       "stale_threshold_calendar_days": 10,
       "watermark_age_calendar_days": null
@@ -1001,10 +1001,10 @@
         "trade_authority": "NONE",
         "watermark_sort_key": "2026-12-10"
       },
-      "latest_attempt_age_calendar_days": 0,
+      "latest_attempt_age_calendar_days": 1,
       "runtime_role": "SUPPORTING_NON_BLOCKING",
       "stale_threshold_calendar_days": 10,
-      "watermark_age_calendar_days": 1
+      "watermark_age_calendar_days": 2
     },
     {
       "blocks_primary_investment_chain": false,
@@ -1058,10 +1058,10 @@
         "trade_authority": "NONE",
         "watermark_sort_key": "2026-08-31T22:17:20+00:00"
       },
-      "latest_attempt_age_calendar_days": 102,
+      "latest_attempt_age_calendar_days": 103,
       "runtime_role": "AUXILIARY_OR_LEGACY",
       "stale_threshold_calendar_days": null,
-      "watermark_age_calendar_days": 102
+      "watermark_age_calendar_days": 103
     },
     {
       "blocks_primary_investment_chain": false,
@@ -1115,10 +1115,10 @@
         "trade_authority": "NONE",
         "watermark_sort_key": "2026-08-31T22:17:20+00:00"
       },
-      "latest_attempt_age_calendar_days": 102,
+      "latest_attempt_age_calendar_days": 103,
       "runtime_role": "AUXILIARY_OR_LEGACY",
       "stale_threshold_calendar_days": null,
-      "watermark_age_calendar_days": 102
+      "watermark_age_calendar_days": 103
     },
     {
       "blocks_primary_investment_chain": false,
@@ -1172,13 +1172,13 @@
         "trade_authority": "NONE",
         "watermark_sort_key": "2026-12-10"
       },
-      "latest_attempt_age_calendar_days": 0,
+      "latest_attempt_age_calendar_days": 1,
       "runtime_role": "SUPPORTING_NON_BLOCKING",
       "stale_threshold_calendar_days": 5,
-      "watermark_age_calendar_days": 1
+      "watermark_age_calendar_days": 2
     }
   ],
-  "generated_at_utc": "2026-12-11T16:24:26Z",
+  "generated_at_utc": "2026-12-12T01:19:39Z",
   "orders": 0,
   "schema_version": "1.0.0",
   "staleness_basis": "EXCHANGE_SESSION_REFERENCE_WITH_CALENDAR_FALLBACK",
