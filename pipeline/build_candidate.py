@@ -19,7 +19,8 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from ingestion.akshare import fetch_a_share_bundle  # noqa: E402
-from pipeline.common import file_sha256, iso_shanghai, latest_completed_trade_date, now_shanghai, write_json  # noqa: E402
+from pipeline.common import file_sha256, iso_shanghai, now_shanghai, write_json  # noqa: E402
+from pipeline.spot_session import infer, trade_sessions  # noqa: E402
 from pipeline.normalize import normalize_a_share_bundle  # noqa: E402
 from pipeline.quality import DatasetQuality, evaluate_snapshot, evaluate_universe  # noqa: E402
 
@@ -210,8 +211,11 @@ def main() -> int:
     generated_at = iso_shanghai(generated_dt)
     run_id = generated_dt.strftime("FMDL1BC_%Y%m%dT%H%M%S%z")
     bundle = fetch_a_share_bundle()
-    as_of = latest_completed_trade_date(bundle.trade_calendar.data, generated_dt)
-    normalized = normalize_a_share_bundle(bundle, as_of_date=as_of, source_timestamp=generated_at)
+    dates = trade_sessions(bundle.trade_calendar.data)
+    spot_start, spot_end = bundle.spot.capture_start, bundle.spot.capture_end
+    as_of = infer(bundle.spot.function, spot_start, spot_end, dates)
+    retrieved_at = iso_shanghai(spot_end)
+    normalized = normalize_a_share_bundle(bundle, as_of_date=as_of, source_timestamp=retrieved_at)
 
     candidate_dir = root / "outputs/candidate"
     raw_dir = root / "datasets/raw" / as_of.isoformat() / run_id
@@ -231,7 +235,7 @@ def main() -> int:
 
     raw_hash = file_sha256(raw_spot_path)
     universe_sources = [
-        _source_entry(bundle.spot, bundle.adapter_version, generated_at, raw_hash),
+        _source_entry(bundle.spot, bundle.adapter_version, retrieved_at, raw_hash),
         _source_entry(bundle.sh_main, bundle.adapter_version, generated_at),
         _source_entry(bundle.sh_star, bundle.adapter_version, generated_at),
         _source_entry(bundle.sz_a, bundle.adapter_version, generated_at),
@@ -274,7 +278,7 @@ def main() -> int:
         path=snapshot_path,
         frame=normalized.snapshot,
         quality=snapshot_quality,
-        sources=[_source_entry(bundle.spot, bundle.adapter_version, generated_at, raw_hash)],
+        sources=[_source_entry(bundle.spot, bundle.adapter_version, retrieved_at, raw_hash)],
         limitations=[
             volume_limitation,
             valuation_limitation,
@@ -291,6 +295,12 @@ def main() -> int:
         "adapter_version": bundle.adapter_version,
         "market_wide_source_function": bundle.spot.function,
         "market_wide_provider": _provider_id(bundle.spot.function),
+        "spot_capture": {
+            "basis": "BOUNDED_SPOT_INFERENCE_PROVIDER_DATE_UNAVAILABLE",
+            "capture_start": spot_start.isoformat(),
+            "capture_end": spot_end.isoformat(),
+            "snapshot_sha256": file_sha256(snapshot_path),
+        },
         "market_wide_volume_unit": bundle.spot.volume_unit,
         "universe": _quality_payload(universe_quality),
         "snapshot": _quality_payload(snapshot_quality),
