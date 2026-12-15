@@ -1,14 +1,14 @@
 # 股票投资助手｜Portfolio + Execution + AI Autonomous CURRENT
 
-- 数据水位：2026-12-11
+- 数据水位：2026-12-15
 - Target Weight Engine：true
 - Execution Validator：true
-- AI_AUTONOMOUS_1M NAV：1032173.80
-- AI现金：831456.80（80.6%）
+- AI_AUTONOMOUS_1M NAV：1033356.80
+- AI现金：831456.80（80.5%）
 - AI持仓数：2
-- AI累计收益：3.22%
+- AI累计收益：3.34%
 - AI最大回撤：-1.11%
-- AI部署阶段：第 62 个完整观察交易日 / POLICY_PROPOSAL_REVIEW_REQUIRED
+- AI部署阶段：第 63 个完整观察交易日 / POLICY_PROPOSAL_REVIEW_REQUIRED
 - AI累计 decision-grade D2：41
 - 已进入最终 deployment gate 区间
 - 高现金原因：INSUFFICIENT_ELIGIBLE_DEPLOYABLE_CAPACITY_UNDER_PORTFOLIO_CAPS
