@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from datetime import datetime
+from zoneinfo import ZoneInfo
 from importlib.metadata import PackageNotFoundError, version
 import time
 from typing import Callable
@@ -18,6 +20,8 @@ class SourceCall:
     warnings: list[str] = field(default_factory=list)
     retries: int = 0
     volume_unit: str = "NOT_APPLICABLE"
+    capture_start: datetime | None = None
+    capture_end: datetime | None = None
 
 
 @dataclass
@@ -44,7 +48,9 @@ def _call_with_retry(
     last_error: Exception | None = None
     for attempt in range(attempts):
         try:
+            start = datetime.now(ZoneInfo("Asia/Shanghai"))
             data = call()
+            end = datetime.now(ZoneInfo("Asia/Shanghai"))
             if data is None or not isinstance(data, pd.DataFrame):
                 raise TypeError(f"{function_name} did not return a DataFrame")
             if data.empty:
@@ -55,6 +61,8 @@ def _call_with_retry(
                 warnings=warnings,
                 retries=attempt,
                 volume_unit=volume_unit,
+                capture_start=start,
+                capture_end=end,
             )
         except Exception as exc:
             last_error = exc

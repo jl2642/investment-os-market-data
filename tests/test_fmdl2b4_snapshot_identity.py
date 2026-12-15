@@ -145,3 +145,29 @@ def test_freshness_weekend_uses_most_recent_completed_session(monkeypatch) -> No
     current = datetime(2026, 8, 8, 12, 0, tzinfo=ZoneInfo("Asia/Shanghai"))
     assert freshness.latest_completed_trade_date(current) == "2026-08-07"
     assert freshness.acceptable_completed_trade_dates(current) == ["2026-08-07"]
+
+
+@pytest.mark.parametrize("start,finish,expected", [
+    ("2026-12-11T10:56:06+08:00", "2026-12-11T10:56:07+08:00", None),
+    ("2026-12-15T15:02:53+08:00", "2026-12-15T15:02:54+08:00", None),
+    ("2026-12-14T20:11:04+08:00", "2026-12-14T20:12:00+08:00", "2026-12-14"),
+    ("2026-12-15T17:30:00+08:00", "2026-12-15T17:32:00+08:00", "2026-12-15"),
+    ("2026-12-15T07:30:00+08:00", "2026-12-15T07:31:00+08:00", "2026-12-14"),
+    ("2026-12-15T07:59:00+08:00", "2026-12-15T08:00:00+08:00", None),
+    ("2026-12-15T15:29:59+08:00", "2026-12-15T15:30:01+08:00", None),
+    ("2026-12-12T17:00:00+08:00", "2026-12-12T17:01:00+08:00", None),
+    ("2026-12-15T17:00:00+08:00", "2026-12-15T17:16:00+08:00", None),
+    ("2026-12-15T17:00:00", "2026-12-15T17:01:00", None),
+    ("2026-12-15T17:01:00+08:00", "2026-12-15T17:00:00+08:00", None),
+    ("2026-12-14T23:59:00+08:00", "2026-12-15T00:01:00+08:00", "2026-12-14"),
+])
+def test_spot_capture_completed_session_stoploss(start, finish, expected):
+    from datetime import date
+    from pipeline.spot_session import infer, SpotSessionError
+    dates = {date.fromisoformat(d) for d in ["2026-12-10", "2026-12-11", "2026-12-14", "2026-12-15", "2026-12-16"]}
+    for provider in ("stock_zh_a_spot", "stock_zh_a_spot_em"):
+        if expected is None:
+            with pytest.raises(SpotSessionError):
+                infer(provider, start, finish, dates)
+        else:
+            assert infer(provider, start, finish, dates).isoformat() == expected
