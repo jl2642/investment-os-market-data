@@ -11,15 +11,15 @@
 
 ## 当前复核队列
 
-- **美的集团 (000333.SZ)** — `REUNDERWRITE_REQUIRED` / `HIGH`：Latest price 93.8100 has exhausted the current valuation margin; mark-to-weighted-value expected return is 3.45%. 下一步：`FRESH_D2_FOR_HOLD_TRIM_OR_EXIT`。
+- **美的集团 (000333.SZ)** — `REUNDERWRITE_REQUIRED` / `HIGH`：Latest price 94.6800 has exhausted the current valuation margin; mark-to-weighted-value expected return is 2.50%. 下一步：`FRESH_D2_FOR_HOLD_TRIM_OR_EXIT`。
 - **兰州银行 (001227.SZ)** — `USER_ACTION_REVIEW` / `HIGH`：Current decision-grade new-capital action is BUY. 下一步：`PORTFOLIO_AND_EXECUTION_VALIDATION`。
 - **富国天利增长债券C (017534.OF)** — `PORTFOLIO_REVIEW_REQUIRED` / `HIGH`：Current account weight is at/above the governed 15% concentration flag. 下一步：`PHASE3_TARGET_WEIGHT_AND_SIZING_REVIEW`。
 - **A500ETF南方 (159352.SZ)** — `REUNDERWRITE_REQUIRED` / `HIGH`：Old underwriting and material price/cost deterioration require fresh issuer evidence; loss alone is not an exit. 下一步：`FRESH_D2_BEFORE_HOLD_ADD_TRIM_OR_EXIT`。
-- **华测检测 (300012.SZ)** — `REUNDERWRITE_REQUIRED` / `HIGH`：Latest price 16.4600 has exhausted the current valuation margin; mark-to-weighted-value expected return is 4.19%. 下一步：`FRESH_D2_FOR_HOLD_TRIM_OR_EXIT`。
+- **华测检测 (300012.SZ)** — `REUNDERWRITE_REQUIRED` / `HIGH`：Latest price 16.8000 has exhausted the current valuation margin; mark-to-weighted-value expected return is 2.08%. 下一步：`FRESH_D2_FOR_HOLD_TRIM_OR_EXIT`。
 - **中证500ETF南方 (510500.SH)** — `USER_ACTION_REVIEW` / `HIGH`：Current decision-grade holding action is TRIM. 下一步：`PORTFOLIO_AND_EXECUTION_VALIDATION`。
 - **国电南瑞 (600406.SH)** — `USER_ACTION_REVIEW` / `HIGH`：Current decision-grade holding action is TRIM. 下一步：`PORTFOLIO_AND_EXECUTION_VALIDATION`。
 - **海尔智家 (600690.SH)** — `USER_ACTION_REVIEW` / `HIGH`：Current decision-grade holding action is TRIM. 下一步：`PORTFOLIO_AND_EXECUTION_VALIDATION`。
-- **长江电力 (600900.SH)** — `REUNDERWRITE_REQUIRED` / `HIGH`：Latest price 30.6000 has exhausted the current valuation margin; mark-to-weighted-value expected return is 1.45%. 下一步：`FRESH_D2_FOR_HOLD_TRIM_OR_EXIT`。
+- **长江电力 (600900.SH)** — `REUNDERWRITE_REQUIRED` / `HIGH`：Latest price 30.6200 has exhausted the current valuation margin; mark-to-weighted-value expected return is 1.38%. 下一步：`FRESH_D2_FOR_HOLD_TRIM_OR_EXIT`。
 - **中国海油 (600938.SH)** — `REUNDERWRITE_REQUIRED` / `HIGH`：Old underwriting and material price/cost deterioration require fresh issuer evidence; loss alone is not an exit. 下一步：`FRESH_D2_BEFORE_HOLD_ADD_TRIM_OR_EXIT`。
 - **中国移动 (600941.SH)** — `USER_ACTION_REVIEW` / `HIGH`：Current decision-grade holding action is TRIM. 下一步：`PORTFOLIO_AND_EXECUTION_VALIDATION`。
 - **九丰能源 (605090.SH)** — `REUNDERWRITE_REQUIRED` / `HIGH`：Old underwriting and material price/cost deterioration require fresh issuer evidence; loss alone is not an exit. 下一步：`FRESH_D2_BEFORE_HOLD_ADD_TRIM_OR_EXIT`。
