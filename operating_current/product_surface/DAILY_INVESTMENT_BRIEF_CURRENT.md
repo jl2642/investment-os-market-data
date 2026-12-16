@@ -19,11 +19,11 @@
 | 600660.SH 福耀玻璃 | SIMULATION | ADD | 56.70 | 11.6% | — |
 | 000333.SZ 美的集团 | SIMULATION | HOLD | 92.62 | 4.8% | PRICE_BLOCKED |
 | 002807.SZ 江阴银行 | REAL | HOLD | 4.28 | 19.4% | — |
-| 017534.OF 富国天利增长债券C | REAL | HOLD | 1.39 | 3.6% | PRICE_BLOCKED |
+| 017534.OF 富国天利增长债券C | REAL | HOLD | 1.39 | 3.8% | PRICE_BLOCKED |
 | 159352.SZ A500ETF南方 | REAL | HOLD | 1.08 | 25.5% | HOLDING_REUNDERWRITE_REQUIRED |
 | 159612.SZ 标普500ETF国泰 | REAL | HOLD | 1.96 | 11.5% | — |
 | 159655.SZ 标普500ETF华夏 | REAL | HOLD | 1.89 | 12.6% | — |
-| 217003.OF 招商安泰债券A | REAL | HOLD | 1.37 | 4.7% | PRICE_BLOCKED |
+| 217003.OF 招商安泰债券A | REAL | HOLD | 1.37 | 5.0% | PRICE_BLOCKED |
 | 300012.SZ 华测检测 | SIMULATION | HOLD | 16.62 | 3.2% | PRICE_BLOCKED |
 | 300750.SZ 宁德时代 | SIMULATION | HOLD | 206.16 | 112.1% | RESEARCH_REFRESH_PENDING |
 | 600036.SH 招商银行 | SIMULATION | HOLD | 42.11 | 6.9% | PRICE_BLOCKED |
@@ -37,7 +37,7 @@
 
 ## 2. 组合表现与再承销队列
 
-- REAL：总资产 701,168.95；账户累计收益 —；持仓数 8。
+- REAL：总资产 700,768.54；账户累计收益 —；持仓数 8。
 - SIMULATION：总资产 979,990.89；账户累计收益 -21,069.96；持仓数 16。
 
 ## 3. 新资本机会
