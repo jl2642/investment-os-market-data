@@ -1,0 +1,217 @@
+{
+  "run_id": "FMDL1BC_20261224T005452+0800",
+  "as_of_date": "2026-12-23",
+  "generated_at": "2026-12-24T00:54:52+08:00",
+  "adapter_version": "1.20.42",
+  "market_wide_source_function": "stock_zh_a_spot",
+  "market_wide_provider": "sina_public",
+  "spot_capture": {
+    "basis": "BOUNDED_SPOT_INFERENCE_PROVIDER_DATE_UNAVAILABLE",
+    "capture_start": "2026-12-24T00:54:53.301686+08:00",
+    "capture_end": "2026-12-24T00:55:30.133900+08:00",
+    "snapshot_sha256": "354d3975614f652609d1a603f7a55ca6fd176473903711817ef2e02e7f328f5c"
+  },
+  "market_wide_volume_unit": "SHARES",
+  "universe": {
+    "dataset_id": "a_share_universe",
+    "qa_status": "PASS_WITH_WARNINGS",
+    "publication_status": "DEGRADED",
+    "hard_failures": [],
+    "soft_warnings": [
+      "industry_fill_ratio"
+    ],
+    "metrics": {
+      "row_count": 5584,
+      "duplicate_count": 0,
+      "symbol_valid_ratio": 1.0,
+      "identity_fill_ratio": 1.0,
+      "industry_fill_ratio": 0.5848853868194842,
+      "listing_date_fill_ratio": 1.0,
+      "lkg_row_ratio": 1.000179115171055,
+      "lkg_identity_retention": 1.0,
+      "schema_error_examples": []
+    },
+    "gate_results": [
+      {
+        "gate_id": "schema_valid",
+        "severity": "HARD",
+        "actual": 0,
+        "expected": "0",
+        "passed": true
+      },
+      {
+        "gate_id": "minimum_row_count",
+        "severity": "HARD",
+        "actual": 5584,
+        "expected": ">=4000",
+        "passed": true
+      },
+      {
+        "gate_id": "duplicate_natural_key",
+        "severity": "HARD",
+        "actual": 0,
+        "expected": "0",
+        "passed": true
+      },
+      {
+        "gate_id": "symbol_valid_ratio",
+        "severity": "HARD",
+        "actual": 1.0,
+        "expected": ">=1.0",
+        "passed": true
+      },
+      {
+        "gate_id": "required_identity_fill_ratio",
+        "severity": "HARD",
+        "actual": 1.0,
+        "expected": ">=0.995",
+        "passed": true
+      },
+      {
+        "gate_id": "minimum_lkg_row_ratio",
+        "severity": "HARD",
+        "actual": 1.000179115171055,
+        "expected": ">=0.97",
+        "passed": true
+      },
+      {
+        "gate_id": "industry_fill_ratio",
+        "severity": "SOFT",
+        "actual": 0.5848853868194842,
+        "expected": ">=0.9",
+        "passed": false
+      },
+      {
+        "gate_id": "listing_date_fill_ratio",
+        "severity": "SOFT",
+        "actual": 1.0,
+        "expected": ">=0.95",
+        "passed": true
+      }
+    ]
+  },
+  "snapshot": {
+    "dataset_id": "daily_market_snapshot",
+    "qa_status": "PASS_WITH_WARNINGS",
+    "publication_status": "DEGRADED",
+    "hard_failures": [],
+    "soft_warnings": [
+      "market_cap_fill_ratio",
+      "valuation_fill_ratio",
+      "maximum_unexplained_absolute_return_pct"
+    ],
+    "metrics": {
+      "row_count": 5584,
+      "universe_coverage_ratio": 0.9992836676217765,
+      "snapshot_symbol_coverage_ratio": 1.0,
+      "priced_universe_symbol_count": 5580,
+      "unpriced_universe_symbol_count": 4,
+      "traded_row_count": 5580,
+      "positive_close_ratio_for_traded_rows": 1.0,
+      "negative_volume_rows": 0,
+      "negative_turnover_rows": 0,
+      "maximum_return_reconciliation_difference_pp": 0.0004999999999997229,
+      "market_cap_fill_ratio": 0.0,
+      "valuation_fill_ratio": 0.0,
+      "zero_turnover_ratio": 0.0017908309455587394,
+      "maximum_absolute_return_pct": 194.943,
+      "schema_error_examples": []
+    },
+    "gate_results": [
+      {
+        "gate_id": "schema_valid",
+        "severity": "HARD",
+        "actual": 0,
+        "expected": "0",
+        "passed": true
+      },
+      {
+        "gate_id": "minimum_active_universe_coverage",
+        "severity": "HARD",
+        "actual": 0.9992836676217765,
+        "expected": ">=0.95",
+        "passed": true
+      },
+      {
+        "gate_id": "duplicate_natural_key",
+        "severity": "HARD",
+        "actual": 0,
+        "expected": "0",
+        "passed": true
+      },
+      {
+        "gate_id": "minimum_positive_close_ratio_for_traded_rows",
+        "severity": "HARD",
+        "actual": 1.0,
+        "expected": ">=1.0",
+        "passed": true
+      },
+      {
+        "gate_id": "maximum_negative_volume_rows",
+        "severity": "HARD",
+        "actual": 0,
+        "expected": "0",
+        "passed": true
+      },
+      {
+        "gate_id": "maximum_negative_turnover_rows",
+        "severity": "HARD",
+        "actual": 0,
+        "expected": "0",
+        "passed": true
+      },
+      {
+        "gate_id": "return_reconciliation",
+        "severity": "HARD",
+        "actual": 0.0004999999999997229,
+        "expected": "<=0.05",
+        "passed": true
+      },
+      {
+        "gate_id": "market_cap_fill_ratio",
+        "severity": "SOFT",
+        "actual": 0.0,
+        "expected": ">=0.9",
+        "passed": false
+      },
+      {
+        "gate_id": "valuation_fill_ratio",
+        "severity": "SOFT",
+        "actual": 0.0,
+        "expected": ">=0.7",
+        "passed": false
+      },
+      {
+        "gate_id": "maximum_unexplained_absolute_return_pct",
+        "severity": "SOFT",
+        "actual": 194.943,
+        "expected": "<=35.0",
+        "passed": false
+      },
+      {
+        "gate_id": "maximum_zero_turnover_ratio",
+        "severity": "SOFT",
+        "actual": 0.0017908309455587394,
+        "expected": "<=0.15",
+        "passed": true
+      }
+    ]
+  },
+  "source_warnings": [
+    "primary_provider_unavailable: stock_zh_a_spot_em",
+    "attempt_1: Push2RateLimitError: 东方财富 push2 行情服务器断开了连接，通常是短时间内请求过多，当前 IP 被临时限流。首次限流一般约 5 分钟后恢复，反复触发后可能需要 40 分钟以上；等待期间不要重复调用东方财富的行情接口，否则会延长限流。",
+    "explicit_rate_limit_no_immediate_retry",
+    "optional_source_unavailable",
+    "volume_unit_source=SHARES; no lot multiplier applied",
+    "unpriced_rows_not_confirmed_suspended=4",
+    "unpriced_symbol_examples=000656.SZ,002382.SZ,301611.SZ,689009.SH"
+  ],
+  "identity_lkg": {
+    "mode": "CURRENT",
+    "universe_sha256": "383afd77da5481b7ce44b5c0b24199eaadb73b5ea9757e42fcdd40d0ecf0835f"
+  },
+  "candidate_files": [
+    "outputs/candidate/A_SHARE_UNIVERSE.csv",
+    "outputs/candidate/DAILY_MARKET_SNAPSHOT.csv"
+  ]
+}
