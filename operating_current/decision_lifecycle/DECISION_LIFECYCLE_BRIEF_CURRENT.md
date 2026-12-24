@@ -3,8 +3,8 @@
 - 数据水位：`2026-12-23`
 - Thesis subjects：`64`
 - 持仓 / 非持仓：`23 / 41`
-- 当前复核队列：`19`
-- 需要重新D2：`12`
+- 当前复核队列：`18`
+- 需要重新D2：`11`
 - 需要用户动作复核：`5`
 - 组合风险复核：`2`
 - 自动交易：`false`；Orders：`0`；trade_authority：`NONE`
@@ -21,7 +21,6 @@
 - **海尔智家 (600690.SH)** — `REUNDERWRITE_REQUIRED` / `HIGH`：Latest price 23.3400 has exhausted the current valuation margin; mark-to-weighted-value expected return is 0.69%. 下一步：`FRESH_D2_FOR_HOLD_TRIM_OR_EXIT`。
 - **长江电力 (600900.SH)** — `REUNDERWRITE_REQUIRED` / `HIGH`：Latest price 30.7200 has exhausted the current valuation margin; mark-to-weighted-value expected return is 1.05%. 下一步：`FRESH_D2_FOR_HOLD_TRIM_OR_EXIT`。
 - **中国移动 (600941.SH)** — `USER_ACTION_REVIEW` / `HIGH`：Current decision-grade holding action is TRIM. 下一步：`PORTFOLIO_AND_EXECUTION_VALIDATION`。
-- **工业富联 (601138.SH)** — `REUNDERWRITE_REQUIRED` / `HIGH`：Holding loss reached 50%; re-test thesis, no mechanical sell. 下一步：`FRESH_D2_BEFORE_HOLD_ADD_TRIM_OR_EXIT`。
 - **工业富联 (601138.SH)** — `REUNDERWRITE_REQUIRED` / `HIGH`：Old underwriting and material price/cost deterioration require fresh issuer evidence; loss alone is not an exit. 下一步：`FRESH_D2_BEFORE_HOLD_ADD_TRIM_OR_EXIT`。
 - **九丰能源 (605090.SH)** — `REUNDERWRITE_REQUIRED` / `HIGH`：Old underwriting and material price/cost deterioration require fresh issuer evidence; loss alone is not an exit. 下一步：`FRESH_D2_BEFORE_HOLD_ADD_TRIM_OR_EXIT`。
 - **九丰能源 (605090.SH)** — `PORTFOLIO_REVIEW_REQUIRED` / `HIGH`：Current account weight is at/above the governed 15% concentration flag. 下一步：`PHASE3_TARGET_WEIGHT_AND_SIZING_REVIEW`。
