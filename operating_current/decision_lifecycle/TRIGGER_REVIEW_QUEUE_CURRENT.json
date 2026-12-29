@@ -1,8 +1,8 @@
 {
   "as_of_date": "2026-12-29",
-  "generated_at_utc": "2026-12-29T18:56:39+00:00",
+  "generated_at_utc": "2026-12-29T22:07:06+00:00",
   "orders": 0,
-  "queue_id": "TRIGGER_REVIEW_QUEUE_ac9bbaa2600ce2a0",
+  "queue_id": "TRIGGER_REVIEW_QUEUE_5af1ed4ff4aed627",
   "records": [
     {
       "accounts": [
@@ -68,7 +68,7 @@
       ],
       "current_action": "HOLD",
       "entry_price": 1.2,
-      "latest_price": 1.048,
+      "latest_price": 1.052,
       "next_step": "FRESH_D2_BEFORE_HOLD_ADD_TRIM_OR_EXIT",
       "orders": 0,
       "price_as_of": null,
@@ -146,21 +146,21 @@
       "accounts": [
         "SIMULATION"
       ],
-      "current_action": "TRIM",
+      "current_action": "HOLD",
       "entry_price": 27.26,
       "latest_price": 31.02,
-      "next_step": "PORTFOLIO_AND_EXECUTION_VALIDATION",
+      "next_step": "FRESH_D2_FOR_HOLD_TRIM_OR_EXIT",
       "orders": 0,
       "price_as_of": "2026-12-29",
       "price_source": "A_SHARE_FULL_MARKET",
       "priority": "HIGH",
-      "reason": "Current decision-grade holding action is TRIM.",
-      "review_type": "USER_ACTION_REVIEW",
+      "reason": "Latest price 31.0200 has exhausted the current valuation margin; mark-to-weighted-value expected return is 0.08%.",
+      "review_type": "REUNDERWRITE_REQUIRED",
       "security_id": "600900.SH",
       "security_name": "长江电力",
       "trade_authority": "NONE",
-      "transition": "PERSISTING",
-      "trigger_key": "POSITION_ACTION_TRIM"
+      "transition": "NEW_TRIGGER",
+      "trigger_key": "VALUATION_EXHAUSTION_REUNDERWRITE"
     },
     {
       "accounts": [
@@ -266,13 +266,13 @@
       ],
       "current_action": "HOLD",
       "entry_price": 1.37,
-      "latest_price": 1.3495,
+      "latest_price": 1.3503,
       "next_step": "FRESH_D2_AND_PORTFOLIO_FIT_BEFORE_ADD",
       "orders": 0,
       "price_as_of": null,
       "price_source": "S3_PORTFOLIO_MARK",
       "priority": "MEDIUM_HIGH",
-      "reason": "Holding price 1.3495 is at/below research entry threshold 1.3700.",
+      "reason": "Holding price 1.3503 is at/below research entry threshold 1.3700.",
       "review_type": "REUNDERWRITE_REQUIRED",
       "security_id": "217003.OF",
       "security_name": "招商安泰债券A",
@@ -323,6 +323,6 @@
   ],
   "review_count": 16,
   "schema_version": "1.0.0",
-  "source_lifecycle_id": "DECISION_LIFECYCLE_CURRENT_77ad954c47615fa8",
+  "source_lifecycle_id": "DECISION_LIFECYCLE_CURRENT_008d8f696c943ab9",
   "trade_authority": "NONE"
 }
