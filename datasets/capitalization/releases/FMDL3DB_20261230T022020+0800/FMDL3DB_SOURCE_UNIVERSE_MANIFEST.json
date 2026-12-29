@@ -1,0 +1,117 @@
+{
+  "manifest_version": "1.0.0",
+  "dataset_id": "a_share_universe",
+  "dataset_version": "a_share_universe-2026-12-29-FMDL1BC_20261230T013649+0800",
+  "schema_id": "a_share_universe.schema.json",
+  "schema_version": "1.0.0",
+  "run_id": "FMDL1BC_20261230T013649+0800",
+  "as_of_date": "2026-12-29",
+  "generated_at": "2026-12-30T01:36:49+08:00",
+  "business_timezone": "Asia/Shanghai",
+  "publication_status": "PUBLISHED",
+  "qa_status": "PASS_WITH_WARNINGS",
+  "sources": [
+    {
+      "adapter_id": "akshare",
+      "adapter_version": "1.20.42",
+      "adapter_function": "stock_zh_a_spot",
+      "provider_id": "sina_public",
+      "retrieved_at": "2026-12-30T01:37:22+08:00",
+      "source_as_of_date": null,
+      "raw_hash_sha256": "51721407e968d24aa1bd207b4010bf3c65d468406e7e3f83a4bbb91772b62cb1",
+      "retries": 0,
+      "warnings": [
+        "primary_provider_unavailable: stock_zh_a_spot_em",
+        "attempt_1: Push2RateLimitError: 东方财富 push2 行情服务器断开了连接，通常是短时间内请求过多，当前 IP 被临时限流。首次限流一般约 5 分钟后恢复，反复触发后可能需要 40 分钟以上；等待期间不要重复调用东方财富的行情接口，否则会延长限流。",
+        "explicit_rate_limit_no_immediate_retry",
+        "optional_source_unavailable",
+        "volume_unit=SHARES"
+      ]
+    },
+    {
+      "adapter_id": "akshare",
+      "adapter_version": "1.20.42",
+      "adapter_function": "stock_info_sh_name_code:主板A股",
+      "provider_id": "sse_public",
+      "retrieved_at": "2026-12-30T01:36:49+08:00",
+      "source_as_of_date": null,
+      "raw_hash_sha256": null,
+      "retries": 0,
+      "warnings": []
+    },
+    {
+      "adapter_id": "akshare",
+      "adapter_version": "1.20.42",
+      "adapter_function": "stock_info_sh_name_code:科创板",
+      "provider_id": "sse_public",
+      "retrieved_at": "2026-12-30T01:36:49+08:00",
+      "source_as_of_date": null,
+      "raw_hash_sha256": null,
+      "retries": 0,
+      "warnings": []
+    },
+    {
+      "adapter_id": "akshare",
+      "adapter_version": "1.20.42",
+      "adapter_function": "stock_info_sz_name_code:A股列表",
+      "provider_id": "szse_public",
+      "retrieved_at": "2026-12-30T01:36:49+08:00",
+      "source_as_of_date": null,
+      "raw_hash_sha256": null,
+      "retries": 1,
+      "warnings": [
+        "attempt_1: ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))"
+      ]
+    },
+    {
+      "adapter_id": "akshare",
+      "adapter_version": "1.20.42",
+      "adapter_function": "stock_info_bj_name_code",
+      "provider_id": "bse_public",
+      "retrieved_at": "2026-12-30T01:36:49+08:00",
+      "source_as_of_date": null,
+      "raw_hash_sha256": null,
+      "retries": 2,
+      "warnings": [
+        "attempt_1: JSONDecodeError: Expecting value: line 1 column 2 (char 1)",
+        "attempt_2: JSONDecodeError: Expecting value: line 1 column 2 (char 1)"
+      ]
+    },
+    {
+      "adapter_id": "akshare",
+      "adapter_version": "1.20.42",
+      "adapter_function": "tool_trade_date_hist_sina",
+      "provider_id": "sina_public",
+      "retrieved_at": "2026-12-30T01:36:49+08:00",
+      "source_as_of_date": null,
+      "raw_hash_sha256": null,
+      "retries": 0,
+      "warnings": []
+    }
+  ],
+  "row_count": 5585,
+  "column_count": 22,
+  "file": {
+    "path": "outputs/current/A_SHARE_UNIVERSE.csv",
+    "size_bytes": 1492080,
+    "sha256": "291a23e334feac0968ffa04de39d82cd7b10a443c82d65374a2c29b1b1a470ea"
+  },
+  "quality": {
+    "hard_failures": [],
+    "soft_warnings": [
+      "industry_fill_ratio"
+    ],
+    "gate_results_path": "outputs/current/A_SHARE_UNIVERSE_QUALITY.json"
+  },
+  "lineage": {
+    "parent_dataset_version": "a_share_universe-2026-12-28-FMDL1BC_20261229T023848+0800",
+    "last_known_good_dataset_version": "a_share_universe-2026-12-28-FMDL1BC_20261229T023848+0800"
+  },
+  "known_limitations": [
+    "Industry and listing-date enrichment depends on optional free exchange endpoints.",
+    "Missing/zero spot prices are unresolved NO_DATA, not confirmed suspensions.",
+    "Identity continuity reference: {\"mode\": \"CURRENT\", \"universe_sha256\": \"d13ccc46a26d7b4fb304369b773444353477543cbf0e6afe49c514313dc20f44\"}",
+    "FMDL-2, not this data layer, owns investability exclusions."
+  ],
+  "notes": "Published by FMDL-1D last-known-good controls."
+}
