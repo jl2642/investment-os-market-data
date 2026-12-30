@@ -1,8 +1,8 @@
 {
   "as_of_date": "2026-12-30",
-  "generated_at_utc": "2026-12-30T18:25:03+00:00",
+  "generated_at_utc": "2026-12-30T21:16:45+00:00",
   "orders": 0,
-  "queue_id": "TRIGGER_REVIEW_QUEUE_74c81701aaa4dae4",
+  "queue_id": "TRIGGER_REVIEW_QUEUE_c06903edd37dbe9b",
   "records": [
     {
       "accounts": [
@@ -48,7 +48,7 @@
       ],
       "current_action": "HOLD",
       "entry_price": 1.38,
-      "latest_price": 1.3893,
+      "latest_price": 1.3902,
       "next_step": "PHASE3_TARGET_WEIGHT_AND_SIZING_REVIEW",
       "orders": 0,
       "price_as_of": null,
@@ -68,7 +68,7 @@
       ],
       "current_action": "HOLD",
       "entry_price": 1.2,
-      "latest_price": 1.052,
+      "latest_price": 1.06,
       "next_step": "FRESH_D2_BEFORE_HOLD_ADD_TRIM_OR_EXIT",
       "orders": 0,
       "price_as_of": null,
@@ -86,21 +86,21 @@
       "accounts": [
         "SIMULATION"
       ],
-      "current_action": "HOLD",
+      "current_action": "TRIM",
       "entry_price": 38.0,
       "latest_price": 45.29,
-      "next_step": "FRESH_D2_FOR_HOLD_TRIM_OR_EXIT",
+      "next_step": "PORTFOLIO_AND_EXECUTION_VALIDATION",
       "orders": 0,
       "price_as_of": "2026-12-30",
       "price_source": "A_SHARE_FULL_MARKET",
       "priority": "HIGH",
-      "reason": "Latest price 45.2900 has exhausted the current valuation margin; mark-to-weighted-value expected return is -0.64%.",
-      "review_type": "REUNDERWRITE_REQUIRED",
+      "reason": "Current decision-grade holding action is TRIM.",
+      "review_type": "USER_ACTION_REVIEW",
       "security_id": "600036.SH",
       "security_name": "招商银行",
       "trade_authority": "NONE",
-      "transition": "PERSISTING",
-      "trigger_key": "VALUATION_EXHAUSTION_REUNDERWRITE"
+      "transition": "NEW_TRIGGER",
+      "trigger_key": "POSITION_ACTION_TRIM"
     },
     {
       "accounts": [
@@ -139,48 +139,48 @@
       "security_id": "600660.SH",
       "security_name": "福耀玻璃",
       "trade_authority": "NONE",
-      "transition": "NEW_TRIGGER",
+      "transition": "PERSISTING",
       "trigger_key": "VALUATION_EXHAUSTION_REUNDERWRITE"
     },
     {
       "accounts": [
         "SIMULATION"
       ],
-      "current_action": "HOLD",
+      "current_action": "TRIM",
       "entry_price": 20.0,
       "latest_price": 23.52,
-      "next_step": "FRESH_D2_FOR_HOLD_TRIM_OR_EXIT",
+      "next_step": "PORTFOLIO_AND_EXECUTION_VALIDATION",
       "orders": 0,
       "price_as_of": "2026-12-30",
       "price_source": "A_SHARE_FULL_MARKET",
       "priority": "HIGH",
-      "reason": "Latest price 23.5200 has exhausted the current valuation margin; mark-to-weighted-value expected return is -0.09%.",
-      "review_type": "REUNDERWRITE_REQUIRED",
+      "reason": "Current decision-grade holding action is TRIM.",
+      "review_type": "USER_ACTION_REVIEW",
       "security_id": "600690.SH",
       "security_name": "海尔智家",
       "trade_authority": "NONE",
-      "transition": "PERSISTING",
-      "trigger_key": "VALUATION_EXHAUSTION_REUNDERWRITE"
+      "transition": "NEW_TRIGGER",
+      "trigger_key": "POSITION_ACTION_TRIM"
     },
     {
       "accounts": [
         "SIMULATION"
       ],
-      "current_action": "HOLD",
+      "current_action": "TRIM",
       "entry_price": 27.26,
       "latest_price": 31.39,
-      "next_step": "FRESH_D2_FOR_HOLD_TRIM_OR_EXIT",
+      "next_step": "PORTFOLIO_AND_EXECUTION_VALIDATION",
       "orders": 0,
       "price_as_of": "2026-12-30",
       "price_source": "A_SHARE_FULL_MARKET",
       "priority": "HIGH",
-      "reason": "Latest price 31.3900 has exhausted the current valuation margin; mark-to-weighted-value expected return is -1.10%.",
-      "review_type": "REUNDERWRITE_REQUIRED",
+      "reason": "Current decision-grade holding action is TRIM.",
+      "review_type": "USER_ACTION_REVIEW",
       "security_id": "600900.SH",
       "security_name": "长江电力",
       "trade_authority": "NONE",
-      "transition": "PERSISTING",
-      "trigger_key": "VALUATION_EXHAUSTION_REUNDERWRITE"
+      "transition": "NEW_TRIGGER",
+      "trigger_key": "POSITION_ACTION_TRIM"
     },
     {
       "accounts": [
@@ -295,7 +295,7 @@
       "security_id": "920663.BJ",
       "security_name": "明阳科技",
       "trade_authority": "NONE",
-      "transition": "NEW_TRIGGER",
+      "transition": "PERSISTING",
       "trigger_key": "NON_BUY_PRICE_CROSS_REUNDERWRITE"
     },
     {
@@ -304,13 +304,13 @@
       ],
       "current_action": "HOLD",
       "entry_price": 1.37,
-      "latest_price": 1.3503,
+      "latest_price": 1.3521,
       "next_step": "FRESH_D2_AND_PORTFOLIO_FIT_BEFORE_ADD",
       "orders": 0,
       "price_as_of": null,
       "price_source": "S3_PORTFOLIO_MARK",
       "priority": "MEDIUM_HIGH",
-      "reason": "Holding price 1.3503 is at/below research entry threshold 1.3700.",
+      "reason": "Holding price 1.3521 is at/below research entry threshold 1.3700.",
       "review_type": "REUNDERWRITE_REQUIRED",
       "security_id": "217003.OF",
       "security_name": "招商安泰债券A",
@@ -361,6 +361,6 @@
   ],
   "review_count": 18,
   "schema_version": "1.0.0",
-  "source_lifecycle_id": "DECISION_LIFECYCLE_CURRENT_99b25351e3445016",
+  "source_lifecycle_id": "DECISION_LIFECYCLE_CURRENT_84de26ff82ed142e",
   "trade_authority": "NONE"
 }
