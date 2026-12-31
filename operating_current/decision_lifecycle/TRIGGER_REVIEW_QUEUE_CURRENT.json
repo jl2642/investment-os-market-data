@@ -1,8 +1,8 @@
 {
-  "as_of_date": "2026-12-30",
-  "generated_at_utc": "2026-12-31T17:59:43+00:00",
+  "as_of_date": "2026-12-31",
+  "generated_at_utc": "2026-12-31T21:41:34+00:00",
   "orders": 0,
-  "queue_id": "TRIGGER_REVIEW_QUEUE_068e80a2305b9fbe",
+  "queue_id": "TRIGGER_REVIEW_QUEUE_7b1b29c3cd7a5c55",
   "records": [
     {
       "accounts": [
@@ -48,7 +48,7 @@
       ],
       "current_action": "HOLD",
       "entry_price": 1.38,
-      "latest_price": 1.3902,
+      "latest_price": 1.3909,
       "next_step": "PHASE3_TARGET_WEIGHT_AND_SIZING_REVIEW",
       "orders": 0,
       "price_as_of": null,
@@ -68,7 +68,7 @@
       ],
       "current_action": "HOLD",
       "entry_price": 1.2,
-      "latest_price": 1.06,
+      "latest_price": 1.074,
       "next_step": "FRESH_D2_BEFORE_HOLD_ADD_TRIM_OR_EXIT",
       "orders": 0,
       "price_as_of": null,
@@ -86,21 +86,21 @@
       "accounts": [
         "SIMULATION"
       ],
-      "current_action": "TRIM",
+      "current_action": "HOLD",
       "entry_price": 38.0,
       "latest_price": 45.29,
-      "next_step": "PORTFOLIO_AND_EXECUTION_VALIDATION",
+      "next_step": "FRESH_D2_FOR_HOLD_TRIM_OR_EXIT",
       "orders": 0,
       "price_as_of": "2026-12-30",
       "price_source": "A_SHARE_FULL_MARKET",
       "priority": "HIGH",
-      "reason": "Current decision-grade holding action is TRIM.",
-      "review_type": "USER_ACTION_REVIEW",
+      "reason": "Latest price 45.2900 has exhausted the current valuation margin; mark-to-weighted-value expected return is -0.64%.",
+      "review_type": "REUNDERWRITE_REQUIRED",
       "security_id": "600036.SH",
       "security_name": "招商银行",
       "trade_authority": "NONE",
-      "transition": "PERSISTING",
-      "trigger_key": "POSITION_ACTION_TRIM"
+      "transition": "NEW_TRIGGER",
+      "trigger_key": "VALUATION_EXHAUSTION_REUNDERWRITE"
     },
     {
       "accounts": [
@@ -303,14 +303,34 @@
         "REAL"
       ],
       "current_action": "HOLD",
-      "entry_price": 1.37,
-      "latest_price": 1.3521,
+      "entry_price": 2.0,
+      "latest_price": 1.99,
       "next_step": "FRESH_D2_AND_PORTFOLIO_FIT_BEFORE_ADD",
       "orders": 0,
       "price_as_of": null,
       "price_source": "S3_PORTFOLIO_MARK",
       "priority": "MEDIUM_HIGH",
-      "reason": "Holding price 1.3521 is at/below research entry threshold 1.3700.",
+      "reason": "Holding price 1.9900 is at/below research entry threshold 2.0000.",
+      "review_type": "REUNDERWRITE_REQUIRED",
+      "security_id": "159612.SZ",
+      "security_name": "标普500ETF国泰",
+      "trade_authority": "NONE",
+      "transition": "NEW_TRIGGER",
+      "trigger_key": "HOLD_PRICE_REOPEN_CONDITION_MET"
+    },
+    {
+      "accounts": [
+        "REAL"
+      ],
+      "current_action": "HOLD",
+      "entry_price": 1.37,
+      "latest_price": 1.3559,
+      "next_step": "FRESH_D2_AND_PORTFOLIO_FIT_BEFORE_ADD",
+      "orders": 0,
+      "price_as_of": null,
+      "price_source": "S3_PORTFOLIO_MARK",
+      "priority": "MEDIUM_HIGH",
+      "reason": "Holding price 1.3559 is at/below research entry threshold 1.3700.",
       "review_type": "REUNDERWRITE_REQUIRED",
       "security_id": "217003.OF",
       "security_name": "招商安泰债券A",
@@ -359,8 +379,8 @@
       "trigger_key": "POSITION_ACTION_ADD"
     }
   ],
-  "review_count": 18,
+  "review_count": 19,
   "schema_version": "1.0.0",
-  "source_lifecycle_id": "DECISION_LIFECYCLE_CURRENT_7d78b0d7e20d3a36",
+  "source_lifecycle_id": "DECISION_LIFECYCLE_CURRENT_3fbc74d62ed8599c",
   "trade_authority": "NONE"
 }
