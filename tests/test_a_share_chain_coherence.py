@@ -87,3 +87,27 @@ def test_same_date_daily_noop_requires_coherent_downstream_chain(tmp_path: Path)
     assert allowed is False
     assert result["status"] == "DEGRADED_CHAIN_MISMATCH"
     assert result["screening_refresh_required"] is True
+
+
+def test_scheduled_target_across_midnight_holiday_and_safe_window() -> None:
+    from datetime import date, datetime
+    from pipeline.run_daily import _scheduled_target
+    dates = {date(2026,12,30), date(2026,12,31), date(2027,1,4)}
+    def check(when, target, safe):
+        assert _scheduled_target(datetime.fromisoformat(when), dates) == (target, safe)
+    check("2026-12-31T17:30:00+08:00", "2026-12-31", True)
+    check("2027-01-01T01:33:39+08:00", "2026-12-31", False)
+    check("2027-01-02T15:00:00+08:00", "2026-12-31", False)
+    check("2027-01-04T07:59:00+08:00", "2026-12-31", True)
+    check("2027-01-04T08:00:00+08:00", "2026-12-31", False)
+    check("2027-01-04T15:20:00+08:00", "2027-01-04", False)
+    check("2027-01-04T15:30:00+08:00", "2027-01-04", True)
+
+
+def test_holiday_missing_completed_target_is_not_coherent_noop(tmp_path: Path) -> None:
+    _coherent_fixture(tmp_path, "2026-12-30")
+    allowed, result = _same_date_noop_eligibility(tmp_path, "2026-12-31")
+    assert not allowed
+    assert result["status"] == "MARKET_NOT_SAME_DATE"
+    _coherent_fixture(tmp_path, "2026-12-31")
+    assert _same_date_noop_eligibility(tmp_path, "2026-12-31")[0]
