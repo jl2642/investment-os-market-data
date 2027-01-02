@@ -4,7 +4,7 @@
 from __future__ import annotations
 
 import argparse
-from datetime import datetime
+from datetime import datetime, time
 import json
 from pathlib import Path
 import subprocess
@@ -37,6 +37,28 @@ def _confirmed_trade_day(current: datetime) -> tuple[bool, str]:
     dates = set(pd.to_datetime(calendar[column], errors="coerce").dropna().dt.date)
     current_date = current.astimezone(BUSINESS_TZ).date()
     return current_date in dates, current_date.isoformat()
+
+
+def _scheduled_target(current: datetime, dates: set) -> tuple[str, bool]:
+    """Return last completed session and whether native spot capture is safe."""
+    local = current.astimezone(BUSINESS_TZ)
+    today = local.date()
+    complete = [d for d in dates if d < today or (d == today and local.time() >= time(15, 0))]
+    if not complete:
+        raise RuntimeError("NO_COMPLETED_TRADE_DATE")
+    safe = today in dates and (local.time() < time(8, 0) or local.time() >= time(15, 30))
+    return max(complete).isoformat(), safe
+
+
+def _scheduled_session(current: datetime) -> tuple[str, bool]:
+    calendar = ak.tool_trade_date_hist_sina()
+    if calendar is None or not isinstance(calendar, pd.DataFrame) or calendar.empty:
+        raise RuntimeError("Trading calendar unavailable; scheduled publication is fail-closed")
+    column = next((name for name in ("trade_date", "交易日", "date") if name in calendar.columns), None)
+    if column is None:
+        raise RuntimeError("Trading calendar has no recognized date column")
+    dates = set(pd.to_datetime(calendar[column], errors="coerce").dropna().dt.date)
+    return _scheduled_target(current, dates)
 
 
 def _current_as_of(root: Path) -> str | None:
@@ -83,33 +105,30 @@ def main() -> int:
     today = current.date().isoformat()
 
     try:
+        target_date = None
         if args.trigger == "schedule" and not args.force_run:
-            is_trade_day, today = _confirmed_trade_day(current)
-            if not is_trade_day:
-                _write_noop(ROOT, generated_at=generated_at, as_of_date=today, reason="NO_OP_NON_TRADING_DAY")
-                print(json.dumps({"status": "NO_OP_NON_TRADING_DAY", "as_of_date": today}, ensure_ascii=False))
+            target_date, safe_capture = _scheduled_session(current)
+            today = target_date
+            accepted_date = _current_as_of(ROOT)
+            if accepted_date and accepted_date > target_date:
+                raise RuntimeError(f"CURRENT_AHEAD_OF_COMPLETED_SESSION:{accepted_date}>{target_date}")
+            noop_allowed, coherence = _same_date_noop_eligibility(ROOT, target_date)
+            if noop_allowed and not args.allow_same_date_refresh:
+                _write_noop(ROOT, generated_at=generated_at, as_of_date=target_date, reason="NO_OP_ALREADY_CURRENT")
+                print(json.dumps({"status": "NO_OP_ALREADY_CURRENT", "as_of_date": target_date,
+                                  "chain_coherence": coherence}, ensure_ascii=False))
                 return 0
-            if _current_as_of(ROOT) == today and not args.allow_same_date_refresh:
-                noop_allowed, coherence = _same_date_noop_eligibility(ROOT, today)
-                if noop_allowed:
-                    _write_noop(ROOT, generated_at=generated_at, as_of_date=today, reason="NO_OP_ALREADY_CURRENT")
-                    print(json.dumps(
-                        {
-                            "status": "NO_OP_ALREADY_CURRENT",
-                            "as_of_date": today,
-                            "chain_coherence": coherence,
-                        },
-                        ensure_ascii=False,
-                    ))
-                    return 0
-                print(json.dumps(
-                    {
-                        "status": "SAME_DATE_CHAIN_INCOHERENT_CONTINUE",
-                        "as_of_date": today,
-                        "chain_coherence": coherence,
-                    },
-                    ensure_ascii=False,
-                ))
+            if not safe_capture:
+                # The existing spot-session identity contract rejects holiday and live
+                # quote windows. Surface the missing completed session, preserve LKG,
+                # and never date-shift an unlabelled spot capture.
+                raise RuntimeError(
+                    f"COMPLETED_SESSION_RECOVERY_REQUIRED:{target_date}:"
+                    f"accepted={accepted_date}:native_spot_capture_unsafe"
+                )
+            print(json.dumps({"status": "COMPLETED_SESSION_CAPTURE", "as_of_date": target_date,
+                              "accepted_as_of_date": accepted_date, "chain_coherence": coherence},
+                             ensure_ascii=False))
 
         completed = subprocess.run(
             [sys.executable, str(ROOT / "pipeline/build_candidate.py")],
@@ -143,6 +162,10 @@ def main() -> int:
             print(completed.stderr, file=sys.stderr)
             return completed.returncode
 
+        if target_date is not None:
+            report = json.loads((ROOT / "outputs/candidate/FMDL_1BC_RUN_REPORT.json").read_text(encoding="utf-8"))
+            if report.get("as_of_date") != target_date:
+                raise RuntimeError(f"CAPTURE_COMPLETED_SESSION_MISMATCH:{report.get('as_of_date')}:{target_date}")
         result = publish_candidate(root=ROOT, generated_at=generated_at)
         print(
             json.dumps(
